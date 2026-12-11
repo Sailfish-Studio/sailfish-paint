@@ -5,7 +5,7 @@
   "main": "./src/index.js",
   "browser": "./src/index.js",
   "scripts": {
-    "build": "npm run clean && webpack --progress --colors --bail",
+    "build": "vite build",
     "clean": "rimraf ./dist && mkdirp dist && rimraf ./playground && mkdirp playground",
     "i18n:push": "tx-push-src scratch-editor paint-editor ./translations/en.json",
     "i18n:src": "rimraf ./translations/messages && babel src > tmp.js && rimraf tmp.js && ./scripts/build-i18n-source.js ./translations/messages/ ./translations/",
@@ -96,11 +96,13 @@
     "url-loader": "2.3.0",
     "webpack": "4.47.0",
     "webpack-cli": "3.3.12",
-    "webpack-dev-server": "3.11.2"
+    "webpack-dev-server": "3.11.2",
+    "vite": "^8.4.2"
   },
   "browserslist": [
     "last 3 versions",
     "Safari >= 8",
     "iOS >= 8"
-  ]
+  ],
+  "packageManager": "bun@1.4.5"
 }
