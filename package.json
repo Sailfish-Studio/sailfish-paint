@@ -97,7 +97,8 @@
     "webpack": "4.47.0",
     "webpack-cli": "3.3.12",
     "webpack-dev-server": "3.11.2",
-    "vite": "^8.4.2"
+    "vite": "^8.4.2",
+    "postcss": "^7.0.39"
   },
   "browserslist": [
     "last 3 versions",
