@@ -27,11 +27,11 @@
     "lodash.omit": "4.5.0",
     "parse-color": "1.0.0",
     "prop-types": "^15.5.10",
-    "@sailfish/nanolog": "workspace:*",
-    "@sailfish/paper": "workspace:*"
+    "@sailfish/nanolog": "github:Sailfish-Studio/sailfish-nanolog#main",
+    "@sailfish/paper": "github:Sailfish-Studio/sailfish-paper#main"
   },
   "peerDependencies": {
-    "@sailfish/fonts": "workspace:*",
+    "@sailfish/fonts": "github:Sailfish-Studio/sailfish-fonts#master",
     "react": "^16",
     "react-dom": "^16",
     "react-intl": "^2",
@@ -50,8 +50,8 @@
     "@babel/preset-env": "^7.23.2",
     "@babel/preset-react": "^7.22.15",
     "@babel/register": "7.29.13",
-    "@sailfish/fonts": "workspace:*",
-    "@sailfish/i18n": "workspace:*",
+    "@sailfish/fonts": "github:Sailfish-Studio/sailfish-fonts#master",
+    "@sailfish/i18n": "github:Sailfish-Studio/sailfish-i18n#master",
     "autoprefixer": "9.7.4",
     "babel-plugin-react-intl": "3.0.1",
     "babel-plugin-transform-object-rest-spread": "6.26.0",
