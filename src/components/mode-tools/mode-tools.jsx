@@ -19,7 +19,7 @@ import LabeledIconButton from '../labeled-icon-button/labeled-icon-button.jsx';
 import Modes from '../../lib/modes';
 import Formats, {isBitmap, isVector} from '../../lib/format';
 import {hideLabel} from '../../lib/hide-label';
-import styles from './mode-tools.css';
+import styles from './mode-tools.module.css';
 
 import copyIcon from '!../../tw-recolor/build!./icons/copy.svg';
 import pasteIcon from '!../../tw-recolor/build!./icons/paste.svg';

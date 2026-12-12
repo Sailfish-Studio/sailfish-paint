@@ -9,7 +9,7 @@ import PropTypes from 'prop-types';
 import Button from '../button/button.jsx';
 import TWRenderRecoloredImage from '../../tw-recolor/render.jsx';
 
-import styles from './labeled-icon-button.css';
+import styles from './labeled-icon-button.module.css';
 
 const LabeledIconButton = ({
     className,

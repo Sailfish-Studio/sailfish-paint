@@ -36,7 +36,7 @@ import TextMode from '../../containers/text-mode.jsx';
 
 import Formats, {isBitmap, isVector} from '../../lib/format';
 import canReadPixelsFromCanvas from '../../lib/tw-canvas-readback';
-import styles from './paint-editor.css';
+import styles from './paint-editor.module.css';
 
 import bitmapIcon from './icons/bitmap.svg';
 import zoomInIcon from './icons/zoom-in.svg';
