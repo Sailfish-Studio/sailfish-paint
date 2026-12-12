@@ -1,4 +1,3 @@
-import PropTypes from 'prop-types';
 import React from 'react';
 import {connect} from 'react-redux';
 
@@ -16,7 +15,7 @@ import {bringToFront, sendBackward, sendToBack, bringForward} from '../helper/or
 import {groupSelection, ungroupSelection} from '../helper/group';
 
 import Formats, {isBitmap} from '../lib/format';
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 
 class FixedTools extends React.Component {
     constructor (props) {
@@ -73,20 +72,6 @@ class FixedTools extends React.Component {
         );
     }
 }
-
-FixedTools.propTypes = {
-    canRedo: PropTypes.func.isRequired,
-    canUndo: PropTypes.func.isRequired,
-    clearSelectedItems: PropTypes.func.isRequired,
-    format: PropTypes.oneOf(Object.keys(Formats)),
-    name: PropTypes.string,
-    onRedo: PropTypes.func.isRequired,
-    onUndo: PropTypes.func.isRequired,
-    onUpdateImage: PropTypes.func.isRequired,
-    onUpdateName: PropTypes.func.isRequired,
-    setSelectedItems: PropTypes.func.isRequired,
-    width: PropTypes.number
-};
 
 const mapStateToProps = state => ({
     changeColorToEyeDropper: state.scratchPaint.color.eyeDropper.callback,

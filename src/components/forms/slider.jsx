@@ -1,6 +1,5 @@
 import React from 'react';
-import PropTypes from 'prop-types';
-import bindAll from 'lodash.bindall';
+import bindAll from '../../lib/bind-all';
 import classNames from 'classnames';
 import {getEventXY} from '../../lib/touch-utils';
 
@@ -103,13 +102,6 @@ class SliderComponent extends React.Component {
         );
     }
 }
-
-SliderComponent.propTypes = {
-    background: PropTypes.string,
-    lastSlider: PropTypes.bool,
-    onChange: PropTypes.func.isRequired,
-    value: PropTypes.number.isRequired
-};
 
 SliderComponent.defaultProps = {
     background: 'yellow'

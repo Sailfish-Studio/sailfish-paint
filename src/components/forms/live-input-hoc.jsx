@@ -1,5 +1,4 @@
-import bindAll from 'lodash.bindall';
-import PropTypes from 'prop-types';
+import bindAll from '../../lib/bind-all';
 import React from 'react';
 
 /**
@@ -57,13 +56,6 @@ export default function (Input) {
             );
         }
     }
-
-    LiveInput.propTypes = {
-        max: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
-        min: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
-        onSubmit: PropTypes.func.isRequired,
-        value: PropTypes.oneOfType([PropTypes.string, PropTypes.number])
-    };
 
     return LiveInput;
 }

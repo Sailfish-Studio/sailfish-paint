@@ -2,12 +2,12 @@
 @todo This file is copied from GUI and should be pulled out into a shared library.
 See #13 */
 
-import bindAll from 'lodash.bindall';
+import bindAll from '../../lib/bind-all';
 import classNames from 'classnames';
-import {defineMessages, injectIntl, intlShape, FormattedMessage} from 'react-intl';
-import PropTypes from 'prop-types';
+import {defineMessages, FormattedMessage} from 'react-intl';
+import injectIntl from '../../lib/inject-intl';
 import React from 'react';
-import ReactTooltip from 'react-tooltip';
+import Tooltip from '../tooltip/tooltip.jsx';
 
 import styles from './coming-soon.module.css';
 
@@ -72,7 +72,7 @@ class ComingSoonContent extends React.Component {
     }
     render () {
         return (
-            <ReactTooltip
+            <Tooltip
                 afterHide={this.setHide}
                 afterShow={this.setShow}
                 className={classNames(
@@ -92,13 +92,6 @@ class ComingSoonContent extends React.Component {
         );
     }
 }
-
-ComingSoonContent.propTypes = {
-    className: PropTypes.string,
-    intl: intlShape,
-    place: PropTypes.oneOf(['top', 'right', 'bottom', 'left']),
-    tooltipId: PropTypes.string.isRequired
-};
 
 ComingSoonContent.defaultProps = {
     place: 'bottom'
@@ -125,16 +118,6 @@ const ComingSoonTooltip = props => (
         />
     </div>
 );
-
-ComingSoonTooltip.propTypes = {
-    children: PropTypes.node.isRequired,
-    className: PropTypes.string,
-    delayHide: PropTypes.number,
-    delayShow: PropTypes.number,
-    place: PropTypes.oneOf(['top', 'right', 'bottom', 'left']),
-    tooltipClassName: PropTypes.string,
-    tooltipId: PropTypes.string.isRequired
-};
 
 ComingSoonTooltip.defaultProps = {
     delayHide: 0,

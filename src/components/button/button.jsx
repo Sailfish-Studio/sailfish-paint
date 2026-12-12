@@ -6,7 +6,6 @@ See #13 */
 THIS WAS CHANGED ON 10/25/2017 BY @mewtaylor TO ADD HANDLING FOR DISABLED STATES.*/
 
 import classNames from 'classnames';
-import PropTypes from 'prop-types';
 import React from 'react';
 
 import styles from './button.module.css';
@@ -42,14 +41,4 @@ const ButtonComponent = ({
     );
 };
 
-ButtonComponent.propTypes = {
-    children: PropTypes.node,
-    className: PropTypes.string,
-    disabled: PropTypes.oneOfType([
-        PropTypes.string,
-        PropTypes.bool
-    ]),
-    highlighted: PropTypes.bool,
-    onClick: PropTypes.func.isRequired
-};
 export default ButtonComponent;

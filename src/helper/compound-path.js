@@ -9,7 +9,6 @@ const isCompoundPathChild = function (item) {
     return false;
 };
 
-
 const getItemsCompoundPath = function (item) {
     const itemParent = item.parent;
 

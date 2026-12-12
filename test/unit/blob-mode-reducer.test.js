@@ -1,4 +1,4 @@
-import {test} from 'node:test';
+import {test} from 'vitest';
 import assert from 'node:assert';
 import brushReducer, {changeBrushSize} from '../../src/reducers/brush-mode';
 import eraserReducer, {changeBrushSize as changeEraserSize} from '../../src/reducers/eraser-mode';

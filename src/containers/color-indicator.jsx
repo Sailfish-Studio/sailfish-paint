@@ -1,8 +1,7 @@
-import PropTypes from 'prop-types';
 import React from 'react';
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 import parseColor from 'parse-color';
-import {injectIntl, intlShape} from 'react-intl';
+import injectIntl from '../lib/inject-intl';
 
 import {getSelectedLeafItems} from '../helper/selection';
 import Formats, {isBitmap} from '../lib/format';
@@ -144,27 +143,6 @@ const makeColorIndicator = (label, isStroke) => {
             );
         }
     }
-
-    ColorIndicator.propTypes = {
-        colorIndex: PropTypes.number.isRequired,
-        disabled: PropTypes.bool.isRequired,
-        color: PropTypes.string,
-        color2: PropTypes.string,
-        colorModalVisible: PropTypes.bool.isRequired,
-        fillBitmapShapes: PropTypes.bool.isRequired,
-        format: PropTypes.oneOf(Object.keys(Formats)),
-        gradientType: PropTypes.oneOf(Object.keys(GradientTypes)).isRequired,
-        intl: intlShape,
-        isEyeDropping: PropTypes.bool.isRequired,
-        onChangeColorIndex: PropTypes.func.isRequired,
-        onChangeColor: PropTypes.func.isRequired,
-        onChangeGradientType: PropTypes.func,
-        onChangeStrokeWidth: PropTypes.func,
-        onCloseColor: PropTypes.func.isRequired,
-        onUpdateImage: PropTypes.func.isRequired,
-        setSelectedItems: PropTypes.func.isRequired,
-        textEditTarget: PropTypes.number
-    };
 
     return injectIntl(ColorIndicator);
 };

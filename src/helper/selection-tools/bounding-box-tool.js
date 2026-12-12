@@ -1,5 +1,5 @@
 import paper from '@sailfish/paper';
-import keyMirror from 'keymirror';
+import keyMirror from '../../lib/key-mirror';
 
 import {getSelectedRootItems} from '../selection';
 import {getGuideColor, removeBoundsPath, removeBoundsHandles} from '../guides';

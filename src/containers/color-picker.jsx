@@ -1,8 +1,7 @@
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 import {connect} from 'react-redux';
 import paper from '@sailfish/paper';
 import parseColor from 'parse-color';
-import PropTypes from 'prop-types';
 import React from 'react';
 
 import {changeColorIndex} from '../reducers/color-index';
@@ -210,23 +209,6 @@ class ColorPicker extends React.Component {
         );
     }
 }
-
-ColorPicker.propTypes = {
-    color: PropTypes.string,
-    color2: PropTypes.string,
-    colorIndex: PropTypes.number.isRequired,
-    gradientType: PropTypes.oneOf(Object.keys(GradientTypes)).isRequired,
-    isEyeDropping: PropTypes.bool.isRequired,
-    mode: PropTypes.oneOf(Object.keys(Modes)),
-    onActivateEyeDropper: PropTypes.func.isRequired,
-    onChangeColor: PropTypes.func.isRequired,
-    onChangeGradientType: PropTypes.func,
-    onSelectColor: PropTypes.func.isRequired,
-    onSelectColor2: PropTypes.func.isRequired,
-    onSwap: PropTypes.func,
-    rtl: PropTypes.bool.isRequired,
-    shouldShowGradientTools: PropTypes.bool.isRequired
-};
 
 const mapStateToProps = state => ({
     colorIndex: state.scratchPaint.fillMode.colorIndex,

@@ -1,6 +1,5 @@
 import classNames from 'classnames';
 import React from 'react';
-import PropTypes from 'prop-types';
 
 import styles from './input-group.module.css';
 
@@ -14,12 +13,5 @@ const InputGroup = props => (
         {props.children}
     </div>
 );
-
-InputGroup.propTypes = {
-    children: PropTypes.node.isRequired,
-    className: PropTypes.string,
-    disabled: PropTypes.bool,
-    rtl: PropTypes.bool
-};
 
 export default InputGroup;

@@ -1,7 +1,6 @@
-import PropTypes from 'prop-types';
 import React from 'react';
 import {connect} from 'react-redux';
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 import Modes from '../lib/modes';
 
 import {changeMode} from '../reducers/modes';
@@ -71,18 +70,6 @@ class ReshapeMode extends React.Component {
         );
     }
 }
-
-ReshapeMode.propTypes = {
-    clearHoveredItem: PropTypes.func.isRequired,
-    clearSelectedItems: PropTypes.func.isRequired,
-    handleMouseDown: PropTypes.func.isRequired,
-    hoveredItemId: PropTypes.number,
-    isReshapeModeActive: PropTypes.bool.isRequired,
-    onUpdateImage: PropTypes.func.isRequired,
-    setHoveredItem: PropTypes.func.isRequired,
-    setSelectedItems: PropTypes.func.isRequired,
-    switchToTextTool: PropTypes.func.isRequired
-};
 
 const mapStateToProps = state => ({
     isReshapeModeActive: state.scratchPaint.mode === Modes.RESHAPE,

@@ -1,8 +1,7 @@
 import paper from '@sailfish/paper';
-import bindAll from 'lodash.bindall';
-import PropTypes from 'prop-types';
+import bindAll from '../lib/bind-all';
 import React from 'react';
-import omit from 'lodash.omit';
+import omit from '../lib/omit';
 import {connect} from 'react-redux';
 
 import {
@@ -107,17 +106,6 @@ const CopyPasteHOC = function (WrappedComponent) {
         }
     }
 
-    CopyPasteWrapper.propTypes = {
-        clearSelectedItems: PropTypes.func.isRequired,
-        clipboardItems: PropTypes.arrayOf(PropTypes.array),
-        format: PropTypes.oneOf(Object.keys(Formats)),
-        incrementPasteOffset: PropTypes.func.isRequired,
-        mode: PropTypes.oneOf(Object.keys(Modes)),
-        onUpdateImage: PropTypes.func.isRequired,
-        pasteOffset: PropTypes.number,
-        setClipboardItems: PropTypes.func.isRequired,
-        setSelectedItems: PropTypes.func.isRequired
-    };
     const mapStateToProps = state => ({
         clipboardItems: state.scratchPaint.clipboard.items,
         format: state.scratchPaint.format,

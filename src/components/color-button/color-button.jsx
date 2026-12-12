@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 
 import {MIXED} from '../../helper/style-path';
@@ -53,14 +52,6 @@ const ColorButtonComponent = props => (
         <div className={styles.colorButtonArrow}>▾</div>
     </div>
 );
-
-ColorButtonComponent.propTypes = {
-    color: PropTypes.string,
-    color2: PropTypes.string,
-    gradientType: PropTypes.oneOf(Object.keys(GradientTypes)).isRequired,
-    onClick: PropTypes.func.isRequired,
-    outline: PropTypes.bool.isRequired
-};
 
 ColorButtonComponent.defaultProps = {
     outline: false

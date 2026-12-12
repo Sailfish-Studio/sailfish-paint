@@ -1,11 +1,9 @@
 import paper from '@sailfish/paper';
-import PropTypes from 'prop-types';
 import React from 'react';
 import {connect} from 'react-redux';
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 import Modes from '../lib/modes';
 import {MIXED} from '../helper/style-path';
-import ColorStyleProptype from '../lib/color-style-proptype';
 import GradientTypes from '../lib/gradient-types';
 
 import {changeFillColor, clearFillGradient, DEFAULT_COLOR} from '../reducers/fill-style';
@@ -126,25 +124,6 @@ class OvalMode extends React.Component {
         );
     }
 }
-
-OvalMode.propTypes = {
-    clearFillGradient: PropTypes.func.isRequired,
-    clearStrokeGradient: PropTypes.func.isRequired,
-    clearSelectedItems: PropTypes.func.isRequired,
-    colorState: PropTypes.shape({
-        fillColor: ColorStyleProptype,
-        strokeColor: ColorStyleProptype,
-        strokeWidth: PropTypes.number
-    }).isRequired,
-    handleMouseDown: PropTypes.func.isRequired,
-    isOvalModeActive: PropTypes.bool.isRequired,
-    onChangeFillColor: PropTypes.func.isRequired,
-    onChangeStrokeColor: PropTypes.func.isRequired,
-    onUpdateImage: PropTypes.func.isRequired,
-    selectedItems: PropTypes.arrayOf(PropTypes.instanceOf(paper.Item)),
-    setCursor: PropTypes.func.isRequired,
-    setSelectedItems: PropTypes.func.isRequired
-};
 
 const mapStateToProps = state => ({
     colorState: state.scratchPaint.color,

@@ -1,6 +1,6 @@
 import paper from '@sailfish/paper';
 import log from '../../log/log';
-import keyMirror from 'keymirror';
+import keyMirror from '../../lib/key-mirror';
 
 import Modes from '../../lib/modes';
 import {isBoundsItem} from '../item';

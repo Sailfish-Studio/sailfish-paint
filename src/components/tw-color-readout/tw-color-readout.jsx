@@ -1,6 +1,5 @@
 import React from 'react';
-import PropTypes from 'prop-types';
-import bindAll from 'lodash.bindall';
+import bindAll from '../../lib/bind-all';
 import Input from '../forms/input.jsx';
 import BufferedInputHOC from '../forms/buffered-input-hoc.jsx';
 
@@ -34,10 +33,5 @@ class TWColorReadout extends React.Component {
         );
     }
 }
-
-TWColorReadout.propTypes = {
-    value: PropTypes.number,
-    onChange: PropTypes.func
-};
 
 export default TWColorReadout;

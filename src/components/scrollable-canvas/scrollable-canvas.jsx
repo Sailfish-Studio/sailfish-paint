@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 
 import styles from './scrollable-canvas.module.css';
 
@@ -52,17 +51,5 @@ const ScrollableCanvasComponent = props => (
         </div>
     </div>
 );
-
-ScrollableCanvasComponent.propTypes = {
-    children: PropTypes.node.isRequired,
-    hideScrollbars: PropTypes.bool,
-    horizontalScrollLengthPercent: PropTypes.number,
-    horizontalScrollStartPercent: PropTypes.number,
-    onHorizontalScrollbarMouseDown: PropTypes.func.isRequired,
-    onVerticalScrollbarMouseDown: PropTypes.func.isRequired,
-    style: PropTypes.string,
-    verticalScrollLengthPercent: PropTypes.number,
-    verticalScrollStartPercent: PropTypes.number
-};
 
 export default ScrollableCanvasComponent;

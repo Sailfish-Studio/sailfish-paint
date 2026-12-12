@@ -1,10 +1,8 @@
 import paper from '@sailfish/paper';
-import PropTypes from 'prop-types';
 import React from 'react';
 import {connect} from 'react-redux';
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 import Modes from '../lib/modes';
-import ColorStyleProptype from '../lib/color-style-proptype';
 import {MIXED} from '../helper/style-path';
 
 import {changeFillColor, DEFAULT_COLOR} from '../reducers/fill-style';
@@ -92,21 +90,6 @@ class BitOvalMode extends React.Component {
         );
     }
 }
-
-BitOvalMode.propTypes = {
-    clearSelectedItems: PropTypes.func.isRequired,
-    color: ColorStyleProptype,
-    filled: PropTypes.bool,
-    handleMouseDown: PropTypes.func.isRequired,
-    isOvalModeActive: PropTypes.bool.isRequired,
-    onChangeFillColor: PropTypes.func.isRequired,
-    onUpdateImage: PropTypes.func.isRequired,
-    selectedItems: PropTypes.arrayOf(PropTypes.instanceOf(paper.Item)),
-    setCursor: PropTypes.func.isRequired,
-    setSelectedItems: PropTypes.func.isRequired,
-    thickness: PropTypes.number.isRequired,
-    zoom: PropTypes.number.isRequired
-};
 
 const mapStateToProps = state => ({
     color: state.scratchPaint.color.fillColor,

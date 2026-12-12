@@ -1,5 +1,4 @@
-import bindAll from 'lodash.bindall';
-import PropTypes from 'prop-types';
+import bindAll from '../lib/bind-all';
 import React from 'react';
 import {connect} from 'react-redux';
 import paper from '@sailfish/paper';
@@ -361,33 +360,6 @@ class PaperCanvas extends React.Component {
     }
 }
 
-PaperCanvas.propTypes = {
-    canvasRef: PropTypes.func,
-    changeFormat: PropTypes.func.isRequired,
-    clearHoveredItem: PropTypes.func.isRequired,
-    clearPasteOffset: PropTypes.func.isRequired,
-    clearSelectedItems: PropTypes.func.isRequired,
-    clearUndo: PropTypes.func.isRequired,
-    cursor: PropTypes.string,
-    format: PropTypes.oneOf(Object.keys(Formats)),
-    image: PropTypes.oneOfType([
-        PropTypes.string,
-        PropTypes.instanceOf(HTMLImageElement)
-    ]),
-    imageFormat: PropTypes.string, // The incoming image's data format, used during import. The user could switch this.
-    imageId: PropTypes.string,
-    rotationCenterX: PropTypes.number,
-    rotationCenterY: PropTypes.number,
-    saveZoomLevel: PropTypes.func.isRequired,
-    setZoomLevelId: PropTypes.func.isRequired,
-    theme: PropTypes.string,
-    undoSnapshot: PropTypes.func.isRequired,
-    updateViewBounds: PropTypes.func.isRequired,
-    zoomLevelId: PropTypes.string,
-    zoomLevels: PropTypes.shape({
-        currentZoomLevelId: PropTypes.string
-    })
-};
 const mapStateToProps = state => ({
     mode: state.scratchPaint.mode,
     cursor: state.scratchPaint.cursor,

@@ -1,7 +1,6 @@
-import bindAll from 'lodash.bindall';
-import PropTypes from 'prop-types';
+import bindAll from '../lib/bind-all';
 import React from 'react';
-import omit from 'lodash.omit';
+import omit from '../lib/omit';
 import {connect} from 'react-redux';
 
 import {getSelectedLeafItems} from '../helper/selection';
@@ -58,18 +57,6 @@ const UndoHOC = function (WrappedComponent) {
             );
         }
     }
-
-    UndoWrapper.propTypes = {
-        format: PropTypes.oneOf(Object.keys(Formats)),
-        onRedo: PropTypes.func.isRequired,
-        onUndo: PropTypes.func.isRequired,
-        onUpdateImage: PropTypes.func.isRequired,
-        setSelectedItems: PropTypes.func.isRequired,
-        undoState: PropTypes.shape({
-            stack: PropTypes.arrayOf(PropTypes.object).isRequired,
-            pointer: PropTypes.number.isRequired
-        })
-    };
 
     const mapStateToProps = state => ({
         format: state.scratchPaint.format,

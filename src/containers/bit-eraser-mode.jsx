@@ -1,7 +1,6 @@
-import PropTypes from 'prop-types';
 import React from 'react';
 import {connect} from 'react-redux';
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 import Modes from '../lib/modes';
 
 import {changeMode} from '../reducers/modes';
@@ -67,14 +66,6 @@ class BitEraserMode extends React.Component {
         );
     }
 }
-
-BitEraserMode.propTypes = {
-    bitEraserSize: PropTypes.number.isRequired,
-    clearSelectedItems: PropTypes.func.isRequired,
-    handleMouseDown: PropTypes.func.isRequired,
-    isBitEraserModeActive: PropTypes.bool.isRequired,
-    onUpdateImage: PropTypes.func.isRequired
-};
 
 const mapStateToProps = state => ({
     bitEraserSize: state.scratchPaint.bitEraserSize,

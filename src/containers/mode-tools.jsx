@@ -1,8 +1,7 @@
 import paper from '@sailfish/paper';
 import React from 'react';
-import PropTypes from 'prop-types';
 import {connect} from 'react-redux';
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 
 import CopyPasteHOC from '../hocs/copy-paste-hoc.jsx';
 import ModeToolsComponent from '../components/mode-tools/mode-tools.jsx';
@@ -227,20 +226,6 @@ class ModeTools extends React.Component {
         );
     }
 }
-
-ModeTools.propTypes = {
-    clearSelectedItems: PropTypes.func.isRequired,
-    format: PropTypes.oneOf(Object.keys(Formats)),
-    mode: PropTypes.oneOf(Object.keys(Modes)),
-    onCopyToClipboard: PropTypes.func.isRequired,
-    onManageFonts: PropTypes.func,
-    onPasteFromClipboard: PropTypes.func.isRequired,
-    onUpdateImage: PropTypes.func.isRequired,
-    // Listen on selected items to update hasSelectedPoints
-    selectedItems:
-        PropTypes.arrayOf(PropTypes.instanceOf(paper.Item)), // eslint-disable-line react/no-unused-prop-types
-    setSelectedItems: PropTypes.func.isRequired
-};
 
 const mapStateToProps = state => ({
     format: state.scratchPaint.format,

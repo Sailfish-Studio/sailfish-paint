@@ -1,7 +1,6 @@
-import bindAll from 'lodash.bindall';
-import PropTypes from 'prop-types';
+import bindAll from '../lib/bind-all';
 import React from 'react';
-import omit from 'lodash.omit';
+import omit from '../lib/omit';
 import {connect} from 'react-redux';
 
 import CopyPasteHOC from './copy-paste-hoc.jsx';
@@ -153,20 +152,6 @@ const KeyboardShortcutsHOC = function (WrappedComponent) {
             );
         }
     }
-
-    KeyboardShortcutsWrapper.propTypes = {
-        changeMode: PropTypes.func.isRequired,
-        clearSelectedItems: PropTypes.func.isRequired,
-        format: PropTypes.oneOf(Object.keys(Formats)),
-        mode: PropTypes.oneOf(Object.keys(Modes)).isRequired,
-        onCopyToClipboard: PropTypes.func.isRequired,
-        onPasteFromClipboard: PropTypes.func.isRequired,
-        onRedo: PropTypes.func.isRequired,
-        onUndo: PropTypes.func.isRequired,
-        onUpdateImage: PropTypes.func.isRequired,
-        setSelectedItems: PropTypes.func.isRequired,
-        textEditing: PropTypes.bool.isRequired
-    };
 
     const mapStateToProps = state => ({
         mode: state.scratchPaint.mode,

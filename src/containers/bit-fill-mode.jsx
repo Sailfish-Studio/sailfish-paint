@@ -1,7 +1,6 @@
-import PropTypes from 'prop-types';
 import React from 'react';
 import {connect} from 'react-redux';
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 import Modes from '../lib/modes';
 import GradientTypes from '../lib/gradient-types';
 
@@ -98,19 +97,6 @@ class BitFillMode extends React.Component {
         );
     }
 }
-
-BitFillMode.propTypes = {
-    changeGradientType: PropTypes.func.isRequired,
-    clearSelectedItems: PropTypes.func.isRequired,
-    color: PropTypes.string,
-    color2: PropTypes.string,
-    styleGradientType: PropTypes.oneOf(Object.keys(GradientTypes)).isRequired,
-    fillModeGradientType: PropTypes.oneOf(Object.keys(GradientTypes)),
-    handleMouseDown: PropTypes.func.isRequired,
-    isFillModeActive: PropTypes.bool.isRequired,
-    onChangeFillColor: PropTypes.func.isRequired,
-    onUpdateImage: PropTypes.func.isRequired
-};
 
 const mapStateToProps = state => ({
     fillModeGradientType: state.scratchPaint.fillMode.gradientType, // Last user-selected gradient type

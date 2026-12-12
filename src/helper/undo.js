@@ -74,7 +74,6 @@ const performUndo = function (undoState, dispatchPerformUndo, setSelectedItems, 
     }
 };
 
-
 const performRedo = function (undoState, dispatchPerformRedo, setSelectedItems, onUpdateImage) {
     if (undoState.pointer >= 0 && undoState.pointer < undoState.stack.length - 1) {
         const state = undoState.stack[undoState.pointer + 1];

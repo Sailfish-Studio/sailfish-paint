@@ -1,5 +1,4 @@
 import paper from '@sailfish/paper';
-import PropTypes from 'prop-types';
 
 import React from 'react';
 import {connect} from 'react-redux';
@@ -10,7 +9,7 @@ import {updateViewBounds} from '../reducers/view-bounds';
 import {redrawSelectionBox} from '../reducers/selected-items';
 
 import {getEventXY} from '../lib/touch-utils';
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 
 class ScrollableCanvas extends React.Component {
     static get ZOOM_INCREMENT () {
@@ -197,15 +196,6 @@ class ScrollableCanvas extends React.Component {
     }
 }
 
-ScrollableCanvas.propTypes = {
-    canvas: PropTypes.instanceOf(Element),
-    children: PropTypes.node.isRequired,
-    hideScrollbars: PropTypes.bool,
-    redrawSelectionBox: PropTypes.func.isRequired,
-    style: PropTypes.string,
-    updateViewBounds: PropTypes.func.isRequired
-};
-
 const mapStateToProps = state => ({
     viewBounds: state.scratchPaint.viewBounds
 });
@@ -217,7 +207,6 @@ const mapDispatchToProps = dispatch => ({
         dispatch(updateViewBounds(matrix));
     }
 });
-
 
 export default connect(
     mapStateToProps,

@@ -1,7 +1,6 @@
-import PropTypes from 'prop-types';
 import React from 'react';
 import {connect} from 'react-redux';
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 import Modes from '../lib/modes';
 import GradientTypes from '../lib/gradient-types';
 import FillTool from '../helper/tools/fill-tool';
@@ -107,22 +106,6 @@ class FillMode extends React.Component {
         );
     }
 }
-
-FillMode.propTypes = {
-    changeGradientType: PropTypes.func.isRequired,
-    clearHoveredItem: PropTypes.func.isRequired,
-    clearSelectedItems: PropTypes.func.isRequired,
-    fillColor: PropTypes.string,
-    fillColor2: PropTypes.string,
-    fillStyleGradientType: PropTypes.oneOf(Object.keys(GradientTypes)).isRequired,
-    fillModeGradientType: PropTypes.oneOf(Object.keys(GradientTypes)),
-    handleMouseDown: PropTypes.func.isRequired,
-    hoveredItemId: PropTypes.number,
-    isFillModeActive: PropTypes.bool.isRequired,
-    onChangeFillColor: PropTypes.func.isRequired,
-    onUpdateImage: PropTypes.func.isRequired,
-    setHoveredItem: PropTypes.func.isRequired
-};
 
 const mapStateToProps = state => ({
     fillModeGradientType: state.scratchPaint.fillMode.gradientType, // Last user-selected gradient type

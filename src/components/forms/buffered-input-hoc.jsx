@@ -2,8 +2,7 @@
 @todo This file is copied from GUI and should be pulled out into a shared library.
 See https://github.com/LLK/scratch-paint/issues/13 */
 
-import bindAll from 'lodash.bindall';
-import PropTypes from 'prop-types';
+import bindAll from '../../lib/bind-all';
 import React from 'react';
 
 /**
@@ -54,11 +53,6 @@ export default function (Input) {
             );
         }
     }
-
-    BufferedInput.propTypes = {
-        onSubmit: PropTypes.func.isRequired,
-        value: PropTypes.oneOfType([PropTypes.string, PropTypes.number])
-    };
 
     return BufferedInput;
 }

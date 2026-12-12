@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import ToolSelectComponent from '../tool-select-base/tool-select-base.jsx';
 import messages from '../../lib/messages.js';
 import lineIcon from './line.svg';
@@ -13,10 +12,5 @@ const BitLineComponent = props => (
         keybinding="L"
     />
 );
-
-BitLineComponent.propTypes = {
-    isSelected: PropTypes.bool.isRequired,
-    onMouseDown: PropTypes.func.isRequired
-};
 
 export default BitLineComponent;

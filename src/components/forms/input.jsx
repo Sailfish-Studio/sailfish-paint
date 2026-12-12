@@ -6,7 +6,6 @@ See https://github.com/LLK/scratch-paint/issues/13 */
 Edited to add range prop
 */
 
-import PropTypes from 'prop-types';
 import React from 'react';
 import classNames from 'classnames';
 
@@ -27,12 +26,6 @@ const Input = props => {
             )}
         />
     );
-};
-
-Input.propTypes = {
-    className: PropTypes.string,
-    range: PropTypes.bool,
-    small: PropTypes.bool
 };
 
 Input.defaultProps = {

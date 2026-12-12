@@ -1,7 +1,6 @@
-import PropTypes from 'prop-types';
 import React from 'react';
 import {connect} from 'react-redux';
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 import Modes from '../lib/modes';
 import Blobbiness from '../helper/blob-tools/blob';
 import {changeBrushSize} from '../reducers/eraser-mode';
@@ -59,16 +58,6 @@ class EraserMode extends React.Component {
         );
     }
 }
-
-EraserMode.propTypes = {
-    clearSelectedItems: PropTypes.func.isRequired,
-    eraserModeState: PropTypes.shape({
-        brushSize: PropTypes.number.isRequired
-    }),
-    handleMouseDown: PropTypes.func.isRequired,
-    isEraserModeActive: PropTypes.bool.isRequired,
-    onUpdateImage: PropTypes.func.isRequired
-};
 
 const mapStateToProps = state => ({
     eraserModeState: state.scratchPaint.eraserMode,

@@ -1,6 +1,5 @@
 import React from 'react';
-import PropTypes from 'prop-types';
-import Popover from 'react-popover';
+import Popover from './popover/popover.jsx';
 
 import ColorButton from './color-button/color-button.jsx';
 import ColorPicker from '../containers/color-picker.jsx';
@@ -42,22 +41,5 @@ const ColorIndicatorComponent = props => (
         </Popover>
     </InputGroup>
 );
-
-ColorIndicatorComponent.propTypes = {
-    className: PropTypes.string,
-    disabled: PropTypes.bool.isRequired,
-    color: PropTypes.string,
-    color2: PropTypes.string,
-    colorModalVisible: PropTypes.bool.isRequired,
-    gradientType: PropTypes.oneOf(Object.keys(GradientTypes)).isRequired,
-    label: PropTypes.string.isRequired,
-    onChangeColor: PropTypes.func.isRequired,
-    onChangeGradientType: PropTypes.func.isRequired,
-    onCloseColor: PropTypes.func.isRequired,
-    onOpenColor: PropTypes.func.isRequired,
-    onSwap: PropTypes.func.isRequired,
-    outline: PropTypes.bool.isRequired,
-    shouldShowGradientTools: PropTypes.bool.isRequired
-};
 
 export default ColorIndicatorComponent;

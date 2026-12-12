@@ -1,7 +1,6 @@
-import bindAll from 'lodash.bindall';
+import bindAll from '../../lib/bind-all';
 import classNames from 'classnames';
-import Popover from 'react-popover';
-import PropTypes from 'prop-types';
+import Popover from '../popover/popover.jsx';
 import React from 'react';
 
 import styles from './dropdown.module.css';
@@ -68,13 +67,5 @@ class Dropdown extends React.Component {
         );
     }
 }
-
-Dropdown.propTypes = {
-    children: PropTypes.node.isRequired,
-    className: PropTypes.string,
-    onOpen: PropTypes.func,
-    onOuterAction: PropTypes.func,
-    popoverContent: PropTypes.node.isRequired
-};
 
 export default Dropdown;

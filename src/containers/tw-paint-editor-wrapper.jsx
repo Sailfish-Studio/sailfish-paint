@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import PaintEditor from './paint-editor.jsx';
 import {connect} from 'react-redux';
 import {resetZoomLevels} from '../reducers/zoom-levels.js';
@@ -38,12 +37,6 @@ class TWPaintEditorWrapper extends React.Component {
         );
     }
 }
-
-TWPaintEditorWrapper.propTypes = {
-    width: PropTypes.number,
-    height: PropTypes.number,
-    onResetZoomLevels: PropTypes.func
-};
 
 const mapStateToProps = () => ({});
 const mapDispatchToProps = dispatch => ({

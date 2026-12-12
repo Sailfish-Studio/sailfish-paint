@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import {connect} from 'react-redux';
 
 // This is a wrapper around <img> that forces re-render when theme state updates.
@@ -13,10 +12,6 @@ const TWRenderRecoloredImage = ({
         {...props}
     />
 );
-
-TWRenderRecoloredImage.propTypes = {
-    src: PropTypes.oneOfType([PropTypes.string, PropTypes.func])
-};
 
 const mapStateToProps = state => ({
     theme: state.scratchGui ? state.scratchGui.theme.theme : ''

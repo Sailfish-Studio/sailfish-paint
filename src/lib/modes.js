@@ -1,4 +1,4 @@
-import keyMirror from 'keymirror';
+import keyMirror from './key-mirror';
 
 const vectorModesObj = {
     BRUSH: null,

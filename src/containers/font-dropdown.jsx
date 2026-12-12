@@ -1,7 +1,6 @@
 import paper from '@sailfish/paper';
 import {connect} from 'react-redux';
-import bindAll from 'lodash.bindall';
-import PropTypes from 'prop-types';
+import bindAll from '../lib/bind-all';
 import React from 'react';
 
 import FontDropdownComponent from '../components/font-dropdown/font-dropdown.jsx';
@@ -171,17 +170,6 @@ class FontDropdown extends React.Component {
         );
     }
 }
-
-FontDropdown.propTypes = {
-    changeFont: PropTypes.func.isRequired,
-    customFonts: PropTypes.arrayOf(PropTypes.shape({
-        name: PropTypes.string.isRequired,
-        family: PropTypes.string.isRequired
-    })).isRequired,
-    onManageFonts: PropTypes.func,
-    font: PropTypes.string,
-    onUpdateImage: PropTypes.func.isRequired
-};
 
 const mapStateToProps = state => ({
     font: state.scratchPaint.font,

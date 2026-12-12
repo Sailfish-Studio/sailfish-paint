@@ -4,7 +4,6 @@ See #13 */
 
 import classNames from 'classnames';
 import React from 'react';
-import PropTypes from 'prop-types';
 
 import Button from '../button/button.jsx';
 import TWRenderRecoloredImage from '../../tw-recolor/render.jsx';
@@ -36,16 +35,5 @@ const LabeledIconButton = ({
         {!hideLabel && <span className={styles.editFieldTitle}>{title}</span>}
     </Button>
 );
-
-LabeledIconButton.propTypes = {
-    className: PropTypes.string,
-    hideLabel: PropTypes.bool,
-    highlighted: PropTypes.bool,
-    imgAlt: PropTypes.string,
-    imgSrc: PropTypes.oneOfType([PropTypes.func, PropTypes.string]),
-    onClick: PropTypes.func.isRequired,
-    title: PropTypes.string.isRequired,
-    gray: PropTypes.bool
-};
 
 export default LabeledIconButton;

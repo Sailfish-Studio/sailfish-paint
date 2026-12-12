@@ -1,6 +1,5 @@
 import classNames from 'classnames';
 import React from 'react';
-import PropTypes from 'prop-types';
 
 import styles from './button-group.module.css';
 
@@ -9,10 +8,5 @@ const ButtonGroup = props => (
         {props.children}
     </div>
 );
-
-ButtonGroup.propTypes = {
-    children: PropTypes.node.isRequired,
-    className: PropTypes.string
-};
 
 export default ButtonGroup;

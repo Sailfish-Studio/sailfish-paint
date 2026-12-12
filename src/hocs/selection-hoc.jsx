@@ -1,9 +1,8 @@
 import paper from '@sailfish/paper';
 
-import PropTypes from 'prop-types';
 import React from 'react';
 import {connect} from 'react-redux';
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 
 const SelectionHOC = function (WrappedComponent) {
     class SelectionComponent extends React.Component {
@@ -41,10 +40,6 @@ const SelectionHOC = function (WrappedComponent) {
             );
         }
     }
-    SelectionComponent.propTypes = {
-        hoveredItemId: PropTypes.number
-    };
-
     const mapStateToProps = state => ({
         hoveredItemId: state.scratchPaint.hoveredItemId
     });

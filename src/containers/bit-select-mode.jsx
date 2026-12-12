@@ -1,8 +1,7 @@
 import paper from '@sailfish/paper';
-import PropTypes from 'prop-types';
 import React from 'react';
 import {connect} from 'react-redux';
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 import Modes from '../lib/modes';
 
 import {clearFillGradient} from '../reducers/fill-style';
@@ -70,17 +69,6 @@ class BitSelectMode extends React.Component {
         );
     }
 }
-
-BitSelectMode.propTypes = {
-    clearGradient: PropTypes.func.isRequired,
-    clearSelectedItems: PropTypes.func.isRequired,
-    handleMouseDown: PropTypes.func.isRequired,
-    isSelectModeActive: PropTypes.bool.isRequired,
-    onUpdateImage: PropTypes.func.isRequired,
-    selectedItems: PropTypes.arrayOf(PropTypes.instanceOf(paper.Item)),
-    setCursor: PropTypes.func.isRequired,
-    setSelectedItems: PropTypes.func.isRequired
-};
 
 const mapStateToProps = state => ({
     isSelectModeActive: state.scratchPaint.mode === Modes.BIT_SELECT,

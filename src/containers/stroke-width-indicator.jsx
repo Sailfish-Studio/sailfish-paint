@@ -1,7 +1,6 @@
 import {connect} from 'react-redux';
-import PropTypes from 'prop-types';
 import React from 'react';
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 import parseColor from 'parse-color';
 import {changeStrokeColor, changeStrokeColor2, changeStrokeGradientType} from '../reducers/stroke-style';
 import {changeStrokeWidth} from '../reducers/stroke-width';
@@ -86,18 +85,6 @@ const mapDispatchToProps = dispatch => ({
         dispatch(changeStrokeWidth(strokeWidth));
     }
 });
-
-StrokeWidthIndicator.propTypes = {
-    disabled: PropTypes.bool.isRequired,
-    format: PropTypes.oneOf(Object.keys(Formats)),
-    onChangeStrokeColor: PropTypes.func.isRequired,
-    onChangeStrokeColor2: PropTypes.func.isRequired,
-    onChangeStrokeGradientType: PropTypes.func.isRequired,
-    onChangeStrokeWidth: PropTypes.func.isRequired,
-    onUpdateImage: PropTypes.func.isRequired,
-    strokeWidth: PropTypes.number,
-    textEditTarget: PropTypes.number
-};
 
 export default connect(
     mapStateToProps,

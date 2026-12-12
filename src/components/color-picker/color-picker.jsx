@@ -1,6 +1,6 @@
 import React from 'react';
-import PropTypes from 'prop-types';
-import {defineMessages, FormattedMessage, injectIntl, intlShape} from 'react-intl';
+import {defineMessages, FormattedMessage} from 'react-intl';
+import injectIntl from '../../lib/inject-intl';
 
 import classNames from 'classnames';
 import parseColor from 'parse-color';
@@ -363,36 +363,5 @@ class ColorPickerComponent extends React.Component {
         );
     }
 }
-
-ColorPickerComponent.propTypes = {
-    alpha: PropTypes.number.isRequired,
-    onAlphaChange: PropTypes.func.isRequired,
-    hexColor: PropTypes.string,
-    onHexColorChange: PropTypes.func,
-    brightness: PropTypes.number.isRequired,
-    color: PropTypes.string,
-    color2: PropTypes.string,
-    colorIndex: PropTypes.number.isRequired,
-    gradientType: PropTypes.oneOf(Object.keys(GradientTypes)).isRequired,
-    hue: PropTypes.number.isRequired,
-    intl: intlShape.isRequired,
-    isEyeDropping: PropTypes.bool.isRequired,
-    mode: PropTypes.oneOf(Object.keys(Modes)),
-    onActivateEyeDropper: PropTypes.func.isRequired,
-    onBrightnessChange: PropTypes.func.isRequired,
-    onChangeGradientTypeHorizontal: PropTypes.func.isRequired,
-    onChangeGradientTypeRadial: PropTypes.func.isRequired,
-    onChangeGradientTypeSolid: PropTypes.func.isRequired,
-    onChangeGradientTypeVertical: PropTypes.func.isRequired,
-    onHueChange: PropTypes.func.isRequired,
-    onSaturationChange: PropTypes.func.isRequired,
-    onSelectColor: PropTypes.func.isRequired,
-    onSelectColor2: PropTypes.func.isRequired,
-    onSwap: PropTypes.func,
-    onTransparent: PropTypes.func.isRequired,
-    rtl: PropTypes.bool.isRequired,
-    saturation: PropTypes.number.isRequired,
-    shouldShowGradientTools: PropTypes.bool.isRequired
-};
 
 export default injectIntl(ColorPickerComponent);

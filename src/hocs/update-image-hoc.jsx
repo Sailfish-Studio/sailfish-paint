@@ -1,9 +1,8 @@
 import paper from '@sailfish/paper';
-import PropTypes from 'prop-types';
 import log from '../log/log';
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 import React from 'react';
-import omit from 'lodash.omit';
+import omit from '../lib/omit';
 import {connect} from 'react-redux';
 
 import {undoSnapshot} from '../reducers/undo';
@@ -185,14 +184,6 @@ const UpdateImageHOC = function (WrappedComponent) {
             );
         }
     }
-
-    UpdateImageWrapper.propTypes = {
-        format: PropTypes.oneOf(Object.keys(Formats)),
-        mode: PropTypes.oneOf(Object.keys(Modes)).isRequired,
-        onUpdateImage: PropTypes.func.isRequired,
-        undoSnapshot: PropTypes.func.isRequired,
-        updateViewBounds: PropTypes.func.isRequired
-    };
 
     const mapStateToProps = state => ({
         format: state.scratchPaint.format,

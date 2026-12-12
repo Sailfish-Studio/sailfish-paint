@@ -2,7 +2,6 @@
 @todo This file is copied from GUI and should be pulled out into a shared library.
 See https://github.com/LLK/scratch-paint/issues/13 */
 
-import PropTypes from 'prop-types';
 import React from 'react';
 
 import styles from './label.module.css';
@@ -15,12 +14,6 @@ const Label = props => (
         {props.children}
     </label>
 );
-
-Label.propTypes = {
-    children: PropTypes.node,
-    secondary: PropTypes.bool,
-    text: PropTypes.string.isRequired
-};
 
 Label.defaultProps = {
     secondary: false

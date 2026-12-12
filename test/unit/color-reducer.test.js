@@ -1,4 +1,4 @@
-import {describe, test} from 'node:test';
+import {describe, test} from 'vitest';
 import assert from 'node:assert';
 import fillColorReducer, {changeFillColor} from '../../src/reducers/fill-style';
 import strokeColorReducer, {changeStrokeColor} from '../../src/reducers/stroke-style';

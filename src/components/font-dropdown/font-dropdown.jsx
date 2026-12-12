@@ -1,5 +1,4 @@
 import classNames from 'classnames';
-import PropTypes from 'prop-types';
 import React from 'react';
 import {FormattedMessage} from 'react-intl';
 
@@ -19,11 +18,6 @@ const DisplayFont = ({font, getFontName}) => (
         {getFontName(font)}
     </span>
 );
-DisplayFont.propTypes = {
-    font: PropTypes.string.isRequired,
-    getFontName: PropTypes.func.isRequired
-};
-
 const ModeToolsComponent = props => (
     <Dropdown
         className={classNames(styles.modUnselect, styles.fontDropdown)}
@@ -172,28 +166,4 @@ const ModeToolsComponent = props => (
     </Dropdown>
 );
 
-ModeToolsComponent.propTypes = {
-    componentRef: PropTypes.func.isRequired,
-    font: PropTypes.string,
-    getFontName: PropTypes.func.isRequired,
-    onChoose: PropTypes.func.isRequired,
-    onClickOutsideDropdown: PropTypes.func,
-    customFonts: PropTypes.arrayOf(PropTypes.shape({
-        name: PropTypes.string.isRequired,
-        family: PropTypes.string.isRequired
-    })).isRequired,
-    onHoverCustom: PropTypes.func.isRequired,
-    onManageFonts: PropTypes.func,
-    onHoverChinese: PropTypes.func,
-    onHoverCurly: PropTypes.func,
-    onHoverHandwriting: PropTypes.func,
-    onHoverJapanese: PropTypes.func,
-    onHoverKorean: PropTypes.func,
-    onHoverMarker: PropTypes.func,
-    onHoverPixel: PropTypes.func,
-    onHoverMopedLike: PropTypes.func,
-    onHoverSansSerif: PropTypes.func,
-    onHoverSerif: PropTypes.func,
-    onOpenDropdown: PropTypes.func
-};
 export default ModeToolsComponent;

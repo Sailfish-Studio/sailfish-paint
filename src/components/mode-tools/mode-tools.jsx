@@ -1,6 +1,5 @@
 import classNames from 'classnames';
 import {connect} from 'react-redux';
-import PropTypes from 'prop-types';
 import React from 'react';
 
 import {changeBrushSize} from '../../reducers/brush-mode';
@@ -12,7 +11,8 @@ import {setShapesFilled} from '../../reducers/fill-bitmap-shapes';
 import FontDropdown from '../../containers/font-dropdown.jsx';
 import LiveInputHOC from '../forms/live-input-hoc.jsx';
 import Label from '../forms/label.jsx';
-import {defineMessages, injectIntl, intlShape} from 'react-intl';
+import {defineMessages} from 'react-intl';
+import injectIntl from '../../lib/inject-intl';
 import Input from '../forms/input.jsx';
 import InputGroup from '../input-group/input-group.jsx';
 import LabeledIconButton from '../labeled-icon-button/labeled-icon-button.jsx';
@@ -305,36 +305,6 @@ const ModeToolsComponent = props => {
             <div className={classNames(props.className, styles.modeTools)} />
         );
     }
-};
-
-ModeToolsComponent.propTypes = {
-    bitBrushSize: PropTypes.number,
-    bitEraserSize: PropTypes.number,
-    brushValue: PropTypes.number,
-    className: PropTypes.string,
-    clipboardItems: PropTypes.arrayOf(PropTypes.array),
-    eraserValue: PropTypes.number,
-    fillBitmapShapes: PropTypes.bool,
-    format: PropTypes.oneOf(Object.keys(Formats)),
-    hasSelectedUncurvedPoints: PropTypes.bool,
-    hasSelectedUnpointedPoints: PropTypes.bool,
-    intl: intlShape.isRequired,
-    mode: PropTypes.string.isRequired,
-    onBitBrushSliderChange: PropTypes.func.isRequired,
-    onBitEraserSliderChange: PropTypes.func.isRequired,
-    onBrushSliderChange: PropTypes.func.isRequired,
-    onCopyToClipboard: PropTypes.func.isRequired,
-    onCurvePoints: PropTypes.func.isRequired,
-    onDelete: PropTypes.func.isRequired,
-    onEraserSliderChange: PropTypes.func,
-    onFillShapes: PropTypes.func.isRequired,
-    onFlipHorizontal: PropTypes.func.isRequired,
-    onFlipVertical: PropTypes.func.isRequired,
-    onManageFonts: PropTypes.func,
-    onOutlineShapes: PropTypes.func.isRequired,
-    onPasteFromClipboard: PropTypes.func.isRequired,
-    onPointPoints: PropTypes.func.isRequired,
-    onUpdateImage: PropTypes.func.isRequired
 };
 
 const mapStateToProps = state => ({

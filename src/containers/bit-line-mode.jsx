@@ -1,7 +1,6 @@
-import PropTypes from 'prop-types';
 import React from 'react';
 import {connect} from 'react-redux';
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 import Modes from '../lib/modes';
 import {MIXED} from '../helper/style-path';
 
@@ -79,17 +78,6 @@ class BitLineMode extends React.Component {
         );
     }
 }
-
-BitLineMode.propTypes = {
-    bitBrushSize: PropTypes.number.isRequired,
-    clearGradient: PropTypes.func.isRequired,
-    clearSelectedItems: PropTypes.func.isRequired,
-    color: PropTypes.string,
-    handleMouseDown: PropTypes.func.isRequired,
-    isBitLineModeActive: PropTypes.bool.isRequired,
-    onChangeFillColor: PropTypes.func.isRequired,
-    onUpdateImage: PropTypes.func.isRequired
-};
 
 const mapStateToProps = state => ({
     bitBrushSize: state.scratchPaint.bitBrushSize,

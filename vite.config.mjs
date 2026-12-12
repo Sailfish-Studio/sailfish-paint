@@ -26,7 +26,7 @@ export default defineConfig({
             fileName: (format) => 'paint.' + (format === 'es' ? 'mjs' : 'cjs')
         },
         rollupOptions: {
-            external: ["@sailfish/fonts", "@sailfish/nanolog", "@sailfish/paper", "classnames", "keymirror", "lodash.bindall", "lodash.omit", "parse-color", "prop-types", "react", "react-dom", "react-intl", "react-intl-redux", "react-popover", "react-redux", "react-responsive", "react-style-proptype", "react-tooltip", "redux"]
+            external: ["@sailfish/fonts", "@sailfish/nanolog", "@sailfish/paper", "classnames", "parse-color", "react", "react-dom", "react-intl", "react-redux", "react-responsive", "redux"]
         }
     }
 });

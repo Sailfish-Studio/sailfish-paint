@@ -1,11 +1,9 @@
 import paper from '@sailfish/paper';
-import PropTypes from 'prop-types';
 import React from 'react';
 import {connect} from 'react-redux';
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 import Fonts from '../lib/fonts';
 import Modes from '../lib/modes';
-import ColorStyleProptype from '../lib/color-style-proptype';
 import {MIXED} from '../helper/style-path';
 
 import {changeFont} from '../reducers/font';
@@ -138,33 +136,6 @@ class TextMode extends React.Component {
         );
     }
 }
-
-TextMode.propTypes = {
-    changeFont: PropTypes.func.isRequired,
-    clearGradient: PropTypes.func.isRequired,
-    clearSelectedItems: PropTypes.func.isRequired,
-    colorState: PropTypes.shape({
-        fillColor: ColorStyleProptype,
-        strokeColor: ColorStyleProptype,
-        strokeWidth: PropTypes.number
-    }).isRequired,
-    font: PropTypes.string,
-    handleChangeModeBitText: PropTypes.func.isRequired,
-    handleChangeModeText: PropTypes.func.isRequired,
-    isBitmap: PropTypes.bool,
-    isTextModeActive: PropTypes.bool.isRequired,
-    onChangeFillColor: PropTypes.func.isRequired,
-    onChangeStrokeColor: PropTypes.func.isRequired,
-    onUpdateImage: PropTypes.func.isRequired,
-    rtl: PropTypes.bool,
-    selectedItems: PropTypes.arrayOf(PropTypes.instanceOf(paper.Item)),
-    setCursor: PropTypes.func.isRequired,
-    setSelectedItems: PropTypes.func.isRequired,
-    setTextEditTarget: PropTypes.func.isRequired,
-    textArea: PropTypes.instanceOf(Element),
-    textEditTarget: PropTypes.number,
-    viewBounds: PropTypes.instanceOf(paper.Matrix).isRequired
-};
 
 const mapStateToProps = (state, ownProps) => ({
     colorState: state.scratchPaint.color,

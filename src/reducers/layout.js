@@ -31,7 +31,6 @@ const setLayout = function (layout) {
     };
 };
 
-
 export {
     reducer as default,
     setLayout,

@@ -1,4 +1,4 @@
-import {test} from 'node:test';
+import {test} from 'vitest';
 import assert from 'node:assert';
 import Modes from '../../src/lib/modes';
 import reducer, {changeMode} from '../../src/reducers/modes';

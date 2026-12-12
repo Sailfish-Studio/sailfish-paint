@@ -1,5 +1,4 @@
 import paper from '@sailfish/paper';
-import PropTypes from 'prop-types';
 import log from '../log/log';
 import React from 'react';
 import {connect} from 'react-redux';
@@ -27,7 +26,7 @@ import EyeDropperTool from '../helper/tools/eye-dropper';
 
 import Modes, {BitmapModes, VectorModes} from '../lib/modes';
 import Formats, {isBitmap, isVector} from '../lib/format';
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 
 window.paper = paper;
 
@@ -362,57 +361,6 @@ class PaintEditor extends React.Component {
         );
     }
 }
-
-PaintEditor.propTypes = {
-    changeColorToEyeDropper: PropTypes.func,
-    changeMode: PropTypes.func.isRequired,
-    clearSelectedItems: PropTypes.func.isRequired,
-    customFonts: PropTypes.arrayOf(PropTypes.shape({
-        name: PropTypes.string.isRequired,
-        family: PropTypes.string.isRequired
-    })).isRequired,
-    onCustomFontsChanged: PropTypes.func.isRequired,
-    onManageFonts: PropTypes.func,
-    format: PropTypes.oneOf(Object.keys(Formats)), // Internal, up-to-date data format
-    fontInlineFn: PropTypes.func,
-    handleSwitchToBitmap: PropTypes.func.isRequired,
-    handleSwitchToVector: PropTypes.func.isRequired,
-    image: PropTypes.oneOfType([
-        PropTypes.string,
-        PropTypes.instanceOf(HTMLImageElement)
-    ]),
-    imageFormat: PropTypes.string, // The incoming image's data format, used during import
-    imageId: PropTypes.string,
-    isEyeDropping: PropTypes.bool,
-    mode: PropTypes.oneOf(Object.keys(Modes)).isRequired,
-    name: PropTypes.string,
-    onDeactivateEyeDropper: PropTypes.func.isRequired,
-    onKeyPress: PropTypes.func.isRequired,
-    onRedo: PropTypes.func.isRequired,
-    onUndo: PropTypes.func.isRequired,
-    onUpdateImage: PropTypes.func.isRequired,
-    onUpdateName: PropTypes.func.isRequired,
-    previousTool: PropTypes.shape({ // paper.Tool
-        activate: PropTypes.func.isRequired,
-        remove: PropTypes.func.isRequired
-    }),
-    removeTextEditTarget: PropTypes.func.isRequired,
-    rotationCenterX: PropTypes.number,
-    rotationCenterY: PropTypes.number,
-    rtl: PropTypes.bool,
-    setLayout: PropTypes.func.isRequired,
-    setSelectedItems: PropTypes.func.isRequired,
-    shouldShowRedo: PropTypes.func.isRequired,
-    shouldShowUndo: PropTypes.func.isRequired,
-    theme: PropTypes.oneOf(['light', 'dark']),
-    reduxTheme: PropTypes.oneOf(['default', 'light', 'dark']),
-    setReduxTheme: PropTypes.func.isRequired,
-    width: PropTypes.number,
-    height: PropTypes.number,
-    updateViewBounds: PropTypes.func.isRequired,
-    viewBounds: PropTypes.instanceOf(paper.Matrix).isRequired,
-    zoomLevelId: PropTypes.string
-};
 
 PaintEditor.defaultProps = {
     width: 480,

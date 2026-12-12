@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 
 import Input from './forms/input.jsx';
 import InputGroup from './input-group/input-group.jsx';
@@ -22,11 +21,5 @@ const StrokeWidthIndicatorComponent = props => (
         />
     </InputGroup>
 );
-
-StrokeWidthIndicatorComponent.propTypes = {
-    disabled: PropTypes.bool.isRequired,
-    onChangeStrokeWidth: PropTypes.func.isRequired,
-    strokeWidth: PropTypes.number
-};
 
 export default StrokeWidthIndicatorComponent;

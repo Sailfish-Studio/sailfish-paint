@@ -1,4 +1,4 @@
-import {test} from 'node:test';
+import {test} from 'vitest';
 import assert from 'node:assert';
 import Formats from '../../src/lib/format';
 import reducer, {changeFormat} from '../../src/reducers/format';

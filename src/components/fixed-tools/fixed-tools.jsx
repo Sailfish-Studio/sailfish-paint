@@ -1,6 +1,5 @@
 import classNames from 'classnames';
 import {connect} from 'react-redux';
-import PropTypes from 'prop-types';
 import React from 'react';
 import MediaQuery from 'react-responsive';
 
@@ -11,7 +10,8 @@ import BufferedInputHOC from '../forms/buffered-input-hoc.jsx';
 import Button from '../button/button.jsx';
 import ButtonGroup from '../button-group/button-group.jsx';
 import Dropdown from '../dropdown/dropdown.jsx';
-import {defineMessages, injectIntl, intlShape} from 'react-intl';
+import {defineMessages} from 'react-intl';
+import injectIntl from '../../lib/inject-intl';
 import Formats, {isVector} from '../../lib/format';
 import Input from '../forms/input.jsx';
 import InputGroup from '../input-group/input-group.jsx';
@@ -293,25 +293,6 @@ const FixedToolsComponent = props => {
             }
         </div>
     );
-};
-
-FixedToolsComponent.propTypes = {
-    canRedo: PropTypes.func.isRequired,
-    canUndo: PropTypes.func.isRequired,
-    format: PropTypes.oneOf(Object.keys(Formats)),
-    intl: intlShape,
-    name: PropTypes.string,
-    onGroup: PropTypes.func.isRequired,
-    onRedo: PropTypes.func.isRequired,
-    onSendBackward: PropTypes.func.isRequired,
-    onSendForward: PropTypes.func.isRequired,
-    onSendToBack: PropTypes.func.isRequired,
-    onSendToFront: PropTypes.func.isRequired,
-    onUndo: PropTypes.func.isRequired,
-    onUngroup: PropTypes.func.isRequired,
-    onUpdateName: PropTypes.func.isRequired,
-    rtl: PropTypes.bool.isRequired,
-    width: PropTypes.number
 };
 
 const mapStateToProps = state => ({
