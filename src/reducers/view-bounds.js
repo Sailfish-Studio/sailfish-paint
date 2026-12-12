@@ -1,4 +1,4 @@
-import paper from '@turbowarp/paper';
+import paper from '@sailfish/paper';
 import log from '../log/log';
 
 const UPDATE_VIEW_BOUNDS = '@sailfish/paint/view/UPDATE_VIEW_BOUNDS';

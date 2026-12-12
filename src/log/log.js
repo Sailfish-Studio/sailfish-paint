@@ -1,4 +1,4 @@
-import nanolog from '@turbowarp/nanolog';
+import nanolog from '@sailfish/nanolog';
 nanolog.enable();
 
 export default nanolog('@sailfish/paint');

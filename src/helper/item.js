@@ -1,4 +1,4 @@
-import paper from '@turbowarp/paper';
+import paper from '@sailfish/paper';
 
 const getRootItem = function (item) {
     if (item.parent.className === 'Layer') {
