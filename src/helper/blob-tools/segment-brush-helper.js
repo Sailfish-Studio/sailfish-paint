@@ -1,4 +1,4 @@
-import paper from '@turbowarp/paper';
+import paper from '@sailfish/paper';
 import {styleBlob} from '../../helper/style-path';
 
 /**

@@ -1,4 +1,4 @@
-import paper from '@turbowarp/paper';
+import paper from '@sailfish/paper';
 import {rectSelect} from '../guides';
 import {clearSelection, processRectangularSelection} from '../selection';
 import {getRaster} from '../layer';
