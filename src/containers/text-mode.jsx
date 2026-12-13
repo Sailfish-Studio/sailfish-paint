@@ -1,23 +1,23 @@
 import paper from '@sailfish/paper';
 import React from 'react';
 import {connect} from 'react-redux';
-import bindAll from '../lib/bind-all';
-import Fonts from '../lib/fonts';
-import Modes from '../lib/modes';
-import {MIXED} from '../helper/style-path';
+import bindAll from '../lib/bind-all.ts';
+import Fonts from '../lib/fonts.ts';
+import Modes from '../lib/modes.ts';
+import {MIXED} from '../helper/style-path.ts';
 
-import {changeFont} from '../reducers/font';
-import {changeFillColor, clearFillGradient, DEFAULT_COLOR} from '../reducers/fill-style';
-import {changeStrokeColor} from '../reducers/stroke-style';
-import {changeMode} from '../reducers/modes';
-import {setTextEditTarget} from '../reducers/text-edit-target';
-import {clearSelectedItems, setSelectedItems} from '../reducers/selected-items';
-import {setCursor} from '../reducers/cursor';
+import {changeFont} from '../reducers/font.ts';
+import {changeFillColor, clearFillGradient, DEFAULT_COLOR} from '../reducers/fill-style.ts';
+import {changeStrokeColor} from '../reducers/stroke-style.ts';
+import {changeMode} from '../reducers/modes.ts';
+import {setTextEditTarget} from '../reducers/text-edit-target.ts';
+import {clearSelectedItems, setSelectedItems} from '../reducers/selected-items.ts';
+import {setCursor} from '../reducers/cursor.ts';
 
-import {clearSelection, getSelectedLeafItems} from '../helper/selection';
-import TextTool from '../helper/tools/text-tool';
-import TextModeComponent from '../components/text-mode/text-mode.jsx';
-import BitTextModeComponent from '../components/bit-text-mode/bit-text-mode.jsx';
+import {clearSelection, getSelectedLeafItems} from '../helper/selection.ts';
+import TextTool from '../helper/tools/text-tool.js';
+import TextModeComponent from '../components/text-mode/text-mode.tsx';
+import BitTextModeComponent from '../components/bit-text-mode/bit-text-mode.tsx';
 
 class TextMode extends React.Component {
     constructor (props) {

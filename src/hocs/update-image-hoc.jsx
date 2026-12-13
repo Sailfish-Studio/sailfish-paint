@@ -1,28 +1,28 @@
 import paper from '@sailfish/paper';
-import log from '../log/log';
-import bindAll from '../lib/bind-all';
+import log from '../log/log.ts';
+import bindAll from '../lib/bind-all.ts';
 import React from 'react';
-import omit from '../lib/omit';
+import omit from '../lib/omit.ts';
 import {connect} from 'react-redux';
 
-import {undoSnapshot} from '../reducers/undo';
-import {setSelectedItems} from '../reducers/selected-items';
-import {updateViewBounds} from '../reducers/view-bounds';
+import {undoSnapshot} from '../reducers/undo.ts';
+import {setSelectedItems} from '../reducers/selected-items.ts';
+import {updateViewBounds} from '../reducers/view-bounds.ts';
 
-import {getSelectedLeafItems} from '../helper/selection';
-import {getRaster, hideGuideLayers, showGuideLayers} from '../helper/layer';
-import {commitRectToBitmap, commitOvalToBitmap, commitSelectionToBitmap, getHitBounds} from '../helper/bitmap';
-import {performSnapshot} from '../helper/undo';
-import {scaleWithStrokes} from '../helper/math';
+import {getSelectedLeafItems} from '../helper/selection.ts';
+import {getRaster, hideGuideLayers, showGuideLayers} from '../helper/layer.ts';
+import {commitRectToBitmap, commitOvalToBitmap, commitSelectionToBitmap, getHitBounds} from '../helper/bitmap.ts';
+import {performSnapshot} from '../helper/undo.ts';
+import {scaleWithStrokes} from '../helper/math.ts';
 
 import {
     ART_BOARD_WIDTH, ART_BOARD_HEIGHT, SVG_ART_BOARD_WIDTH, SVG_ART_BOARD_HEIGHT,
     setWorkspaceBounds
-} from '../helper/view';
+} from '../helper/view.ts';
 
-import Modes, {BitmapModes} from '../lib/modes';
-import Formats, {isBitmap, isVector} from '../lib/format';
-import {isImportingImage} from '../lib/tw-is-importing-image';
+import Modes, {BitmapModes} from '../lib/modes.ts';
+import Formats, {isBitmap, isVector} from '../lib/format.ts';
+import {isImportingImage} from '../lib/tw-is-importing-image.ts';
 
 const UpdateImageHOC = function (WrappedComponent) {
     class UpdateImageWrapper extends React.Component {

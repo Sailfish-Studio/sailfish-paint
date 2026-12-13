@@ -1,4 +1,4 @@
-import bindAll from '../../lib/bind-all';
+import bindAll from '../../lib/bind-all.ts';
 import React from 'react';
 
 /**

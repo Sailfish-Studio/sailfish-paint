@@ -1,7 +1,7 @@
 import paper from '@sailfish/paper';
 import classNames from 'classnames';
 import {defineMessages} from 'react-intl';
-import injectIntl from '../../lib/inject-intl';
+import injectIntl from '../../lib/inject-intl.tsx';
 import React from 'react';
 
 import PaperCanvas from '../../containers/paper-canvas.jsx';
@@ -34,8 +34,8 @@ import StrokeColorIndicatorComponent from '../../containers/stroke-color-indicat
 import StrokeWidthIndicatorComponent from '../../containers/stroke-width-indicator.jsx';
 import TextMode from '../../containers/text-mode.jsx';
 
-import Formats, {isBitmap, isVector} from '../../lib/format';
-import canReadPixelsFromCanvas from '../../lib/tw-canvas-readback';
+import Formats, {isBitmap, isVector} from '../../lib/format.ts';
+import canReadPixelsFromCanvas from '../../lib/tw-canvas-readback.ts';
 import styles from './paint-editor.module.css';
 
 import bitmapIcon from './icons/bitmap.svg';

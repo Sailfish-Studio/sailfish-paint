@@ -2,23 +2,23 @@ import classNames from 'classnames';
 import {connect} from 'react-redux';
 import React from 'react';
 
-import {changeBrushSize} from '../../reducers/brush-mode';
-import {changeBrushSize as changeEraserSize} from '../../reducers/eraser-mode';
-import {changeBitBrushSize} from '../../reducers/bit-brush-size';
-import {changeBitEraserSize} from '../../reducers/bit-eraser-size';
-import {setShapesFilled} from '../../reducers/fill-bitmap-shapes';
+import {changeBrushSize} from '../../reducers/brush-mode.ts';
+import {changeBrushSize as changeEraserSize} from '../../reducers/eraser-mode.ts';
+import {changeBitBrushSize} from '../../reducers/bit-brush-size.ts';
+import {changeBitEraserSize} from '../../reducers/bit-eraser-size.ts';
+import {setShapesFilled} from '../../reducers/fill-bitmap-shapes.ts';
 
 import FontDropdown from '../../containers/font-dropdown.jsx';
 import LiveInputHOC from '../forms/live-input-hoc.jsx';
 import Label from '../forms/label.jsx';
 import {defineMessages} from 'react-intl';
-import injectIntl from '../../lib/inject-intl';
+import injectIntl from '../../lib/inject-intl.tsx';
 import Input from '../forms/input.jsx';
 import InputGroup from '../input-group/input-group.jsx';
 import LabeledIconButton from '../labeled-icon-button/labeled-icon-button.jsx';
-import Modes from '../../lib/modes';
-import Formats, {isBitmap, isVector} from '../../lib/format';
-import {hideLabel} from '../../lib/hide-label';
+import Modes from '../../lib/modes.ts';
+import Formats, {isBitmap, isVector} from '../../lib/format.ts';
+import {hideLabel} from '../../lib/hide-label.ts';
 import styles from './mode-tools.module.css';
 
 import copyIcon from './icons/copy.svg?recolor';
@@ -39,7 +39,7 @@ import bitRectIcon from '../bit-rect-mode/rectangle.svg';
 import bitOvalOutlinedIcon from '../bit-oval-mode/oval-outlined.svg';
 import bitRectOutlinedIcon from '../bit-rect-mode/rectangle-outlined.svg';
 
-import {MAX_STROKE_WIDTH} from '../../reducers/stroke-width';
+import {MAX_STROKE_WIDTH} from '../../reducers/stroke-width.ts';
 
 const LiveInput = LiveInputHOC(Input);
 const ModeToolsComponent = props => {

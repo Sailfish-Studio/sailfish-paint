@@ -1,20 +1,20 @@
 import paper from '@sailfish/paper';
 import React from 'react';
 import {connect} from 'react-redux';
-import bindAll from '../lib/bind-all';
-import Modes from '../lib/modes';
-import {MIXED} from '../helper/style-path';
-import GradientTypes from '../lib/gradient-types';
+import bindAll from '../lib/bind-all.ts';
+import Modes from '../lib/modes.ts';
+import {MIXED} from '../helper/style-path.ts';
+import GradientTypes from '../lib/gradient-types.ts';
 
-import {changeFillColor, clearFillGradient, DEFAULT_COLOR} from '../reducers/fill-style';
-import {changeStrokeColor, clearStrokeGradient} from '../reducers/stroke-style';
-import {changeMode} from '../reducers/modes';
-import {clearSelectedItems, setSelectedItems} from '../reducers/selected-items';
-import {setCursor} from '../reducers/cursor';
+import {changeFillColor, clearFillGradient, DEFAULT_COLOR} from '../reducers/fill-style.ts';
+import {changeStrokeColor, clearStrokeGradient} from '../reducers/stroke-style.ts';
+import {changeMode} from '../reducers/modes.ts';
+import {clearSelectedItems, setSelectedItems} from '../reducers/selected-items.ts';
+import {setCursor} from '../reducers/cursor.ts';
 
-import {clearSelection, getSelectedLeafItems} from '../helper/selection';
-import RectTool from '../helper/tools/rect-tool';
-import RectModeComponent from '../components/rect-mode/rect-mode.jsx';
+import {clearSelection, getSelectedLeafItems} from '../helper/selection.ts';
+import RectTool from '../helper/tools/rect-tool.js';
+import RectModeComponent from '../components/rect-mode/rect-mode.tsx';
 
 class RectMode extends React.Component {
     constructor (props) {

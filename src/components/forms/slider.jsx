@@ -1,7 +1,7 @@
 import React from 'react';
-import bindAll from '../../lib/bind-all';
+import bindAll from '../../lib/bind-all.ts';
 import classNames from 'classnames';
-import {getEventXY} from '../../lib/touch-utils';
+import {getEventXY} from '../../lib/touch-utils.ts';
 
 import styles from './slider.module.css';
 

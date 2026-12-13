@@ -2,7 +2,7 @@
 @todo This file is copied from GUI and should be pulled out into a shared library.
 See https://github.com/LLK/scratch-paint/issues/13 */
 
-import bindAll from '../../lib/bind-all';
+import bindAll from '../../lib/bind-all.ts';
 import React from 'react';
 
 /**

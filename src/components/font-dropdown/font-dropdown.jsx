@@ -5,7 +5,7 @@ import {FormattedMessage} from 'react-intl';
 import Button from '../button/button.jsx';
 import Dropdown from '../dropdown/dropdown.jsx';
 import InputGroup from '../input-group/input-group.jsx';
-import Fonts from '../../lib/fonts';
+import Fonts from '../../lib/fonts.ts';
 import CustomFontButton from './custom-font-button.jsx';
 import styles from './font-dropdown.module.css';
 

@@ -1,6 +1,6 @@
 import React from 'react';
 import {defineMessages, FormattedMessage} from 'react-intl';
-import injectIntl from '../../lib/inject-intl';
+import injectIntl from '../../lib/inject-intl.tsx';
 
 import classNames from 'classnames';
 import parseColor from 'parse-color';
@@ -8,8 +8,8 @@ import parseColor from 'parse-color';
 import Slider, {CONTAINER_WIDTH, HANDLE_WIDTH} from '../forms/slider.jsx';
 import LabeledIconButton from '../labeled-icon-button/labeled-icon-button.jsx';
 import styles from './color-picker.module.css';
-import GradientTypes from '../../lib/gradient-types';
-import {MIXED} from '../../helper/style-path';
+import GradientTypes from '../../lib/gradient-types.ts';
+import {MIXED} from '../../helper/style-path.ts';
 
 import eyeDropperIcon from './icons/eye-dropper.svg';
 import noFillIcon from '../color-button/no-fill.svg';
@@ -19,13 +19,13 @@ import fillRadialIcon from './icons/fill-radial-enabled.svg?recolor';
 import fillSolidIcon from './icons/fill-solid-enabled.svg?recolor';
 import fillVertGradientIcon from './icons/fill-vert-gradient-enabled.svg?recolor';
 import swapIcon from './icons/swap.svg?recolor';
-import Modes from '../../lib/modes';
+import Modes from '../../lib/modes.ts';
 import alphaBackground from './alpha.png';
 import BufferedInputHOC from '../forms/buffered-input-hoc.jsx';
 import Input from '../forms/input.jsx';
-import {makeAlphaComponent} from '../../lib/tw-color-utils';
+import {makeAlphaComponent} from '../../lib/tw-color-utils.ts';
 import TWColorReadout from '../tw-color-readout/tw-color-readout.jsx';
-import TWRenderRecoloredImage from '../../tw-recolor/render.jsx';
+import TWRenderRecoloredImage from '../../tw-recolor/render.tsx';
 
 const BufferedInput = BufferedInputHOC(Input);
 

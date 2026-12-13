@@ -1,5 +1,5 @@
 import paper from '@sailfish/paper';
-import log from '../log/log';
+import log from '../log/log.ts';
 import React from 'react';
 import {connect} from 'react-redux';
 
@@ -9,24 +9,24 @@ import SelectionHOC from '../hocs/selection-hoc.jsx';
 import UndoHOC from '../hocs/undo-hoc.jsx';
 import UpdateImageHOC from '../hocs/update-image-hoc.jsx';
 
-import {changeMode} from '../reducers/modes';
-import {changeFormat} from '../reducers/format';
-import {clearSelectedItems, setSelectedItems} from '../reducers/selected-items';
-import {deactivateEyeDropper} from '../reducers/eye-dropper';
-import {setTextEditTarget} from '../reducers/text-edit-target';
-import {updateViewBounds} from '../reducers/view-bounds';
-import {setLayout} from '../reducers/layout';
-import {setTheme as setReduxTheme} from '../reducers/theme';
-import {setCustomFonts} from '../reducers/custom-fonts';
+import {changeMode} from '../reducers/modes.ts';
+import {changeFormat} from '../reducers/format.ts';
+import {clearSelectedItems, setSelectedItems} from '../reducers/selected-items.ts';
+import {deactivateEyeDropper} from '../reducers/eye-dropper.ts';
+import {setTextEditTarget} from '../reducers/text-edit-target.ts';
+import {updateViewBounds} from '../reducers/view-bounds.ts';
+import {setLayout} from '../reducers/layout.ts';
+import {setTheme as setReduxTheme} from '../reducers/theme.ts';
+import {setCustomFonts} from '../reducers/custom-fonts.ts';
 
-import {getSelectedLeafItems} from '../helper/selection';
-import {convertToBitmap, convertToVector} from '../helper/bitmap';
-import {resizeView, resetZoom, zoomOnSelection, OUTERMOST_ZOOM_LEVEL} from '../helper/view';
-import EyeDropperTool from '../helper/tools/eye-dropper';
+import {getSelectedLeafItems} from '../helper/selection.ts';
+import {convertToBitmap, convertToVector} from '../helper/bitmap.ts';
+import {resizeView, resetZoom, zoomOnSelection, OUTERMOST_ZOOM_LEVEL} from '../helper/view.ts';
+import EyeDropperTool from '../helper/tools/eye-dropper.js';
 
-import Modes, {BitmapModes, VectorModes} from '../lib/modes';
-import Formats, {isBitmap, isVector} from '../lib/format';
-import bindAll from '../lib/bind-all';
+import Modes, {BitmapModes, VectorModes} from '../lib/modes.ts';
+import Formats, {isBitmap, isVector} from '../lib/format.ts';
+import bindAll from '../lib/bind-all.ts';
 
 window.paper = paper;
 

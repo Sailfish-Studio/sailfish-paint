@@ -1,10 +1,15 @@
 import React from 'react';
 
-import ToolSelectComponent from '../tool-select-base/tool-select-base.jsx';
-import messages from '../../lib/messages.js';
+import ToolSelectComponent from '../tool-select-base/tool-select-base.tsx';
+import messages from '../../lib/messages.ts';
 import fillIcon from './fill.svg';
 
-const BitFillComponent = props => (
+interface BitFillComponentProps {
+    isSelected: boolean;
+    onMouseDown: () => void;
+}
+
+const BitFillComponent = (props: BitFillComponentProps) => (
     <ToolSelectComponent
         imgDescriptor={messages.fill}
         imgSrc={fillIcon}

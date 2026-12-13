@@ -1,16 +1,16 @@
 import React from 'react';
 import {connect} from 'react-redux';
-import bindAll from '../lib/bind-all';
-import Modes from '../lib/modes';
-import Blobbiness from '../helper/blob-tools/blob';
-import {MIXED} from '../helper/style-path';
+import bindAll from '../lib/bind-all.ts';
+import Modes from '../lib/modes.ts';
+import Blobbiness from '../helper/blob-tools/blob.js';
+import {MIXED} from '../helper/style-path.ts';
 
-import {changeFillColor, clearFillGradient, DEFAULT_COLOR} from '../reducers/fill-style';
-import {changeMode} from '../reducers/modes';
-import {clearSelectedItems} from '../reducers/selected-items';
-import {clearSelection} from '../helper/selection';
+import {changeFillColor, clearFillGradient, DEFAULT_COLOR} from '../reducers/fill-style.ts';
+import {changeMode} from '../reducers/modes.ts';
+import {clearSelectedItems} from '../reducers/selected-items.ts';
+import {clearSelection} from '../helper/selection.ts';
 
-import BrushModeComponent from '../components/brush-mode/brush-mode.jsx';
+import BrushModeComponent from '../components/brush-mode/brush-mode.tsx';
 
 class BrushMode extends React.Component {
     constructor (props) {

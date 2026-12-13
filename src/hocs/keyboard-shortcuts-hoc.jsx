@@ -1,19 +1,19 @@
-import bindAll from '../lib/bind-all';
+import bindAll from '../lib/bind-all.ts';
 import React from 'react';
-import omit from '../lib/omit';
+import omit from '../lib/omit.ts';
 import {connect} from 'react-redux';
 
 import CopyPasteHOC from './copy-paste-hoc.jsx';
 
-import {selectAllBitmap} from '../helper/bitmap';
+import {selectAllBitmap} from '../helper/bitmap.ts';
 import {clearSelection, deleteSelection, getSelectedLeafItems,
-    selectAllItems, selectAllSegments, getSelectedRootItems} from '../helper/selection';
-import {groupSelection, shouldShowGroup, ungroupSelection, shouldShowUngroup} from '../helper/group';
-import {clearSelectedItems, setSelectedItems} from '../reducers/selected-items';
-import {changeMode} from '../reducers/modes';
+    selectAllItems, selectAllSegments, getSelectedRootItems} from '../helper/selection.ts';
+import {groupSelection, shouldShowGroup, ungroupSelection, shouldShowUngroup} from '../helper/group.ts';
+import {clearSelectedItems, setSelectedItems} from '../reducers/selected-items.ts';
+import {changeMode} from '../reducers/modes.ts';
 
-import Formats, {isBitmap, isVector} from '../lib/format';
-import Modes from '../lib/modes';
+import Formats, {isBitmap, isVector} from '../lib/format.ts';
+import Modes from '../lib/modes.ts';
 
 const VECTOR_KEYBINDINGS = {
     s: Modes.SELECT,

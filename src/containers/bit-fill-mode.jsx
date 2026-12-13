@@ -1,18 +1,18 @@
 import React from 'react';
 import {connect} from 'react-redux';
-import bindAll from '../lib/bind-all';
-import Modes from '../lib/modes';
-import GradientTypes from '../lib/gradient-types';
+import bindAll from '../lib/bind-all.ts';
+import Modes from '../lib/modes.ts';
+import GradientTypes from '../lib/gradient-types.ts';
 
-import FillModeComponent from '../components/bit-fill-mode/bit-fill-mode.jsx';
+import FillModeComponent from '../components/bit-fill-mode/bit-fill-mode.tsx';
 
-import {changeFillColor, changeFillColor2, DEFAULT_COLOR} from '../reducers/fill-style';
-import {changeMode} from '../reducers/modes';
-import {clearSelectedItems} from '../reducers/selected-items';
-import {changeGradientType} from '../reducers/fill-mode-gradient-type';
-import {clearSelection} from '../helper/selection';
-import FillTool from '../helper/bit-tools/fill-tool';
-import {generateSecondaryColor, MIXED} from '../helper/style-path';
+import {changeFillColor, changeFillColor2, DEFAULT_COLOR} from '../reducers/fill-style.ts';
+import {changeMode} from '../reducers/modes.ts';
+import {clearSelectedItems} from '../reducers/selected-items.ts';
+import {changeGradientType} from '../reducers/fill-mode-gradient-type.ts';
+import {clearSelection} from '../helper/selection.ts';
+import FillTool from '../helper/bit-tools/fill-tool.js';
+import {generateSecondaryColor, MIXED} from '../helper/style-path.ts';
 
 class BitFillMode extends React.Component {
     constructor (props) {

@@ -1,14 +1,14 @@
 import {connect} from 'react-redux';
 import {defineMessages} from 'react-intl';
 
-import {changeColorIndex} from '../reducers/color-index';
-import {changeStrokeColor, changeStrokeColor2, changeStrokeGradientType} from '../reducers/stroke-style';
-import {changeStrokeWidth} from '../reducers/stroke-width';
-import {openStrokeColor, closeStrokeColor} from '../reducers/modals';
-import {getSelectedLeafItems} from '../helper/selection';
-import {setSelectedItems} from '../reducers/selected-items';
-import Modes, {GradientToolsModes} from '../lib/modes';
-import {isBitmap} from '../lib/format';
+import {changeColorIndex} from '../reducers/color-index.ts';
+import {changeStrokeColor, changeStrokeColor2, changeStrokeGradientType} from '../reducers/stroke-style.ts';
+import {changeStrokeWidth} from '../reducers/stroke-width.ts';
+import {openStrokeColor, closeStrokeColor} from '../reducers/modals.ts';
+import {getSelectedLeafItems} from '../helper/selection.ts';
+import {setSelectedItems} from '../reducers/selected-items.ts';
+import Modes, {GradientToolsModes} from '../lib/modes.ts';
+import {isBitmap} from '../lib/format.ts';
 
 import makeColorIndicator from './color-indicator.jsx';
 

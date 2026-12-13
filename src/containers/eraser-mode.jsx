@@ -1,12 +1,12 @@
 import React from 'react';
 import {connect} from 'react-redux';
-import bindAll from '../lib/bind-all';
-import Modes from '../lib/modes';
-import Blobbiness from '../helper/blob-tools/blob';
-import {changeBrushSize} from '../reducers/eraser-mode';
-import {clearSelectedItems} from '../reducers/selected-items';
-import EraserModeComponent from '../components/eraser-mode/eraser-mode.jsx';
-import {changeMode} from '../reducers/modes';
+import bindAll from '../lib/bind-all.ts';
+import Modes from '../lib/modes.ts';
+import Blobbiness from '../helper/blob-tools/blob.js';
+import {changeBrushSize} from '../reducers/eraser-mode.ts';
+import {clearSelectedItems} from '../reducers/selected-items.ts';
+import EraserModeComponent from '../components/eraser-mode/eraser-mode.tsx';
+import {changeMode} from '../reducers/modes.ts';
 
 class EraserMode extends React.Component {
     constructor (props) {

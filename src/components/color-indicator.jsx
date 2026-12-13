@@ -6,7 +6,7 @@ import ColorPicker from '../containers/color-picker.jsx';
 import InputGroup from './input-group/input-group.jsx';
 import Label from './forms/label.jsx';
 
-import GradientTypes from '../lib/gradient-types';
+import GradientTypes from '../lib/gradient-types.ts';
 
 const ColorIndicatorComponent = props => (
     <InputGroup

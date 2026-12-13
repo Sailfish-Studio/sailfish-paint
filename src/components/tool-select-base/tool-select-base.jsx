@@ -1,6 +1,6 @@
 import classNames from 'classnames';
 import React from 'react';
-import injectIntl from '../../lib/inject-intl';
+import injectIntl from '../../lib/inject-intl.tsx';
 
 import Button from '../button/button.jsx';
 

@@ -1,11 +1,11 @@
 import React from 'react';
-import bindAll from '../lib/bind-all';
+import bindAll from '../lib/bind-all.ts';
 import parseColor from 'parse-color';
-import injectIntl from '../lib/inject-intl';
+import injectIntl from '../lib/inject-intl.tsx';
 
-import {getSelectedLeafItems} from '../helper/selection';
-import Formats, {isBitmap} from '../lib/format';
-import GradientTypes from '../lib/gradient-types';
+import {getSelectedLeafItems} from '../helper/selection.ts';
+import Formats, {isBitmap} from '../lib/format.ts';
+import GradientTypes from '../lib/gradient-types.ts';
 
 import ColorIndicatorComponent from '../components/color-indicator.jsx';
 import {applyColorToSelection,
@@ -13,7 +13,7 @@ import {applyColorToSelection,
     applyStrokeWidthToSelection,
     generateSecondaryColor,
     swapColorsInSelection,
-    MIXED} from '../helper/style-path';
+    MIXED} from '../helper/style-path.ts';
 
 const makeColorIndicator = (label, isStroke) => {
     class ColorIndicator extends React.Component {

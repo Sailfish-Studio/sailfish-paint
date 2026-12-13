@@ -1,19 +1,19 @@
 import paper from '@sailfish/paper';
 import React from 'react';
 import {connect} from 'react-redux';
-import bindAll from '../lib/bind-all';
-import Modes from '../lib/modes';
-import {clearSelection} from '../helper/selection';
-import {endPointHit, touching} from '../helper/snapping';
-import {drawHitPoint, removeHitPoint} from '../helper/guides';
-import {styleShape, MIXED} from '../helper/style-path';
-import {changeStrokeColor, clearStrokeGradient} from '../reducers/stroke-style';
-import {changeStrokeWidth} from '../reducers/stroke-width';
-import {changeMode} from '../reducers/modes';
-import {clearSelectedItems} from '../reducers/selected-items';
-import {snapDeltaToAngle} from '../helper/math';
+import bindAll from '../lib/bind-all.ts';
+import Modes from '../lib/modes.ts';
+import {clearSelection} from '../helper/selection.ts';
+import {endPointHit, touching} from '../helper/snapping.ts';
+import {drawHitPoint, removeHitPoint} from '../helper/guides.ts';
+import {styleShape, MIXED} from '../helper/style-path.ts';
+import {changeStrokeColor, clearStrokeGradient} from '../reducers/stroke-style.ts';
+import {changeStrokeWidth} from '../reducers/stroke-width.ts';
+import {changeMode} from '../reducers/modes.ts';
+import {clearSelectedItems} from '../reducers/selected-items.ts';
+import {snapDeltaToAngle} from '../helper/math.ts';
 
-import LineModeComponent from '../components/line-mode/line-mode.jsx';
+import LineModeComponent from '../components/line-mode/line-mode.tsx';
 
 class LineMode extends React.Component {
     static get SNAP_TOLERANCE () {

@@ -15,17 +15,18 @@ interface IntlWrappedComponent<P extends object> extends FunctionComponent<P> {
  * The wrapped component receives an `intl` prop and the result exposes the
  * original component as `WrappedComponent`, matching the old react-intl API.
  */
-const injectIntl = <P extends object>(WrappedComponent: ComponentType<P & IntlProps>): IntlWrappedComponent<P> => {
-    const WithIntl = (props: P): React.ReactElement => {
+const injectIntl = <Props extends IntlProps>(
+    WrappedComponent: ComponentType<Props>
+): IntlWrappedComponent<Omit<Props, keyof IntlProps>> => {
+    type OuterProps = Omit<Props, keyof IntlProps>;
+    const WithIntl = (props: OuterProps): React.ReactElement => {
         const intl = useIntl();
-        return <WrappedComponent
-            {...props}
-            intl={intl}
-        />;
+        const allProps = {...props, intl} as Props;
+        return <WrappedComponent {...allProps} />;
     };
     const name = WrappedComponent.displayName || WrappedComponent.name || 'Component';
     WithIntl.displayName = `injectIntl(${name})`;
-    WithIntl.WrappedComponent = WrappedComponent;
+    WithIntl.WrappedComponent = WrappedComponent as ComponentType<OuterProps & IntlProps>;
     return WithIntl;
 };
 

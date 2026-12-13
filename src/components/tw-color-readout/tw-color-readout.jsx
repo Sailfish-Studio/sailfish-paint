@@ -1,5 +1,5 @@
 import React from 'react';
-import bindAll from '../../lib/bind-all';
+import bindAll from '../../lib/bind-all.ts';
 import Input from '../forms/input.jsx';
 import BufferedInputHOC from '../forms/buffered-input-hoc.jsx';
 

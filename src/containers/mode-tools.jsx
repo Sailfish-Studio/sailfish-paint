@@ -1,11 +1,11 @@
 import paper from '@sailfish/paper';
 import React from 'react';
 import {connect} from 'react-redux';
-import bindAll from '../lib/bind-all';
+import bindAll from '../lib/bind-all.ts';
 
 import CopyPasteHOC from '../hocs/copy-paste-hoc.jsx';
 import ModeToolsComponent from '../components/mode-tools/mode-tools.jsx';
-import {clearSelectedItems, setSelectedItems} from '../reducers/selected-items';
+import {clearSelectedItems, setSelectedItems} from '../reducers/selected-items.ts';
 import {
     deleteSelection,
     getSelectedLeafItems,
@@ -13,12 +13,12 @@ import {
     getAllRootItems,
     selectAllItems,
     selectAllSegments
-} from '../helper/selection';
-import {HANDLE_RATIO, ensureClockwise} from '../helper/math';
-import {getRaster} from '../helper/layer';
-import {flipBitmapHorizontal, flipBitmapVertical, selectAllBitmap} from '../helper/bitmap';
-import Formats, {isBitmap} from '../lib/format';
-import Modes from '../lib/modes';
+} from '../helper/selection.ts';
+import {HANDLE_RATIO, ensureClockwise} from '../helper/math.ts';
+import {getRaster} from '../helper/layer.ts';
+import {flipBitmapHorizontal, flipBitmapVertical, selectAllBitmap} from '../helper/bitmap.ts';
+import Formats, {isBitmap} from '../lib/format.ts';
+import Modes from '../lib/modes.ts';
 
 class ModeTools extends React.Component {
     constructor (props) {

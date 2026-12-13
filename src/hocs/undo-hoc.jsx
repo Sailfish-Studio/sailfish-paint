@@ -1,16 +1,16 @@
-import bindAll from '../lib/bind-all';
+import bindAll from '../lib/bind-all.ts';
 import React from 'react';
-import omit from '../lib/omit';
+import omit from '../lib/omit.ts';
 import {connect} from 'react-redux';
 
-import {getSelectedLeafItems} from '../helper/selection';
-import {setSelectedItems} from '../reducers/selected-items';
+import {getSelectedLeafItems} from '../helper/selection.ts';
+import {setSelectedItems} from '../reducers/selected-items.ts';
 import {
     performUndo, performRedo, shouldShowUndo, shouldShowRedo
-} from '../helper/undo';
-import {undo, redo} from '../reducers/undo';
+} from '../helper/undo.ts';
+import {undo, redo} from '../reducers/undo.ts';
 
-import Formats, {isBitmap} from '../lib/format';
+import Formats, {isBitmap} from '../lib/format.ts';
 
 const UndoHOC = function (WrappedComponent) {
     class UndoWrapper extends React.Component {

@@ -1,26 +1,26 @@
-import bindAll from '../lib/bind-all';
+import bindAll from '../lib/bind-all.ts';
 import React from 'react';
 import {connect} from 'react-redux';
 import paper from '@sailfish/paper';
-import Formats from '../lib/format';
-import log from '../log/log';
+import Formats from '../lib/format.ts';
+import log from '../log/log.ts';
 
-import {performSnapshot} from '../helper/undo';
-import {undoSnapshot, clearUndoState} from '../reducers/undo';
-import {isGroup, ungroupItems} from '../helper/group';
-import {clearRaster, convertBackgroundGuideLayer, getRaster, setupLayers, updateTheme} from '../helper/layer';
-import {clearSelectedItems} from '../reducers/selected-items';
+import {performSnapshot} from '../helper/undo.ts';
+import {undoSnapshot, clearUndoState} from '../reducers/undo.ts';
+import {isGroup, ungroupItems} from '../helper/group.ts';
+import {clearRaster, convertBackgroundGuideLayer, getRaster, setupLayers, updateTheme} from '../helper/layer.ts';
+import {clearSelectedItems} from '../reducers/selected-items.ts';
 import {
     ART_BOARD_WIDTH, ART_BOARD_HEIGHT, CENTER, MAX_WORKSPACE_BOUNDS,
     clampViewBounds, resetZoom, setWorkspaceBounds, zoomToFit, resizeCrosshair
-} from '../helper/view';
-import {ensureClockwise, scaleWithStrokes} from '../helper/math';
-import {clearHoveredItem} from '../reducers/hover';
-import {clearPasteOffset} from '../reducers/clipboard';
-import {changeFormat} from '../reducers/format';
-import {updateViewBounds} from '../reducers/view-bounds';
-import {saveZoomLevel, setZoomLevelId} from '../reducers/zoom-levels';
-import {setImportingImage} from '../lib/tw-is-importing-image';
+} from '../helper/view.ts';
+import {ensureClockwise, scaleWithStrokes} from '../helper/math.ts';
+import {clearHoveredItem} from '../reducers/hover.ts';
+import {clearPasteOffset} from '../reducers/clipboard.ts';
+import {changeFormat} from '../reducers/format.ts';
+import {updateViewBounds} from '../reducers/view-bounds.ts';
+import {saveZoomLevel, setZoomLevelId} from '../reducers/zoom-levels.ts';
+import {setImportingImage} from '../lib/tw-is-importing-image.ts';
 
 import styles from './paper-canvas.module.css';
 

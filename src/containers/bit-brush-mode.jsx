@@ -1,16 +1,16 @@
 import React from 'react';
 import {connect} from 'react-redux';
-import bindAll from '../lib/bind-all';
-import Modes from '../lib/modes';
-import {MIXED} from '../helper/style-path';
+import bindAll from '../lib/bind-all.ts';
+import Modes from '../lib/modes.ts';
+import {MIXED} from '../helper/style-path.ts';
 
-import {changeFillColor, clearFillGradient, DEFAULT_COLOR} from '../reducers/fill-style';
-import {changeMode} from '../reducers/modes';
-import {clearSelectedItems} from '../reducers/selected-items';
-import {clearSelection} from '../helper/selection';
+import {changeFillColor, clearFillGradient, DEFAULT_COLOR} from '../reducers/fill-style.ts';
+import {changeMode} from '../reducers/modes.ts';
+import {clearSelectedItems} from '../reducers/selected-items.ts';
+import {clearSelection} from '../helper/selection.ts';
 
-import BitBrushModeComponent from '../components/bit-brush-mode/bit-brush-mode.jsx';
-import BitBrushTool from '../helper/bit-tools/brush-tool';
+import BitBrushModeComponent from '../components/bit-brush-mode/bit-brush-mode.tsx';
+import BitBrushTool from '../helper/bit-tools/brush-tool.js';
 
 class BitBrushMode extends React.Component {
     constructor (props) {

@@ -1,10 +1,15 @@
 import React from 'react';
-import messages from '../../lib/messages.js';
-import ToolSelectComponent from '../tool-select-base/tool-select-base.jsx';
+import messages from '../../lib/messages.ts';
+import ToolSelectComponent from '../tool-select-base/tool-select-base.tsx';
 
 import textIcon from './text.svg';
 
-const TextModeComponent = props => (
+interface TextModeComponentProps {
+    isSelected: boolean;
+    onMouseDown: () => void;
+}
+
+const TextModeComponent = (props: TextModeComponentProps) => (
     <ToolSelectComponent
         imgDescriptor={messages.text}
         imgSrc={textIcon}

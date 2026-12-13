@@ -2,10 +2,10 @@
 @todo This file is copied from GUI and should be pulled out into a shared library.
 See #13 */
 
-import bindAll from '../../lib/bind-all';
+import bindAll from '../../lib/bind-all.ts';
 import classNames from 'classnames';
 import {defineMessages, FormattedMessage} from 'react-intl';
-import injectIntl from '../../lib/inject-intl';
+import injectIntl from '../../lib/inject-intl.tsx';
 import React from 'react';
 import Tooltip from '../tooltip/tooltip.jsx';
 

@@ -1,18 +1,18 @@
 import paper from '@sailfish/paper';
 import React from 'react';
 import {connect} from 'react-redux';
-import bindAll from '../lib/bind-all';
-import Modes from '../lib/modes';
-import {MIXED} from '../helper/style-path';
+import bindAll from '../lib/bind-all.ts';
+import Modes from '../lib/modes.ts';
+import {MIXED} from '../helper/style-path.ts';
 
-import {changeFillColor, DEFAULT_COLOR} from '../reducers/fill-style';
-import {changeMode} from '../reducers/modes';
-import {clearSelectedItems, setSelectedItems} from '../reducers/selected-items';
-import {setCursor} from '../reducers/cursor';
+import {changeFillColor, DEFAULT_COLOR} from '../reducers/fill-style.ts';
+import {changeMode} from '../reducers/modes.ts';
+import {clearSelectedItems, setSelectedItems} from '../reducers/selected-items.ts';
+import {setCursor} from '../reducers/cursor.ts';
 
-import {clearSelection, getSelectedLeafItems} from '../helper/selection';
-import OvalTool from '../helper/bit-tools/oval-tool';
-import OvalModeComponent from '../components/bit-oval-mode/bit-oval-mode.jsx';
+import {clearSelection, getSelectedLeafItems} from '../helper/selection.ts';
+import OvalTool from '../helper/bit-tools/oval-tool.js';
+import OvalModeComponent from '../components/bit-oval-mode/bit-oval-mode.tsx';
 
 class BitOvalMode extends React.Component {
     constructor (props) {

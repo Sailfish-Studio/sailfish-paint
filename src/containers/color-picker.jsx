@@ -1,18 +1,18 @@
-import bindAll from '../lib/bind-all';
+import bindAll from '../lib/bind-all.ts';
 import {connect} from 'react-redux';
 import paper from '@sailfish/paper';
 import parseColor from 'parse-color';
 import React from 'react';
 
-import {changeColorIndex} from '../reducers/color-index';
-import {clearSelectedItems} from '../reducers/selected-items';
-import {activateEyeDropper} from '../reducers/eye-dropper';
-import GradientTypes from '../lib/gradient-types';
+import {changeColorIndex} from '../reducers/color-index.ts';
+import {clearSelectedItems} from '../reducers/selected-items.ts';
+import {activateEyeDropper} from '../reducers/eye-dropper.ts';
+import GradientTypes from '../lib/gradient-types.ts';
 
 import ColorPickerComponent from '../components/color-picker/color-picker.jsx';
-import {MIXED} from '../helper/style-path';
-import Modes from '../lib/modes';
-import {colorToHex, makeAlphaComponent} from '../lib/tw-color-utils';
+import {MIXED} from '../helper/style-path.ts';
+import Modes from '../lib/modes.ts';
+import {colorToHex, makeAlphaComponent} from '../lib/tw-color-utils.ts';
 
 const colorStringToHsv = hexString => {
     let hsv;

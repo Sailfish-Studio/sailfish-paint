@@ -1,12 +1,12 @@
 import paper from '@sailfish/paper';
 import {connect} from 'react-redux';
-import bindAll from '../lib/bind-all';
+import bindAll from '../lib/bind-all.ts';
 import React from 'react';
 
 import FontDropdownComponent from '../components/font-dropdown/font-dropdown.jsx';
-import Fonts from '../lib/fonts';
-import {changeFont} from '../reducers/font';
-import {getSelectedLeafItems} from '../helper/selection';
+import Fonts from '../lib/fonts.ts';
+import {changeFont} from '../reducers/font.ts';
+import {getSelectedLeafItems} from '../helper/selection.ts';
 
 class FontDropdown extends React.Component {
     constructor (props) {

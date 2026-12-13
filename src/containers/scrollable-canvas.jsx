@@ -4,12 +4,12 @@ import React from 'react';
 import {connect} from 'react-redux';
 import ScrollableCanvasComponent from '../components/scrollable-canvas/scrollable-canvas.jsx';
 
-import {clampViewBounds, pan, zoomOnFixedPoint, getWorkspaceBounds} from '../helper/view';
-import {updateViewBounds} from '../reducers/view-bounds';
-import {redrawSelectionBox} from '../reducers/selected-items';
+import {clampViewBounds, pan, zoomOnFixedPoint, getWorkspaceBounds} from '../helper/view.ts';
+import {updateViewBounds} from '../reducers/view-bounds.ts';
+import {redrawSelectionBox} from '../reducers/selected-items.ts';
 
-import {getEventXY} from '../lib/touch-utils';
-import bindAll from '../lib/bind-all';
+import {getEventXY} from '../lib/touch-utils.ts';
+import bindAll from '../lib/bind-all.ts';
 
 class ScrollableCanvas extends React.Component {
     static get ZOOM_INCREMENT () {

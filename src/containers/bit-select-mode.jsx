@@ -1,17 +1,17 @@
 import paper from '@sailfish/paper';
 import React from 'react';
 import {connect} from 'react-redux';
-import bindAll from '../lib/bind-all';
-import Modes from '../lib/modes';
+import bindAll from '../lib/bind-all.ts';
+import Modes from '../lib/modes.ts';
 
-import {clearFillGradient} from '../reducers/fill-style';
-import {changeMode} from '../reducers/modes';
-import {clearSelectedItems, setSelectedItems} from '../reducers/selected-items';
-import {setCursor} from '../reducers/cursor';
+import {clearFillGradient} from '../reducers/fill-style.ts';
+import {changeMode} from '../reducers/modes.ts';
+import {clearSelectedItems, setSelectedItems} from '../reducers/selected-items.ts';
+import {setCursor} from '../reducers/cursor.ts';
 
-import {getSelectedLeafItems} from '../helper/selection';
-import BitSelectTool from '../helper/bit-tools/select-tool';
-import SelectModeComponent from '../components/bit-select-mode/bit-select-mode.jsx';
+import {getSelectedLeafItems} from '../helper/selection.ts';
+import BitSelectTool from '../helper/bit-tools/select-tool.js';
+import SelectModeComponent from '../components/bit-select-mode/bit-select-mode.tsx';
 
 class BitSelectMode extends React.Component {
     constructor (props) {

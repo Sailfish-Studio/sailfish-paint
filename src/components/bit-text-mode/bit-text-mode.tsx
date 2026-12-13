@@ -1,10 +1,15 @@
 import React from 'react';
 
-import ToolSelectComponent from '../tool-select-base/tool-select-base.jsx';
-import messages from '../../lib/messages.js';
+import ToolSelectComponent from '../tool-select-base/tool-select-base.tsx';
+import messages from '../../lib/messages.ts';
 import textIcon from './text.svg';
 
-const BitTextComponent = props => (
+interface BitTextComponentProps {
+    isSelected: boolean;
+    onMouseDown: () => void;
+}
+
+const BitTextComponent = (props: BitTextComponentProps) => (
     <ToolSelectComponent
         imgDescriptor={messages.text}
         imgSrc={textIcon}

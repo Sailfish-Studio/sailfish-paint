@@ -1,18 +1,18 @@
 import paper from '@sailfish/paper';
 import React from 'react';
 import {connect} from 'react-redux';
-import bindAll from '../lib/bind-all';
-import Modes from '../lib/modes';
-import {MIXED} from '../helper/style-path';
+import bindAll from '../lib/bind-all.ts';
+import Modes from '../lib/modes.ts';
+import {MIXED} from '../helper/style-path.ts';
 
-import {changeFillColor, DEFAULT_COLOR} from '../reducers/fill-style';
-import {changeMode} from '../reducers/modes';
-import {clearSelectedItems, setSelectedItems} from '../reducers/selected-items';
-import {setCursor} from '../reducers/cursor';
+import {changeFillColor, DEFAULT_COLOR} from '../reducers/fill-style.ts';
+import {changeMode} from '../reducers/modes.ts';
+import {clearSelectedItems, setSelectedItems} from '../reducers/selected-items.ts';
+import {setCursor} from '../reducers/cursor.ts';
 
-import {clearSelection, getSelectedLeafItems} from '../helper/selection';
-import RectTool from '../helper/bit-tools/rect-tool';
-import RectModeComponent from '../components/bit-rect-mode/bit-rect-mode.jsx';
+import {clearSelection, getSelectedLeafItems} from '../helper/selection.ts';
+import RectTool from '../helper/bit-tools/rect-tool.js';
+import RectModeComponent from '../components/bit-rect-mode/bit-rect-mode.tsx';
 
 class BitRectMode extends React.Component {
     constructor (props) {

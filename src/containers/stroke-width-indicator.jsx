@@ -1,17 +1,17 @@
 import {connect} from 'react-redux';
 import React from 'react';
-import bindAll from '../lib/bind-all';
+import bindAll from '../lib/bind-all.ts';
 import parseColor from 'parse-color';
-import {changeStrokeColor, changeStrokeColor2, changeStrokeGradientType} from '../reducers/stroke-style';
-import {changeStrokeWidth} from '../reducers/stroke-width';
+import {changeStrokeColor, changeStrokeColor2, changeStrokeGradientType} from '../reducers/stroke-style.ts';
+import {changeStrokeWidth} from '../reducers/stroke-width.ts';
 import StrokeWidthIndicatorComponent from '../components/stroke-width-indicator.jsx';
-import {getSelectedLeafItems} from '../helper/selection';
+import {getSelectedLeafItems} from '../helper/selection.ts';
 import {
     applyColorToSelection, applyStrokeWidthToSelection, getColorsFromSelection, MIXED
-} from '../helper/style-path';
-import GradientTypes from '../lib/gradient-types';
-import Modes from '../lib/modes';
-import Formats, {isBitmap} from '../lib/format';
+} from '../helper/style-path.ts';
+import GradientTypes from '../lib/gradient-types.ts';
+import Modes from '../lib/modes.ts';
+import Formats, {isBitmap} from '../lib/format.ts';
 
 class StrokeWidthIndicator extends React.Component {
     constructor (props) {

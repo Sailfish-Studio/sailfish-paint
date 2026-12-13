@@ -1,15 +1,15 @@
 import React from 'react';
 import {connect} from 'react-redux';
-import bindAll from '../lib/bind-all';
-import Modes from '../lib/modes';
+import bindAll from '../lib/bind-all.ts';
+import Modes from '../lib/modes.ts';
 
-import {changeMode} from '../reducers/modes';
-import {clearHoveredItem, setHoveredItem} from '../reducers/hover';
-import {clearSelectedItems, setSelectedItems} from '../reducers/selected-items';
-import {getSelectedLeafItems} from '../helper/selection';
+import {changeMode} from '../reducers/modes.ts';
+import {clearHoveredItem, setHoveredItem} from '../reducers/hover.ts';
+import {clearSelectedItems, setSelectedItems} from '../reducers/selected-items.ts';
+import {getSelectedLeafItems} from '../helper/selection.ts';
 
-import ReshapeTool from '../helper/selection-tools/reshape-tool';
-import ReshapeModeComponent from '../components/reshape-mode/reshape-mode.jsx';
+import ReshapeTool from '../helper/selection-tools/reshape-tool.js';
+import ReshapeModeComponent from '../components/reshape-mode/reshape-mode.tsx';
 
 class ReshapeMode extends React.Component {
     constructor (props) {

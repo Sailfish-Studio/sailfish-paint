@@ -1,19 +1,19 @@
 import React from 'react';
 import {connect} from 'react-redux';
-import bindAll from '../lib/bind-all';
-import Modes from '../lib/modes';
-import GradientTypes from '../lib/gradient-types';
-import FillTool from '../helper/tools/fill-tool';
-import {generateSecondaryColor, MIXED} from '../helper/style-path';
+import bindAll from '../lib/bind-all.ts';
+import Modes from '../lib/modes.ts';
+import GradientTypes from '../lib/gradient-types.ts';
+import FillTool from '../helper/tools/fill-tool.js';
+import {generateSecondaryColor, MIXED} from '../helper/style-path.ts';
 
-import {changeFillColor, changeFillColor2, DEFAULT_COLOR} from '../reducers/fill-style';
-import {changeMode} from '../reducers/modes';
-import {clearSelectedItems} from '../reducers/selected-items';
-import {clearSelection} from '../helper/selection';
-import {clearHoveredItem, setHoveredItem} from '../reducers/hover';
-import {changeGradientType} from '../reducers/fill-mode-gradient-type';
+import {changeFillColor, changeFillColor2, DEFAULT_COLOR} from '../reducers/fill-style.ts';
+import {changeMode} from '../reducers/modes.ts';
+import {clearSelectedItems} from '../reducers/selected-items.ts';
+import {clearSelection} from '../helper/selection.ts';
+import {clearHoveredItem, setHoveredItem} from '../reducers/hover.ts';
+import {changeGradientType} from '../reducers/fill-mode-gradient-type.ts';
 
-import FillModeComponent from '../components/fill-mode/fill-mode.jsx';
+import FillModeComponent from '../components/fill-mode/fill-mode.tsx';
 
 class FillMode extends React.Component {
     constructor (props) {

@@ -1,7 +1,7 @@
 import paper from '@sailfish/paper';
-import bindAll from '../lib/bind-all';
+import bindAll from '../lib/bind-all.ts';
 import React from 'react';
-import omit from '../lib/omit';
+import omit from '../lib/omit.ts';
 import {connect} from 'react-redux';
 
 import {
@@ -9,13 +9,13 @@ import {
     getAllRootItems,
     getSelectedLeafItems,
     getSelectedRootItems
-} from '../helper/selection';
-import {getTrimmedRaster} from '../helper/bitmap';
-import Formats, {isBitmap} from '../lib/format';
-import Modes from '../lib/modes';
+} from '../helper/selection.ts';
+import {getTrimmedRaster} from '../helper/bitmap.ts';
+import Formats, {isBitmap} from '../lib/format.ts';
+import Modes from '../lib/modes.ts';
 
-import {clearSelectedItems, setSelectedItems} from '../reducers/selected-items';
-import {incrementPasteOffset, setClipboardItems} from '../reducers/clipboard';
+import {clearSelectedItems, setSelectedItems} from '../reducers/selected-items.ts';
+import {incrementPasteOffset, setClipboardItems} from '../reducers/clipboard.ts';
 
 const CopyPasteHOC = function (WrappedComponent) {
     class CopyPasteWrapper extends React.Component {

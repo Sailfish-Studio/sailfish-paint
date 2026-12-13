@@ -3,19 +3,19 @@ import {connect} from 'react-redux';
 
 import FixedToolsComponent from '../components/fixed-tools/fixed-tools.jsx';
 
-import {changeMode} from '../reducers/modes';
-import {changeFormat} from '../reducers/format';
-import {clearSelectedItems, setSelectedItems} from '../reducers/selected-items';
-import {deactivateEyeDropper} from '../reducers/eye-dropper';
-import {setTextEditTarget} from '../reducers/text-edit-target';
-import {setLayout} from '../reducers/layout';
+import {changeMode} from '../reducers/modes.ts';
+import {changeFormat} from '../reducers/format.ts';
+import {clearSelectedItems, setSelectedItems} from '../reducers/selected-items.ts';
+import {deactivateEyeDropper} from '../reducers/eye-dropper.ts';
+import {setTextEditTarget} from '../reducers/text-edit-target.ts';
+import {setLayout} from '../reducers/layout.ts';
 
-import {getSelectedLeafItems} from '../helper/selection';
-import {bringToFront, sendBackward, sendToBack, bringForward} from '../helper/order';
-import {groupSelection, ungroupSelection} from '../helper/group';
+import {getSelectedLeafItems} from '../helper/selection.ts';
+import {bringToFront, sendBackward, sendToBack, bringForward} from '../helper/order.ts';
+import {groupSelection, ungroupSelection} from '../helper/group.ts';
 
-import Formats, {isBitmap} from '../lib/format';
-import bindAll from '../lib/bind-all';
+import Formats, {isBitmap} from '../lib/format.ts';
+import bindAll from '../lib/bind-all.ts';
 
 class FixedTools extends React.Component {
     constructor (props) {

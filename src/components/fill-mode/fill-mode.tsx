@@ -1,9 +1,14 @@
 import React from 'react';
-import ToolSelectComponent from '../tool-select-base/tool-select-base.jsx';
-import messages from '../../lib/messages.js';
+import ToolSelectComponent from '../tool-select-base/tool-select-base.tsx';
+import messages from '../../lib/messages.ts';
 import fillIcon from './fill.svg';
 
-const FillModeComponent = props => (
+interface FillModeComponentProps {
+    isSelected: boolean;
+    onMouseDown: () => void;
+}
+
+const FillModeComponent = (props: FillModeComponentProps) => (
     <ToolSelectComponent
         imgDescriptor={messages.fill}
         imgSrc={fillIcon}

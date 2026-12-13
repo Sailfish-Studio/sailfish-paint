@@ -1,4 +1,4 @@
-import bindAll from '../../lib/bind-all';
+import bindAll from '../../lib/bind-all.ts';
 import classNames from 'classnames';
 import Popover from '../popover/popover.jsx';
 import React from 'react';
@@ -6,7 +6,7 @@ import React from 'react';
 import styles from './dropdown.module.css';
 
 import dropdownIcon from './dropdown-caret.svg?recolor';
-import TWRenderRecoloredImage from '../../tw-recolor/render.jsx';
+import TWRenderRecoloredImage from '../../tw-recolor/render.tsx';
 
 class Dropdown extends React.Component {
     constructor (props) {

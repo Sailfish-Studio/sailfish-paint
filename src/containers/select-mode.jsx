@@ -1,17 +1,17 @@
 import paper from '@sailfish/paper';
 import React from 'react';
 import {connect} from 'react-redux';
-import bindAll from '../lib/bind-all';
-import Modes from '../lib/modes';
+import bindAll from '../lib/bind-all.ts';
+import Modes from '../lib/modes.ts';
 
-import {changeMode} from '../reducers/modes';
-import {clearHoveredItem, setHoveredItem} from '../reducers/hover';
-import {clearSelectedItems, setSelectedItems} from '../reducers/selected-items';
-import {setCursor} from '../reducers/cursor';
+import {changeMode} from '../reducers/modes.ts';
+import {clearHoveredItem, setHoveredItem} from '../reducers/hover.ts';
+import {clearSelectedItems, setSelectedItems} from '../reducers/selected-items.ts';
+import {setCursor} from '../reducers/cursor.ts';
 
-import {getSelectedLeafItems} from '../helper/selection';
-import SelectTool from '../helper/selection-tools/select-tool';
-import SelectModeComponent from '../components/select-mode/select-mode.jsx';
+import {getSelectedLeafItems} from '../helper/selection.ts';
+import SelectTool from '../helper/selection-tools/select-tool.js';
+import SelectModeComponent from '../components/select-mode/select-mode.tsx';
 
 class SelectMode extends React.Component {
     constructor (props) {

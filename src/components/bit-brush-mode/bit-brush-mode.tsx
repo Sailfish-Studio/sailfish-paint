@@ -1,10 +1,15 @@
 import React from 'react';
-import ToolSelectComponent from '../tool-select-base/tool-select-base.jsx';
-import messages from '../../lib/messages.js';
+import ToolSelectComponent from '../tool-select-base/tool-select-base.tsx';
+import messages from '../../lib/messages.ts';
 
 import brushIcon from './brush.svg';
 
-const BitBrushModeComponent = props => (
+interface BitBrushModeComponentProps {
+    isSelected: boolean;
+    onMouseDown: () => void;
+}
+
+const BitBrushModeComponent = (props: BitBrushModeComponentProps) => (
     <ToolSelectComponent
         imgDescriptor={messages.brush}
         imgSrc={brushIcon}

@@ -1,5 +1,5 @@
 import PaintEditor from './containers/tw-paint-editor-wrapper.jsx';
-import ScratchPaintReducer from './reducers/scratch-paint-reducer';
+import ScratchPaintReducer from './reducers/scratch-paint-reducer.ts';
 
 export {
     PaintEditor as default,

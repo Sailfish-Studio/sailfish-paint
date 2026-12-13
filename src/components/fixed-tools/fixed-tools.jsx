@@ -3,22 +3,22 @@ import {connect} from 'react-redux';
 import React from 'react';
 import MediaQuery from 'react-responsive';
 
-import {shouldShowGroup, shouldShowUngroup} from '../../helper/group';
-import {shouldShowBringForward, shouldShowSendBackward} from '../../helper/order';
+import {shouldShowGroup, shouldShowUngroup} from '../../helper/group.ts';
+import {shouldShowBringForward, shouldShowSendBackward} from '../../helper/order.ts';
 
 import BufferedInputHOC from '../forms/buffered-input-hoc.jsx';
 import Button from '../button/button.jsx';
 import ButtonGroup from '../button-group/button-group.jsx';
 import Dropdown from '../dropdown/dropdown.jsx';
 import {defineMessages} from 'react-intl';
-import injectIntl from '../../lib/inject-intl';
-import Formats, {isVector} from '../../lib/format';
+import injectIntl from '../../lib/inject-intl.tsx';
+import Formats, {isVector} from '../../lib/format.ts';
 import Input from '../forms/input.jsx';
 import InputGroup from '../input-group/input-group.jsx';
 import Label from '../forms/label.jsx';
 import LabeledIconButton from '../labeled-icon-button/labeled-icon-button.jsx';
-import layout from '../../lib/layout-constants';
-import {hideLabel} from '../../lib/hide-label';
+import layout from '../../lib/layout-constants.ts';
+import {hideLabel} from '../../lib/hide-label.ts';
 import styles from './fixed-tools.module.css';
 
 import groupIcon from './icons/group.svg?recolor';
@@ -29,7 +29,7 @@ import sendForwardIcon from './icons/send-forward.svg?recolor';
 import sendFrontIcon from './icons/send-front.svg?recolor';
 import undoIcon from './icons/undo.svg?recolor';
 import ungroupIcon from './icons/ungroup.svg?recolor';
-import TWRenderRecoloredImage from '../../tw-recolor/render.jsx';
+import TWRenderRecoloredImage from '../../tw-recolor/render.tsx';
 
 const BufferedInput = BufferedInputHOC(Input);
 const messages = defineMessages({

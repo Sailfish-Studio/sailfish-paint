@@ -1,7 +1,7 @@
 import React from 'react';
 import PaintEditor from './paint-editor.jsx';
 import {connect} from 'react-redux';
-import {resetZoomLevels} from '../reducers/zoom-levels.js';
+import {resetZoomLevels} from '../reducers/zoom-levels.ts';
 
 // PaintEditor currently can not handle dynamically changing width and height for various nontrivial reasons
 // However, we can work around that by creating a new PaintEditor whenever the width or height changes,

@@ -1,15 +1,15 @@
 import React from 'react';
 import {connect} from 'react-redux';
-import bindAll from '../lib/bind-all';
-import Modes from '../lib/modes';
+import bindAll from '../lib/bind-all.ts';
+import Modes from '../lib/modes.ts';
 
-import {changeMode} from '../reducers/modes';
-import {clearHoveredItem, setHoveredItem} from '../reducers/hover';
-import {clearSelectedItems, setSelectedItems} from '../reducers/selected-items';
+import {changeMode} from '../reducers/modes.ts';
+import {clearHoveredItem, setHoveredItem} from '../reducers/hover.ts';
+import {clearSelectedItems, setSelectedItems} from '../reducers/selected-items.ts';
 
-import {getSelectedLeafItems} from '../helper/selection';
-import RoundedRectTool from '../helper/tools/rounded-rect-tool';
-import RoundedRectModeComponent from '../components/rounded-rect-mode/rounded-rect-mode.jsx';
+import {getSelectedLeafItems} from '../helper/selection.ts';
+import RoundedRectTool from '../helper/tools/rounded-rect-tool.js';
+import RoundedRectModeComponent from '../components/rounded-rect-mode/rounded-rect-mode.tsx';
 
 class RoundedRectMode extends React.Component {
     constructor (props) {

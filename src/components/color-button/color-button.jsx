@@ -1,13 +1,13 @@
 import React from 'react';
 import classNames from 'classnames';
 
-import {MIXED} from '../../helper/style-path';
+import {MIXED} from '../../helper/style-path.ts';
 
 import noFillIcon from './no-fill.svg';
 import mixedFillIcon from './mixed-fill.svg';
 import styles from './color-button.module.css';
-import GradientTypes from '../../lib/gradient-types';
-import log from '../../log/log';
+import GradientTypes from '../../lib/gradient-types.ts';
+import log from '../../log/log.ts';
 
 const colorToBackground = (color, color2, gradientType) => {
     if (color === MIXED || (gradientType !== GradientTypes.SOLID && color2 === MIXED)) return 'white';

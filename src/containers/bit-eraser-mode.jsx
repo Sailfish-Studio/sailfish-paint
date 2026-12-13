@@ -1,14 +1,14 @@
 import React from 'react';
 import {connect} from 'react-redux';
-import bindAll from '../lib/bind-all';
-import Modes from '../lib/modes';
+import bindAll from '../lib/bind-all.ts';
+import Modes from '../lib/modes.ts';
 
-import {changeMode} from '../reducers/modes';
-import {clearSelectedItems} from '../reducers/selected-items';
-import {clearSelection} from '../helper/selection';
+import {changeMode} from '../reducers/modes.ts';
+import {clearSelectedItems} from '../reducers/selected-items.ts';
+import {clearSelection} from '../helper/selection.ts';
 
-import BitEraserModeComponent from '../components/bit-eraser-mode/bit-eraser-mode.jsx';
-import BitBrushTool from '../helper/bit-tools/brush-tool';
+import BitEraserModeComponent from '../components/bit-eraser-mode/bit-eraser-mode.tsx';
+import BitBrushTool from '../helper/bit-tools/brush-tool.js';
 
 class BitEraserMode extends React.Component {
     constructor (props) {

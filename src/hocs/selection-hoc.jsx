@@ -2,7 +2,7 @@ import paper from '@sailfish/paper';
 
 import React from 'react';
 import {connect} from 'react-redux';
-import bindAll from '../lib/bind-all';
+import bindAll from '../lib/bind-all.ts';
 
 const SelectionHOC = function (WrappedComponent) {
     class SelectionComponent extends React.Component {

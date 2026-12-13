@@ -1,14 +1,14 @@
 import {connect} from 'react-redux';
 import {defineMessages} from 'react-intl';
 
-import {changeColorIndex} from '../reducers/color-index';
-import {changeFillColor, changeFillColor2} from '../reducers/fill-style';
-import {changeGradientType} from '../reducers/fill-mode-gradient-type';
-import {openFillColor, closeFillColor} from '../reducers/modals';
-import {getSelectedLeafItems} from '../helper/selection';
-import {setSelectedItems} from '../reducers/selected-items';
-import Modes, {GradientToolsModes} from '../lib/modes';
-import {isBitmap} from '../lib/format';
+import {changeColorIndex} from '../reducers/color-index.ts';
+import {changeFillColor, changeFillColor2} from '../reducers/fill-style.ts';
+import {changeGradientType} from '../reducers/fill-mode-gradient-type.ts';
+import {openFillColor, closeFillColor} from '../reducers/modals.ts';
+import {getSelectedLeafItems} from '../helper/selection.ts';
+import {setSelectedItems} from '../reducers/selected-items.ts';
+import Modes, {GradientToolsModes} from '../lib/modes.ts';
+import {isBitmap} from '../lib/format.ts';
 
 import makeColorIndicator from './color-indicator.jsx';
 

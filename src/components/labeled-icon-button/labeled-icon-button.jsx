@@ -6,7 +6,7 @@ import classNames from 'classnames';
 import React from 'react';
 
 import Button from '../button/button.jsx';
-import TWRenderRecoloredImage from '../../tw-recolor/render.jsx';
+import TWRenderRecoloredImage from '../../tw-recolor/render.tsx';
 
 import styles from './labeled-icon-button.module.css';
 

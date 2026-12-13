@@ -1,9 +1,14 @@
 import React from 'react';
-import ToolSelectComponent from '../tool-select-base/tool-select-base.jsx';
-import messages from '../../lib/messages.js';
+import ToolSelectComponent from '../tool-select-base/tool-select-base.tsx';
+import messages from '../../lib/messages.ts';
 import ovalIcon from './oval.svg';
 
-const BitOvalComponent = props => (
+interface BitOvalComponentProps {
+    isSelected: boolean;
+    onMouseDown: () => void;
+}
+
+const BitOvalComponent = (props: BitOvalComponentProps) => (
     <ToolSelectComponent
         imgDescriptor={messages.oval}
         imgSrc={ovalIcon}
