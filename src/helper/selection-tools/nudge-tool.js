@@ -1,7 +1,7 @@
 import paper from '@sailfish/paper';
-import {getSelectedRootItems} from '../selection';
-import {getActionBounds} from '../view';
-import {BitmapModes} from '../../lib/modes';
+import {getSelectedRootItems} from '../selection.ts';
+import {getActionBounds} from '../view.ts';
+import {BitmapModes} from '../../lib/modes.ts';
 
 const NUDGE_MORE_MULTIPLIER = 15;
 

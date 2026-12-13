@@ -1,5 +1,5 @@
 import paper from '@sailfish/paper';
-import {createCanvas, getRaster, getBackgroundGuideLayer} from '../layer';
+import {createCanvas, getRaster, getBackgroundGuideLayer} from '../layer.ts';
 
 const LOUPE_RADIUS = 20;
 const ZOOM_SCALE = 3;

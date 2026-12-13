@@ -1,12 +1,12 @@
 import paper from '@sailfish/paper';
-import Modes from '../../lib/modes';
-import {styleShape} from '../../helper/style-path';
-import {commitRectToBitmap} from '../bitmap';
-import {getRaster} from '../layer';
-import {clearSelection} from '../selection';
-import {getSquareDimensions} from '../math';
-import BoundingBoxTool from '../selection-tools/bounding-box-tool';
-import NudgeTool from '../selection-tools/nudge-tool';
+import Modes from '../../lib/modes.ts';
+import {styleShape} from '../style-path.ts';
+import {commitRectToBitmap} from '../bitmap.ts';
+import {getRaster} from '../layer.ts';
+import {clearSelection} from '../selection.ts';
+import {getSquareDimensions} from '../math.ts';
+import BoundingBoxTool from '../selection-tools/bounding-box-tool.js';
+import NudgeTool from '../selection-tools/nudge-tool.js';
 
 /**
  * Tool for drawing rects.

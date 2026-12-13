@@ -1,89 +1,125 @@
 import paper from '@sailfish/paper';
-import log from '../log/log';
-import {ART_BOARD_BOUNDS, ART_BOARD_WIDTH, ART_BOARD_HEIGHT, CENTER, MAX_WORKSPACE_BOUNDS} from './view';
-import {isGroupItem} from './item';
-import {isBitmap, isVector} from '../lib/format';
+import log from '../log/log.ts';
+import {ART_BOARD_BOUNDS, ART_BOARD_WIDTH, ART_BOARD_HEIGHT, CENTER, MAX_WORKSPACE_BOUNDS} from './view.ts';
+import {isGroupItem} from './item.ts';
+import {isBitmap, isVector} from '../lib/format.ts';
+import type {Format} from '../lib/format.ts';
+import {setItemColor} from './paper-compat.ts';
 
 const CHECKERBOARD_SIZE = 8;
 const CROSSHAIR_SIZE = 16;
 const CROSSHAIR_FULL_OPACITY = 0.75;
 
-const _getLayer = function (layerString) {
+/** A background guide layer, with the two checkerboard backgrounds drawn on it. */
+export interface BackgroundGuideLayer extends DragCrosshairLayer {
+    vectorBackground: paper.Group;
+    bitmapBackground: paper.Group;
+}
+
+/** A layer that carries the large crosshair shown while dragging. */
+export interface DragCrosshairLayer extends paper.Layer {
+    dragCrosshair?: paper.Group;
+}
+
+export interface HiddenGuideLayers {
+    dragCrosshairLayer: paper.Layer;
+    outlineLayer: paper.Layer;
+    guideLayer: paper.Layer;
+    backgroundGuideLayer: paper.Layer;
+    rasterLayer?: paper.Layer;
+}
+
+const _getLayer = function (layerString: string): paper.Layer | undefined {
     for (const layer of paper.project.layers) {
         if (layer.data && layer.data[layerString]) {
             return layer;
         }
     }
+    return undefined;
 };
 
-const _getPaintingLayer = function () {
-    return _getLayer('isPaintingLayer');
+const _requireLayer = function (layerString: string): paper.Layer {
+    const layer = _getLayer(layerString);
+    if (!layer) {
+        throw new Error(`Paint editor layer missing: ${layerString}`);
+    }
+    return layer;
+};
+
+const _getPaintingLayer = function (): paper.Layer {
+    return _requireLayer('isPaintingLayer');
 };
 
 /**
  * Creates a canvas with width and height matching the art board size.
- * @param {?number} width Width of the canvas. Defaults to ART_BOARD_WIDTH.
- * @param {?number} height Height of the canvas. Defaults to ART_BOARD_HEIGHT.
- * @return {HTMLCanvasElement} the canvas
+ * @param width Width of the canvas. Defaults to ART_BOARD_WIDTH.
+ * @param height Height of the canvas. Defaults to ART_BOARD_HEIGHT.
+ * @return the canvas
  */
-const createCanvas = function (width, height) {
+const createCanvas = function (width?: number, height?: number): HTMLCanvasElement {
     const canvas = document.createElement('canvas');
     canvas.width = width ? width : ART_BOARD_WIDTH;
     canvas.height = height ? height : ART_BOARD_HEIGHT;
-    canvas.getContext('2d').imageSmoothingEnabled = false;
+    const context = canvas.getContext('2d');
+    if (context) context.imageSmoothingEnabled = false;
     return canvas;
 };
 
-const clearRaster = function () {
-    const layer = _getLayer('isRasterLayer');
+const clearRaster = function (): void {
+    const layer = _requireLayer('isRasterLayer');
     layer.removeChildren();
-    
+
     // Generate blank raster
     const raster = new paper.Raster(createCanvas());
-    raster.canvas.getContext('2d').imageSmoothingEnabled = false;
+    const context = raster.canvas.getContext('2d');
+    if (context) context.imageSmoothingEnabled = false;
     raster.parent = layer;
     raster.guide = true;
     raster.locked = true;
     raster.position = CENTER;
 };
 
-const getRaster = function () {
-    const layer = _getLayer('isRasterLayer');
+const getRaster = function (): paper.Raster {
+    const layer = _requireLayer('isRasterLayer');
     // Generate blank raster
     if (layer.children.length === 0) {
         clearRaster();
     }
-    return _getLayer('isRasterLayer').children[0];
+    const raster = _requireLayer('isRasterLayer').children[0];
+    if (!raster) {
+        throw new Error('Raster layer is empty');
+    }
+    return raster as paper.Raster;
 };
 
-const getDragCrosshairLayer = function () {
-    return _getLayer('isDragCrosshairLayer');
+const getDragCrosshairLayer = function (): DragCrosshairLayer {
+    return _requireLayer('isDragCrosshairLayer') as DragCrosshairLayer;
 };
 
-const getBackgroundGuideLayer = function () {
-    return _getLayer('isBackgroundGuideLayer');
+const getBackgroundGuideLayer = function (): BackgroundGuideLayer {
+    return _requireLayer('isBackgroundGuideLayer') as BackgroundGuideLayer;
 };
 
-const getOutlineLayer = function () {
-    return _getLayer('isOutlineLayer');
+const getOutlineLayer = function (): paper.Layer {
+    return _requireLayer('isOutlineLayer');
 };
 
-const _convertLayer = function (layer, format) {
+const _convertLayer = function (layer: BackgroundGuideLayer, format: Format): void {
     layer.bitmapBackground.visible = isBitmap(format);
     layer.vectorBackground.visible = isVector(format);
 };
 
-const convertBackgroundGuideLayer = function (format) {
+const convertBackgroundGuideLayer = function (format: Format): void {
     _convertLayer(getBackgroundGuideLayer(), format);
 };
 
-const _makeGuideLayer = function () {
+const _makeGuideLayer = function (): paper.Layer {
     const guideLayer = new paper.Layer();
     guideLayer.data.isGuideLayer = true;
     return guideLayer;
 };
 
-const getGuideLayer = function () {
+const getGuideLayer = function (): paper.Layer {
     let layer = _getLayer('isGuideLayer');
     if (!layer) {
         layer = _makeGuideLayer();
@@ -92,34 +128,34 @@ const getGuideLayer = function () {
     return layer;
 };
 
-const setGuideItem = function (item) {
+const setGuideItem = function (item: paper.Item): void {
     item.locked = true;
     item.guide = true;
     if (isGroupItem(item)) {
-        for (let i = 0; i < item.children.length; i++) {
-            setGuideItem(item.children[i]);
+        for (const child of item.children) {
+            setGuideItem(child);
         }
     }
 };
 
 /**
  * Removes the guide layers, e.g. for purposes of exporting the image. Must call showGuideLayers to re-add them.
- * @param {boolean} includeRaster true if the raster layer should also be hidden
- * @return {object} an object of the removed layers, which should be passed to showGuideLayers to re-add them.
+ * @param includeRaster true if the raster layer should also be hidden
+ * @return an object of the removed layers, which should be passed to showGuideLayers to re-add them.
  */
-const hideGuideLayers = function (includeRaster) {
+const hideGuideLayers = function (includeRaster?: boolean): HiddenGuideLayers {
     const backgroundGuideLayer = getBackgroundGuideLayer();
     const dragCrosshairLayer = getDragCrosshairLayer();
-    const outlineLayer = _getLayer('isOutlineLayer');
+    const outlineLayer = getOutlineLayer();
     const guideLayer = getGuideLayer();
     dragCrosshairLayer.remove();
     outlineLayer.remove();
     guideLayer.remove();
     backgroundGuideLayer.remove();
-    let rasterLayer;
+    let rasterLayer: paper.Layer | undefined;
     if (includeRaster) {
         rasterLayer = _getLayer('isRasterLayer');
-        rasterLayer.remove();
+        if (rasterLayer) rasterLayer.remove();
     }
     return {
         dragCrosshairLayer: dragCrosshairLayer,
@@ -133,9 +169,9 @@ const hideGuideLayers = function (includeRaster) {
 /**
  * Add back the guide layers removed by calling hideGuideLayers. This must be done before any editing operations are
  * taken in the paint editor.
- * @param {!object} guideLayers object of the removed layers, which was returned by hideGuideLayers
+ * @param guideLayers object of the removed layers, which was returned by hideGuideLayers
  */
-const showGuideLayers = function (guideLayers) {
+const showGuideLayers = function (guideLayers: HiddenGuideLayers): void {
     const backgroundGuideLayer = guideLayers.backgroundGuideLayer;
     const dragCrosshairLayer = guideLayers.dragCrosshairLayer;
     const outlineLayer = guideLayers.outlineLayer;
@@ -167,13 +203,13 @@ const showGuideLayers = function (guideLayers) {
     }
 };
 
-const _makePaintingLayer = function () {
+const _makePaintingLayer = function (): paper.Layer {
     const paintingLayer = new paper.Layer();
     paintingLayer.data.isPaintingLayer = true;
     return paintingLayer;
 };
 
-const _makeRasterLayer = function () {
+const _makeRasterLayer = function (): paper.Layer {
     const rasterLayer = new paper.Layer();
     rasterLayer.data.isRasterLayer = true;
     clearRaster();
@@ -185,11 +221,11 @@ const BACKGROUND_TILE_LIGHT = '#D9E3F2';
 const BACKGROUND_DARK = '#111';
 const BACKGROUND_TILE_DARK = '#222';
 
-const _makeBackgroundPaper = function (width, height, opacity) {
+const _makeBackgroundPaper = function (width: number, height: number, opacity: number): paper.Group {
     // creates a checkerboard path of width * height squares in color on white
     let x = 0;
     let y = 0;
-    const pathPoints = [];
+    const pathPoints: paper.Point[] = [];
     while (x < width) {
         pathPoints.push(new paper.Point(x, y));
         x++;
@@ -207,13 +243,13 @@ const _makeBackgroundPaper = function (width, height, opacity) {
     const vRect = new paper.Shape.Rectangle(
         new paper.Point(0, 0),
         new paper.Point(ART_BOARD_WIDTH / CHECKERBOARD_SIZE, ART_BOARD_HEIGHT / CHECKERBOARD_SIZE));
-    vRect.fillColor = BACKGROUND_LIGHT;
+    setItemColor(vRect, 'fillColor', BACKGROUND_LIGHT);
     vRect.guide = true;
     vRect.locked = true;
     vRect.position = CENTER;
     const vPath = new paper.Path(pathPoints);
     vPath.fillRule = 'evenodd';
-    vPath.fillColor = BACKGROUND_TILE_LIGHT;
+    setItemColor(vPath, 'fillColor', BACKGROUND_TILE_LIGHT);
     vPath.opacity = opacity;
     vPath.guide = true;
     vPath.locked = true;
@@ -232,37 +268,37 @@ const CROSSHAIR_INNER_LIGHT = '#000000';
 const CROSSHAIR_OUTER_LIGHT = '#FFFFFF';
 
 // Helper function for drawing a crosshair
-const _makeCrosshair = function (opacity, parent) {
+const _makeCrosshair = function (opacity: number, parent: paper.Layer): void {
     const crosshair = new paper.Group();
 
     const vLine2 = new paper.Path.Line(new paper.Point(0, -7), new paper.Point(0, 7));
     vLine2.strokeWidth = 6;
-    vLine2.strokeColor = CROSSHAIR_OUTER_LIGHT;
+    setItemColor(vLine2, 'strokeColor', CROSSHAIR_OUTER_LIGHT);
     vLine2.strokeCap = 'round';
     crosshair.addChild(vLine2);
     const hLine2 = new paper.Path.Line(new paper.Point(-7, 0), new paper.Point(7, 0));
     hLine2.strokeWidth = 6;
-    hLine2.strokeColor = CROSSHAIR_OUTER_LIGHT;
+    setItemColor(hLine2, 'strokeColor', CROSSHAIR_OUTER_LIGHT);
     hLine2.strokeCap = 'round';
     crosshair.addChild(hLine2);
     const circle2 = new paper.Shape.Circle(new paper.Point(0, 0), 5.5);
     circle2.strokeWidth = 6;
-    circle2.strokeColor = CROSSHAIR_OUTER_LIGHT;
+    setItemColor(circle2, 'strokeColor', CROSSHAIR_OUTER_LIGHT);
     crosshair.addChild(circle2);
 
     const vLine = new paper.Path.Line(new paper.Point(0, -7), new paper.Point(0, 7));
     vLine.strokeWidth = 2;
-    vLine.strokeColor = CROSSHAIR_INNER_LIGHT;
+    setItemColor(vLine, 'strokeColor', CROSSHAIR_INNER_LIGHT);
     vLine.strokeCap = 'round';
     crosshair.addChild(vLine);
     const hLine = new paper.Path.Line(new paper.Point(-7, 0), new paper.Point(7, 0));
     hLine.strokeWidth = 2;
-    hLine.strokeColor = CROSSHAIR_INNER_LIGHT;
+    setItemColor(hLine, 'strokeColor', CROSSHAIR_INNER_LIGHT);
     hLine.strokeCap = 'round';
     crosshair.addChild(hLine);
     const circle = new paper.Shape.Circle(new paper.Point(0, 0), 5.5);
     circle.strokeWidth = 2;
-    circle.strokeColor = CROSSHAIR_INNER_LIGHT;
+    setItemColor(circle, 'strokeColor', CROSSHAIR_INNER_LIGHT);
     crosshair.addChild(circle);
 
     setGuideItem(crosshair);
@@ -270,12 +306,12 @@ const _makeCrosshair = function (opacity, parent) {
     crosshair.opacity = opacity;
     crosshair.parent = parent;
     crosshair.applyMatrix = false;
-    parent.dragCrosshair = crosshair;
+    (parent as DragCrosshairLayer).dragCrosshair = crosshair;
     crosshair.scale(CROSSHAIR_SIZE / crosshair.bounds.width / paper.view.zoom);
 };
 
-const _makeDragCrosshairLayer = function () {
-    const dragCrosshairLayer = new paper.Layer();
+const _makeDragCrosshairLayer = function (): DragCrosshairLayer {
+    const dragCrosshairLayer = new paper.Layer() as DragCrosshairLayer;
     _makeCrosshair(CROSSHAIR_FULL_OPACITY, dragCrosshairLayer);
     dragCrosshairLayer.data.isDragCrosshairLayer = true;
     dragCrosshairLayer.visible = false;
@@ -286,15 +322,15 @@ const OUTLINE_INNER_LIGHT = '#FFFFFF';
 const OUTLINE_OUTER_LIGHT = '#4280D7';
 const OUTLINE_INNER_DARK = '#555555';
 
-const _makeOutlineLayer = function () {
+const _makeOutlineLayer = function (): paper.Layer {
     const outlineLayer = new paper.Layer();
     const whiteRect = new paper.Shape.Rectangle(ART_BOARD_BOUNDS.expand(1));
     whiteRect.strokeWidth = 2;
-    whiteRect.strokeColor = OUTLINE_INNER_LIGHT;
+    setItemColor(whiteRect, 'strokeColor', OUTLINE_INNER_LIGHT);
     setGuideItem(whiteRect);
     const blueRect = new paper.Shape.Rectangle(ART_BOARD_BOUNDS.expand(5));
     blueRect.strokeWidth = 2;
-    blueRect.strokeColor = OUTLINE_OUTER_LIGHT;
+    setItemColor(blueRect, 'strokeColor', OUTLINE_OUTER_LIGHT);
     blueRect.opacity = 0.25;
     setGuideItem(blueRect);
     outlineLayer.data.isOutlineLayer = true;
@@ -304,12 +340,12 @@ const _makeOutlineLayer = function () {
 const WORKSPACE_BOUNDS_LIGHT = '#ECF1F9';
 const WORKSPACE_BOUNDS_DARK = '#333';
 
-const _makeBackgroundGuideLayer = function (format) {
-    const guideLayer = new paper.Layer();
+const _makeBackgroundGuideLayer = function (format: Format): BackgroundGuideLayer {
+    const guideLayer = new paper.Layer() as BackgroundGuideLayer;
     guideLayer.locked = true;
-    
+
     const vWorkspaceBounds = new paper.Shape.Rectangle(MAX_WORKSPACE_BOUNDS);
-    vWorkspaceBounds.fillColor = WORKSPACE_BOUNDS_LIGHT;
+    setItemColor(vWorkspaceBounds, 'fillColor', WORKSPACE_BOUNDS_LIGHT);
     vWorkspaceBounds.position = CENTER;
 
     // Add 1 to the height because it's an odd number otherwise, and we want it to be even
@@ -338,31 +374,49 @@ const _makeBackgroundGuideLayer = function (format) {
     guideLayer.bitmapBackground = bitmapBackground;
 
     _convertLayer(guideLayer, format);
-    
+
     _makeCrosshair(0.16, guideLayer);
 
     guideLayer.data.isBackgroundGuideLayer = true;
     return guideLayer;
 };
 
-const updateTheme = function (theme) {
+const updateTheme = function (theme: string): void {
     const isDark = theme === 'dark';
 
     const backgroundGuideLayer = getBackgroundGuideLayer();
     const bitmapChildren = backgroundGuideLayer.bitmapBackground.children;
-    bitmapChildren[0].fillColor = isDark ? BACKGROUND_DARK : BACKGROUND_LIGHT;
-    bitmapChildren[1].fillColor = isDark ? BACKGROUND_TILE_DARK : BACKGROUND_TILE_LIGHT;
+    const bitmapBackground = bitmapChildren[0];
+    const bitmapTile = bitmapChildren[1];
+    if (bitmapBackground) setItemColor(bitmapBackground, 'fillColor', isDark ? BACKGROUND_DARK : BACKGROUND_LIGHT);
+    if (bitmapTile) setItemColor(bitmapTile, 'fillColor', isDark ? BACKGROUND_TILE_DARK : BACKGROUND_TILE_LIGHT);
 
     const vectorChildren = backgroundGuideLayer.vectorBackground.children;
-    vectorChildren[0].fillColor = isDark ? WORKSPACE_BOUNDS_DARK : WORKSPACE_BOUNDS_LIGHT;
-    vectorChildren[1].children[0].fillColor = isDark ? BACKGROUND_DARK : BACKGROUND_LIGHT;
-    vectorChildren[1].children[1].fillColor = isDark ? BACKGROUND_TILE_DARK : BACKGROUND_TILE_LIGHT;
+    const vectorBounds = vectorChildren[0];
+    if (vectorBounds) {
+        setItemColor(vectorBounds, 'fillColor', isDark ? WORKSPACE_BOUNDS_DARK : WORKSPACE_BOUNDS_LIGHT);
+    }
+    const vectorGroup = vectorChildren[1];
+    if (vectorGroup instanceof paper.Group) {
+        const groupChildren = vectorGroup.children;
+        const groupBackground = groupChildren[0];
+        const groupTile = groupChildren[1];
+        if (groupBackground) {
+            setItemColor(groupBackground, 'fillColor', isDark ? BACKGROUND_DARK : BACKGROUND_LIGHT);
+        }
+        if (groupTile) {
+            setItemColor(groupTile, 'fillColor', isDark ? BACKGROUND_TILE_DARK : BACKGROUND_TILE_LIGHT);
+        }
+    }
 
     const outlineLayer = getOutlineLayer();
-    outlineLayer.children[0].strokeColor = isDark ? OUTLINE_INNER_DARK : OUTLINE_INNER_LIGHT;
+    const outlineChild = outlineLayer.children[0];
+    if (outlineChild) {
+        setItemColor(outlineChild, 'strokeColor', isDark ? OUTLINE_INNER_DARK : OUTLINE_INNER_LIGHT);
+    }
 };
 
-const setupLayers = function (format) {
+const setupLayers = function (format: Format): void {
     const backgroundGuideLayer = _makeBackgroundGuideLayer(format);
     _makeRasterLayer();
     const paintLayer = _makePaintingLayer();

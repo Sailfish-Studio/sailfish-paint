@@ -35,6 +35,30 @@ export const gradientGeometry = (color: paper.Color): {origin: paper.Point; dest
     };
 };
 
+/**
+ * Serializes the current project. `asString: false` makes paper return the raw
+ * JSON object, which is what the undo stack stores; the generated declarations
+ * only describe the string form.
+ */
+export const exportProjectJSON = (): unknown => paper.project.exportJSON({asString: false}) as unknown;
+
+/** Restores a project from the raw JSON object produced by {@link exportProjectJSON}. */
+export const importProjectJSON = (json: unknown): void => {
+    (paper.project.importJSON as (value: unknown) => paper.Item)(json);
+};
+
+/**
+ * Exports the project as an SVG DOM element. The declaration allows a string
+ * return value, which only happens when `asString` is true.
+ */
+export const exportProjectSVG = (options?: object): SVGElement => {
+    const svg = paper.project.exportSVG(options);
+    if (typeof svg === 'string') {
+        throw new Error('Expected paper.js to return an SVG element');
+    }
+    return svg;
+};
+
 /** Sets `fillColor` or `strokeColor`, accepting a CSS color string. */
 export const setItemColor = (item: paper.Item, prop: ColorProp, value: ColorLike): void => {
     item[prop] = toColor(value);

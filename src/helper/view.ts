@@ -1,29 +1,29 @@
 import paper from '@sailfish/paper';
-import {CROSSHAIR_SIZE, getBackgroundGuideLayer, getDragCrosshairLayer, getRaster} from './layer';
-import {getAllRootItems, getSelectedRootItems} from './selection';
-import {getHitBounds} from './bitmap';
-import log from '../log/log';
+import {CROSSHAIR_SIZE, getBackgroundGuideLayer, getDragCrosshairLayer, getRaster} from './layer.ts';
+import {getAllRootItems, getSelectedRootItems} from './selection.ts';
+import {getHitBounds} from './bitmap.ts';
+import log from '../log/log.ts';
 
 // Vectors are imported and exported at SVG_ART_BOARD size.
 // Once they are imported however, both SVGs and bitmaps are on
 // canvases of ART_BOARD size.
 
 /* eslint-disable import/no-mutable-exports */
-let SVG_ART_BOARD_WIDTH;
-let SVG_ART_BOARD_HEIGHT;
-let ART_BOARD_WIDTH;
-let ART_BOARD_HEIGHT;
-let CENTER;
+let SVG_ART_BOARD_WIDTH!: number;
+let SVG_ART_BOARD_HEIGHT!: number;
+let ART_BOARD_WIDTH!: number;
+let ART_BOARD_HEIGHT!: number;
+let CENTER!: paper.Point;
 const PADDING_PERCENT = 25; // Padding as a percent of the max of width/height of the sprite
 const BUFFER = 50; // Number of pixels of allowance around objects at the edges of the workspace
 const MIN_RATIO = .125; // Zoom in to at least 1/8 of the screen. This way you don't end up incredibly
 //                         zoomed in for tiny costumes.
 const OUTERMOST_ZOOM_LEVEL = 0.333;
-let ART_BOARD_BOUNDS;
-let MAX_WORKSPACE_BOUNDS;
+let ART_BOARD_BOUNDS!: paper.Rectangle;
+let MAX_WORKSPACE_BOUNDS!: paper.Rectangle;
 /* eslint-enable import/no-mutable-exports */
 
-const resizeView = (width, height) => {
+const resizeView = (width: number, height: number): void => {
     SVG_ART_BOARD_WIDTH = width;
     SVG_ART_BOARD_HEIGHT = height;
     ART_BOARD_WIDTH = SVG_ART_BOARD_WIDTH * 2;
@@ -40,7 +40,7 @@ resizeView(480, 360);
 
 let _workspaceBounds = ART_BOARD_BOUNDS;
 
-const getWorkspaceBounds = () => _workspaceBounds;
+const getWorkspaceBounds = (): paper.Rectangle => _workspaceBounds;
 
 /**
 * The workspace bounds define the areas that the scroll bars can access.
@@ -48,12 +48,12 @@ const getWorkspaceBounds = () => _workspaceBounds;
 * farthest item off tne edge in any given direction (so items can't be
 * "lost" off the edge)
 *
-* @param {boolean} clipEmpty Clip empty space from bounds, even if it
+* @param clipEmpty Clip empty space from bounds, even if it
 * means discontinuously jumping the viewport. This should probably be
 * false unless the viewport is going to move discontinuously anyway
 * (such as in a zoom button click)
 */
-const setWorkspaceBounds = clipEmpty => {
+const setWorkspaceBounds = (clipEmpty: boolean): void => {
     const items = getAllRootItems();
     // Include the artboard and what's visible in the viewport
     let bounds = ART_BOARD_BOUNDS;
@@ -88,7 +88,7 @@ const setWorkspaceBounds = clipEmpty => {
     _workspaceBounds = new paper.Rectangle(left, top, right - left, bottom - top);
 };
 
-const clampViewBounds = () => {
+const clampViewBounds = (): void => {
     const {left, right, top, bottom} = paper.project.view.bounds;
     if (left < _workspaceBounds.left) {
         paper.project.view.scrollBy(new paper.Point(_workspaceBounds.left - left, 0));
@@ -102,23 +102,25 @@ const clampViewBounds = () => {
     if (right > _workspaceBounds.right) {
         paper.project.view.scrollBy(new paper.Point(_workspaceBounds.right - right, 0));
     }
-    setWorkspaceBounds();
+    setWorkspaceBounds(false);
 };
 
-const resizeCrosshair = () => {
-    if (getDragCrosshairLayer() && getDragCrosshairLayer().dragCrosshair) {
-        getDragCrosshairLayer().dragCrosshair.scale(
-            CROSSHAIR_SIZE / getDragCrosshairLayer().dragCrosshair.bounds.width / paper.view.zoom);
+const resizeCrosshair = (): void => {
+    const dragCrosshairLayer = getDragCrosshairLayer();
+    if (dragCrosshairLayer.dragCrosshair) {
+        dragCrosshairLayer.dragCrosshair.scale(
+            CROSSHAIR_SIZE / dragCrosshairLayer.dragCrosshair.bounds.width / paper.view.zoom);
     }
-    if (getBackgroundGuideLayer() && getBackgroundGuideLayer().dragCrosshair) {
-        getBackgroundGuideLayer().dragCrosshair.scale(
-            CROSSHAIR_SIZE / getBackgroundGuideLayer().dragCrosshair.bounds.width / paper.view.zoom);
+    const backgroundGuideLayer = getBackgroundGuideLayer();
+    if (backgroundGuideLayer.dragCrosshair) {
+        backgroundGuideLayer.dragCrosshair.scale(
+            CROSSHAIR_SIZE / backgroundGuideLayer.dragCrosshair.bounds.width / paper.view.zoom);
     }
 };
 
 // Zoom keeping a project-space point fixed.
 // This article was helpful http://matthiasberth.com/tech/stable-zoom-and-pan-in-paperjs
-const zoomOnFixedPoint = (deltaZoom, fixedPoint) => {
+const zoomOnFixedPoint = (deltaZoom: number, fixedPoint: paper.Point): void => {
     const view = paper.view;
     const preZoomCenter = view.center;
     const newZoom = Math.max(OUTERMOST_ZOOM_LEVEL, view.zoom + deltaZoom);
@@ -135,11 +137,11 @@ const zoomOnFixedPoint = (deltaZoom, fixedPoint) => {
 };
 
 // Zoom keeping the selection center (if any) fixed.
-const zoomOnSelection = deltaZoom => {
-    let fixedPoint;
+const zoomOnSelection = (deltaZoom: number): void => {
+    let fixedPoint: paper.Point;
     const items = getSelectedRootItems();
     if (items.length > 0) {
-        let rect = null;
+        let rect: paper.Rectangle | null = null;
         for (const item of items) {
             if (rect) {
                 rect = rect.unite(item.bounds);
@@ -147,40 +149,40 @@ const zoomOnSelection = deltaZoom => {
                 rect = item.bounds;
             }
         }
-        fixedPoint = rect.center;
+        fixedPoint = rect ? rect.center : paper.project.view.center;
     } else {
         fixedPoint = paper.project.view.center;
     }
     zoomOnFixedPoint(deltaZoom, fixedPoint);
 };
 
-const resetZoom = () => {
+const resetZoom = (): void => {
     paper.project.view.zoom = .5;
     setWorkspaceBounds(true /* clipEmpty */);
     resizeCrosshair();
     clampViewBounds();
 };
 
-const pan = (dx, dy) => {
+const pan = (dx: number, dy: number): void => {
     paper.project.view.scrollBy(new paper.Point(dx, dy));
     clampViewBounds();
 };
 
 /**
  * Mouse actions are clamped to action bounds
- * @param {boolean} isBitmap True if the editor is in bitmap mode, false if it is in vector mode
- * @returns {paper.Rectangle} the bounds within which mouse events should work in the paint editor
+ * @param isBitmap True if the editor is in bitmap mode, false if it is in vector mode
+ * @returns the bounds within which mouse events should work in the paint editor
  */
-const getActionBounds = isBitmap => {
+const getActionBounds = (isBitmap: boolean): paper.Rectangle => {
     if (isBitmap) {
         return ART_BOARD_BOUNDS;
     }
     return paper.view.bounds.unite(ART_BOARD_BOUNDS).intersect(MAX_WORKSPACE_BOUNDS);
 };
 
-const zoomToFit = isBitmap => {
+const zoomToFit = (isBitmap: boolean): void => {
     resetZoom();
-    let bounds;
+    let bounds: paper.Rectangle | undefined;
     if (isBitmap) {
         bounds = getHitBounds(getRaster()).expand(BUFFER);
     } else {

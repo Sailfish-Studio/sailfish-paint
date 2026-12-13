@@ -1,14 +1,14 @@
 import paper from '@sailfish/paper';
-import keyMirror from '../../lib/key-mirror';
+import keyMirror from '../../lib/key-mirror.ts';
 
-import {getSelectedRootItems} from '../selection';
-import {getGuideColor, removeBoundsPath, removeBoundsHandles} from '../guides';
-import {getGuideLayer, setGuideItem} from '../layer';
+import {getSelectedRootItems} from '../selection.ts';
+import {getGuideColor, removeBoundsPath, removeBoundsHandles} from '../guides.ts';
+import {getGuideLayer, setGuideItem} from '../layer.ts';
 
-import Cursors from '../../lib/cursors';
-import ScaleTool from './scale-tool';
-import RotateTool from './rotate-tool';
-import MoveTool from './move-tool';
+import Cursors from '../../lib/cursors.ts';
+import ScaleTool from './scale-tool.js';
+import RotateTool from './rotate-tool.js';
+import MoveTool from './move-tool.js';
 
 const SELECTION_ANCHOR_SIZE = 12;
 /** SVG for the rotation icon on the bounding box */

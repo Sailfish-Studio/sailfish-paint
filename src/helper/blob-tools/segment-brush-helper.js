@@ -1,5 +1,5 @@
 import paper from '@sailfish/paper';
-import {styleBlob} from '../../helper/style-path';
+import {styleBlob} from '../style-path.ts';
 
 /**
  * Segment brush functions to add as listeners on the mouse. Call them when the corresponding mouse event happens

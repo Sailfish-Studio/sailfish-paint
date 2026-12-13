@@ -1,8 +1,8 @@
 import paper from '@sailfish/paper';
-import {getHoveredItem} from '../hover';
-import {expandBy} from '../math';
-import {createGradientObject} from '../style-path';
-import GradientTypes from '../../lib/gradient-types';
+import {getHoveredItem} from '../hover.ts';
+import {expandBy} from '../math.ts';
+import {createGradientObject} from '../style-path.ts';
+import GradientTypes from '../../lib/gradient-types.ts';
 
 class FillTool extends paper.Tool {
     static get TOLERANCE () {

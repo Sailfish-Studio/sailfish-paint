@@ -1,11 +1,11 @@
 import paper from '@sailfish/paper';
-import {getSelectedLeafItems, getItems} from './selection.js';
-import {isPointTextItem} from './item.js';
-import {isGroup} from './group.js';
+import {getSelectedLeafItems, getItems} from './selection.ts';
+import {isPointTextItem} from './item.ts';
+import {isGroup} from './group.ts';
 import GradientTypes from '../lib/gradient-types.ts';
 import type {GradientType} from '../lib/gradient-types.ts';
 import {DEFAULT_COLOR} from '../reducers/fill-style.ts';
-import {isCompoundPathChild} from './compound-path.js';
+import {isCompoundPathChild} from './compound-path.ts';
 import {colorToCSS, gradientGeometry, setColorGradient, setItemColor, toColor} from './paper-compat.ts';
 import type {ColorLike} from './paper-compat.ts';
 import type {ColorStyleState} from '../lib/make-color-style-reducer.ts';

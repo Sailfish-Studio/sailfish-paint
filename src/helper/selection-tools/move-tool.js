@@ -1,13 +1,13 @@
 import paper from '@sailfish/paper';
-import Modes, {BitmapModes} from '../../lib/modes';
-import {isGroup} from '../group';
-import {isCompoundPathItem, getRootItem} from '../item';
-import {checkPointsClose, snapDeltaToAngle} from '../math';
-import {getActionBounds, CENTER} from '../view';
+import Modes, {BitmapModes} from '../../lib/modes.ts';
+import {isGroup} from '../group.ts';
+import {isCompoundPathItem, getRootItem} from '../item.ts';
+import {checkPointsClose, snapDeltaToAngle} from '../math.ts';
+import {getActionBounds, CENTER} from '../view.ts';
 import {
     clearSelection, cloneSelection, getSelectedLeafItems, getSelectedRootItems, setItemSelection
-} from '../selection';
-import {getDragCrosshairLayer, CROSSHAIR_FULL_OPACITY} from '../layer';
+} from '../selection.ts';
+import {getDragCrosshairLayer, CROSSHAIR_FULL_OPACITY} from '../layer.ts';
 
 /** Snap to align selection center to rotation center within this distance */
 const SNAPPING_THRESHOLD = 4;

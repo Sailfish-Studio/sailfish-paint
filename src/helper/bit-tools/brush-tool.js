@@ -1,6 +1,6 @@
 import paper from '@sailfish/paper';
-import {getRaster, getGuideLayer, createCanvas} from '../layer';
-import {doesColorRequireMask, forEachLinePoint, getBrushMark} from '../bitmap';
+import {getRaster, getGuideLayer, createCanvas} from '../layer.ts';
+import {doesColorRequireMask, forEachLinePoint, getBrushMark} from '../bitmap.ts';
 
 /**
  * Tool for drawing with the bitmap brush and eraser

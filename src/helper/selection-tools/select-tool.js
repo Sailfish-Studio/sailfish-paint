@@ -1,10 +1,10 @@
-import Modes from '../../lib/modes';
+import Modes from '../../lib/modes.ts';
 
-import {getHoveredItem} from '../hover';
-import {selectRootItem} from '../selection';
-import BoundingBoxTool from './bounding-box-tool';
-import NudgeTool from './nudge-tool';
-import SelectionBoxTool from './selection-box-tool';
+import {getHoveredItem} from '../hover.ts';
+import {selectRootItem} from '../selection.ts';
+import BoundingBoxTool from './bounding-box-tool.js';
+import NudgeTool from './nudge-tool.js';
+import SelectionBoxTool from './selection-box-tool.js';
 import paper from '@sailfish/paper';
 
 /**

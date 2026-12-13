@@ -1,7 +1,7 @@
 import paper from '@sailfish/paper';
-import {getItems} from '../selection';
-import {getActionBounds} from '../view';
-import {BitmapModes} from '../../lib/modes';
+import {getItems} from '../selection.ts';
+import {getActionBounds} from '../view.ts';
+import {BitmapModes} from '../../lib/modes.ts';
 
 const MIN_SCALE_FACTOR = 0.0001;
 

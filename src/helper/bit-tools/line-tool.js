@@ -1,7 +1,7 @@
 import paper from '@sailfish/paper';
-import {getRaster, createCanvas, getGuideLayer} from '../layer';
-import {createMaskingCanvas, forEachLinePoint, getBrushMark} from '../bitmap';
-import {ART_BOARD_WIDTH, ART_BOARD_HEIGHT} from '../view';
+import {getRaster, createCanvas, getGuideLayer} from '../layer.ts';
+import {createMaskingCanvas, forEachLinePoint, getBrushMark} from '../bitmap.ts';
+import {ART_BOARD_WIDTH, ART_BOARD_HEIGHT} from '../view.ts';
 
 /**
  * Tool for drawing lines with the bitmap brush.

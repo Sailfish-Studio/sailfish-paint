@@ -1,12 +1,12 @@
 import paper from '@sailfish/paper';
-import Modes from '../../lib/modes';
+import Modes from '../../lib/modes.ts';
 
-import {getRaster} from '../layer';
-import {commitSelectionToBitmap} from '../bitmap';
+import {getRaster} from '../layer.ts';
+import {commitSelectionToBitmap} from '../bitmap.ts';
 
-import BoundingBoxTool from '../selection-tools/bounding-box-tool';
-import NudgeTool from '../selection-tools/nudge-tool';
-import SelectionBoxTool from '../selection-tools/selection-box-tool';
+import BoundingBoxTool from '../selection-tools/bounding-box-tool.js';
+import NudgeTool from '../selection-tools/nudge-tool.js';
+import SelectionBoxTool from '../selection-tools/selection-box-tool.js';
 
 /**
  * paper.Tool that handles select mode in bitmap. This is made up of 2 subtools.

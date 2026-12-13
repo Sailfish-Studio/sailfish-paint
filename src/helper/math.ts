@@ -3,7 +3,7 @@ import paper from '@sailfish/paper';
 /** The ratio of the curve length to use for the handle length to convert squares into approximately circles. */
 const HANDLE_RATIO = 0.3902628565;
 
-const checkPointsClose = function (startPos, eventPoint, threshold) {
+const checkPointsClose = function (startPos: paper.Point, eventPoint: paper.Point, threshold: number): boolean {
     const xOff = Math.abs(startPos.x - eventPoint.x);
     const yOff = Math.abs(startPos.y - eventPoint.y);
     if (xOff < threshold && yOff < threshold) {
@@ -12,16 +12,16 @@ const checkPointsClose = function (startPos, eventPoint, threshold) {
     return false;
 };
 
-const getRandomInt = function (min, max) {
+const getRandomInt = function (min: number, max: number): number {
     return Math.floor(Math.random() * (max - min)) + min;
 };
 
-const getRandomBoolean = function () {
+const getRandomBoolean = function (): boolean {
     return getRandomInt(0, 2) === 1;
 };
 
 // Thanks Mikko Mononen! https://github.com/memononen/stylii
-const snapDeltaToAngle = function (delta, snapAngle) {
+const snapDeltaToAngle = function (delta: paper.Point, snapAngle: number): paper.Point {
     let angle = Math.atan2(delta.y, delta.x);
     angle = Math.round(angle / snapAngle) * snapAngle;
     const dirx = Math.cos(angle);
@@ -30,8 +30,8 @@ const snapDeltaToAngle = function (delta, snapAngle) {
     return new paper.Point(dirx * d, diry * d);
 };
 
-const _getDepth = function (item) {
-    let temp = item;
+const _getDepth = function (item: paper.Item): number | null {
+    let temp: paper.Item = item;
     let depth = 0;
     while (!(temp instanceof paper.Layer)) {
         depth++;
@@ -44,21 +44,24 @@ const _getDepth = function (item) {
     return depth;
 };
 
-const sortItemsByZIndex = function (a, b) {
+const sortItemsByZIndex = function (a: paper.Item | null, b: paper.Item | null): number | null {
     if (a === null || b === null) {
         return null;
     }
 
     // Get to the same depth in the project tree
-    let tempA = a;
-    let tempB = b;
+    let tempA: paper.Item | null = a;
+    let tempB: paper.Item | null = b;
     let aDepth = _getDepth(a);
     let bDepth = _getDepth(b);
-    while (bDepth > aDepth) {
+    if (aDepth === null || bDepth === null) {
+        return null;
+    }
+    while (bDepth > aDepth && tempB) {
         tempB = tempB.parent;
         bDepth--;
     }
-    while (aDepth > bDepth) {
+    while (aDepth > bDepth && tempA) {
         tempA = tempA.parent;
         aDepth--;
     }
@@ -70,9 +73,11 @@ const sortItemsByZIndex = function (a, b) {
         } else if (tempB.parent === tempA.parent) {
             if (tempB.parent instanceof paper.CompoundPath) {
                 // Neither is on top of the other in a compound path. Return in order of decreasing size.
-                return Math.abs(tempB.area) - Math.abs(tempA.area);
+                const bArea = tempB instanceof paper.Path || tempB instanceof paper.CompoundPath ? tempB.area : 0;
+                const aArea = tempA instanceof paper.Path || tempA instanceof paper.CompoundPath ? tempA.area : 0;
+                return Math.abs(bArea) - Math.abs(aArea);
             }
-            return parseFloat(tempA.index) - parseFloat(tempB.index);
+            return Number(tempA.index) - Number(tempB.index);
         }
         tempB = tempB.parent;
         tempA = tempA.parent;
@@ -83,7 +88,7 @@ const sortItemsByZIndex = function (a, b) {
 };
 
 // Expand the size of the path by amount all around
-const expandBy = function (path, amount) {
+const expandBy = function (path: paper.Path, amount: number): void {
     const center = path.position;
     let pathArea = path.area;
     for (const seg of path.segments) {
@@ -98,7 +103,7 @@ const expandBy = function (path, amount) {
 };
 
 // Do for all nested items in groups
-const _doRecursively = function (item, func) {
+const _doRecursively = function (item: paper.Item, func: (item: paper.Item) => void): void {
     if (item instanceof paper.Group) {
         for (const child of item.children) {
             _doRecursively(child, func);
@@ -109,7 +114,7 @@ const _doRecursively = function (item, func) {
 };
 
 // Make item clockwise. Drill down into groups.
-const ensureClockwise = function (root) {
+const ensureClockwise = function (root: paper.Item): void {
     _doRecursively(root, item => {
         if (item instanceof paper.PathItem) {
             item.clockwise = true;
@@ -118,7 +123,7 @@ const ensureClockwise = function (root) {
 };
 
 // Scale item and its strokes by factor
-const scaleWithStrokes = function (root, factor, pivot) {
+const scaleWithStrokes = function (root: paper.Item, factor: number, pivot: paper.Point): void {
     _doRecursively(root, item => {
         if (item instanceof paper.PointText) {
             // Text outline size is controlled by text transform matrix, thus it's already scaled.
@@ -135,11 +140,14 @@ const scaleWithStrokes = function (root, factor, pivot) {
  * Get the size and position of a square, as in if the user were holding the shift key down while drawing the shape,
  * from the point where the drag started and the point where the mouse is currently positioned. (Note: This also works
  * for shapes like circles ("square ovals"), which fill the same dimensions.)
- * @param {!paper.Point} startPos The point where the user started dragging
- * @param {!paper.Point} eventPoint The point where the user has currently dragged to
- * @return {object} Information about the size and position of how the square should be drawn
+ * @param startPos The point where the user started dragging
+ * @param eventPoint The point where the user has currently dragged to
+ * @return Information about the size and position of how the square should be drawn
  */
-const getSquareDimensions = function (startPos, eventPoint) {
+const getSquareDimensions = function (
+    startPos: paper.Point,
+    eventPoint: paper.Point
+): {size: paper.Point; position: paper.Point} {
     // These variables are used for determining the relative quadrant that the shape will appear in.
     // So if you drag up and right, it'll show up above and to the right of where you started dragging, etc.
     let offsetX = eventPoint.x - startPos.x;

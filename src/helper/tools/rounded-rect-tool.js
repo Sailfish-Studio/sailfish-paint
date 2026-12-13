@@ -1,5 +1,5 @@
 import paper from '@sailfish/paper';
-import log from '../../log/log';
+import log from '../../log/log.ts';
 
 /**
  * Tool for drawing rounded rectangles

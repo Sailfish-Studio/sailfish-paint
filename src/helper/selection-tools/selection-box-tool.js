@@ -1,9 +1,9 @@
 import paper from '@sailfish/paper';
-import {rectSelect} from '../guides';
-import {clearSelection, processRectangularSelection} from '../selection';
-import {getRaster} from '../layer';
-import {ART_BOARD_WIDTH, ART_BOARD_HEIGHT} from '../view';
-import {getHitBounds} from '../../helper/bitmap';
+import {rectSelect} from '../guides.ts';
+import {clearSelection, processRectangularSelection} from '../selection.ts';
+import {getRaster} from '../layer.ts';
+import {ART_BOARD_WIDTH, ART_BOARD_HEIGHT} from '../view.ts';
+import {getHitBounds} from '../bitmap.ts';
 
 /** Tool to handle drag selection. A dotted line box appears and everything enclosed is selected. */
 class SelectionBoxTool {

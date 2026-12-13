@@ -1,10 +1,10 @@
 import paper from '@sailfish/paper';
-import Modes from '../../lib/modes';
-import {clearSelection, getSelectedLeafItems} from '../selection';
-import BoundingBoxTool from '../selection-tools/bounding-box-tool';
-import NudgeTool from '../selection-tools/nudge-tool';
-import {hoverBounds} from '../guides';
-import {getRaster} from '../layer';
+import Modes from '../../lib/modes.ts';
+import {clearSelection, getSelectedLeafItems} from '../selection.ts';
+import BoundingBoxTool from '../selection-tools/bounding-box-tool.js';
+import NudgeTool from '../selection-tools/nudge-tool.js';
+import {hoverBounds} from '../guides.ts';
+import {getRaster} from '../layer.ts';
 
 const getTextColor = text => {
     let color = text.fillColor;

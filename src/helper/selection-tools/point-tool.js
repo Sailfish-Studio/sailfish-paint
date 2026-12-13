@@ -1,6 +1,6 @@
-import {HANDLE_RATIO, snapDeltaToAngle} from '../math';
-import {getActionBounds} from '../view';
-import {clearSelection, getSelectedLeafItems, getSelectedSegments} from '../selection';
+import {HANDLE_RATIO, snapDeltaToAngle} from '../math.ts';
+import {getActionBounds} from '../view.ts';
+import {clearSelection, getSelectedLeafItems, getSelectedSegments} from '../selection.ts';
 
 /** Subtool of ReshapeTool for moving control points. */
 class PointTool {

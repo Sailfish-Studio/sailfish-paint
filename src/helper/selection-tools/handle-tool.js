@@ -1,4 +1,4 @@
-import {clearSelection, getSelectedLeafItems} from '../selection';
+import {clearSelection, getSelectedLeafItems} from '../selection.ts';
 
 /** Sub tool of the Reshape tool for moving handles, which adjust bezier curves. */
 class HandleTool {

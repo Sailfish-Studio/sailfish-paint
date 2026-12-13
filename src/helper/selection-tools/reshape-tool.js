@@ -1,16 +1,16 @@
 import paper from '@sailfish/paper';
-import log from '../../log/log';
-import keyMirror from '../../lib/key-mirror';
+import log from '../../log/log.ts';
+import keyMirror from '../../lib/key-mirror.ts';
 
-import Modes from '../../lib/modes';
-import {isBoundsItem} from '../item';
-import {hoverBounds, hoverItem} from '../guides';
-import {sortItemsByZIndex} from '../math';
-import {getSelectedLeafItems, getSelectedSegments} from '../selection';
-import MoveTool from './move-tool';
-import PointTool from './point-tool';
-import HandleTool from './handle-tool';
-import SelectionBoxTool from './selection-box-tool';
+import Modes from '../../lib/modes.ts';
+import {isBoundsItem} from '../item.ts';
+import {hoverBounds, hoverItem} from '../guides.ts';
+import {sortItemsByZIndex} from '../math.ts';
+import {getSelectedLeafItems, getSelectedSegments} from '../selection.ts';
+import MoveTool from './move-tool.js';
+import PointTool from './point-tool.js';
+import HandleTool from './handle-tool.js';
+import SelectionBoxTool from './selection-box-tool.js';
 
 /** Modes of the reshape tool, which can do many things depending on how it's used. */
 const ReshapeModes = keyMirror({

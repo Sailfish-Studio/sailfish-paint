@@ -1,11 +1,11 @@
 import paper from '@sailfish/paper';
-import log from '../../log/log';
-import BroadBrushHelper from './broad-brush-helper';
-import SegmentBrushHelper from './segment-brush-helper';
-import {MIXED, styleCursorPreview} from '../../helper/style-path';
-import {clearSelection, getItems} from '../../helper/selection';
-import {getGuideLayer, setGuideItem} from '../../helper/layer';
-import {isCompoundPathChild} from '../compound-path';
+import log from '../../log/log.ts';
+import BroadBrushHelper from './broad-brush-helper.js';
+import SegmentBrushHelper from './segment-brush-helper.js';
+import {MIXED, styleCursorPreview} from '../style-path.ts';
+import {clearSelection, getItems} from '../selection.ts';
+import {getGuideLayer, setGuideItem} from '../layer.ts';
+import {isCompoundPathChild} from '../compound-path.ts';
 
 /**
  * Shared code for the brush and eraser mode. Adds functions on the paper tool object

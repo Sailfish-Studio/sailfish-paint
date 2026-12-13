@@ -1,8 +1,8 @@
 import paper from '@sailfish/paper';
-import {floodFill, floodFillAll, getHitBounds} from '../bitmap';
-import {createGradientObject} from '../style-path';
-import {createCanvas, getRaster} from '../layer';
-import GradientTypes from '../../lib/gradient-types';
+import {floodFill, floodFillAll, getHitBounds} from '../bitmap.ts';
+import {createGradientObject} from '../style-path.ts';
+import {createCanvas, getRaster} from '../layer.ts';
+import GradientTypes from '../../lib/gradient-types.ts';
 
 const TRANSPARENT = 'rgba(0,0,0,0)';
 /**

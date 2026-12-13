@@ -1,48 +1,65 @@
 import paper from '@sailfish/paper';
-import {createCanvas, clearRaster, getRaster, hideGuideLayers, showGuideLayers} from './layer';
-import {getGuideColor} from './guides';
-import {clearSelection} from './selection';
-import {ART_BOARD_WIDTH, ART_BOARD_HEIGHT, CENTER, MAX_WORKSPACE_BOUNDS} from './view';
-import Formats from '../lib/format';
-import log from '../log/log';
+import {createCanvas, clearRaster, getRaster, hideGuideLayers, showGuideLayers} from './layer.ts';
+import {getGuideColor} from './guides.ts';
+import {clearSelection} from './selection.ts';
+import {ART_BOARD_WIDTH, ART_BOARD_HEIGHT, CENTER, MAX_WORKSPACE_BOUNDS} from './view.ts';
+import Formats from '../lib/format.ts';
+import type {Format} from '../lib/format.ts';
+import log from '../log/log.ts';
+import {colorToCSS, exportProjectSVG} from './paper-compat.ts';
+import {getContext2D} from './canvas.ts';
+import type {HiddenGuideLayers} from './layer.ts';
+
+type CanvasFillStyle = string | CanvasGradient | CanvasPattern;
 
 /**
- * @param {string|CanvasGradient} color The canvas's fillStyle.
- * @returns {boolean} True if the style will require using a mask to draw.
+ * @param color The canvas's fillStyle.
+ * @returns True if the style will require using a mask to draw.
  */
-const doesColorRequireMask = color => (
-    color instanceof CanvasGradient ||
-    color.startsWith('rgba(') ||
-    (color.startsWith('#') && color.length > 7)
-);
+const doesColorRequireMask = (color: CanvasFillStyle): boolean => {
+    if (typeof color !== 'string') return color instanceof CanvasGradient;
+    return color.startsWith('rgba(') || (color.startsWith('#') && color.length > 7);
+};
 
-const createMaskingCanvas = (originalContext, fillStyle) => {
+export interface MaskingCanvas {
+    context: CanvasRenderingContext2D;
+    unmask: () => void;
+}
+
+const createMaskingCanvas = (
+    originalContext: CanvasRenderingContext2D,
+    fillStyle: CanvasFillStyle | null
+): MaskingCanvas => {
     const originalCanvas = originalContext.canvas;
-    if (fillStyle === null) {
-        fillStyle = '#00000000';
-    }
-    if (doesColorRequireMask(fillStyle)) {
+    const style = fillStyle === null ? '#00000000' : fillStyle;
+    if (doesColorRequireMask(style)) {
         const tempCanvas = createCanvas(originalCanvas.width, originalCanvas.height);
-        const tempContext = tempCanvas.getContext('2d');
+        const tempContext = getContext2D(tempCanvas);
         return {
             context: tempContext,
             unmask: () => {
                 tempContext.globalCompositeOperation = 'source-in';
-                tempContext.fillStyle = fillStyle;
+                tempContext.fillStyle = style;
                 tempContext.fillRect(0, 0, originalCanvas.width, originalCanvas.height);
                 originalContext.drawImage(tempCanvas, 0, 0);
             }
         };
     }
     // Simple colors do not require any tricks to draw.
-    originalContext.fillStyle = fillStyle;
+    originalContext.fillStyle = style;
     return {
         context: originalContext,
-        unmask: () => {}
+        unmask: () => {
+            // intentionally empty
+        }
     };
 };
 
-const forEachLinePoint = function (point1, point2, callback) {
+const forEachLinePoint = function (
+    point1: paper.Point,
+    point2: paper.Point,
+    callback: (x: number, y: number) => void
+): void {
     // Bresenham line algorithm
     let x1 = ~~point1.x;
     const x2 = ~~point2.x;
@@ -71,37 +88,47 @@ const forEachLinePoint = function (point1, point2, callback) {
 };
 
 /**
- * @param {!number} a Coefficient in ax^2 + bx + c = 0
- * @param {!number} b Coefficient in ax^2 + bx + c = 0
- * @param {!number} c Coefficient in ax^2 + bx + c = 0
- * @return {Array<number>} Array of 2 solutions, with the larger solution first
+ * @param a Coefficient in ax^2 + bx + c = 0
+ * @param b Coefficient in ax^2 + bx + c = 0
+ * @param c Coefficient in ax^2 + bx + c = 0
+ * @return Array of 2 solutions, with the larger solution first
  */
-const solveQuadratic_ = function (a, b, c) {
+const solveQuadratic_ = function (a: number, b: number, c: number): [number, number] {
     const soln1 = (-b + Math.sqrt((b * b) - (4 * a * c))) / 2 / a;
     const soln2 = (-b - Math.sqrt((b * b) - (4 * a * c))) / 2 / a;
     return soln1 > soln2 ? [soln1, soln2] : [soln2, soln1];
 };
 
+interface ShearedEllipseOptions {
+    centerX: number;
+    centerY: number;
+    radiusX: number;
+    radiusY: number;
+    shearSlope: number;
+    isFilled?: boolean | undefined;
+    drawFn?: ((x: number, y: number) => void) | undefined;
+}
+
+interface CanvasPoint {
+    x: number;
+    y: number;
+}
+
 /**
- * @param {!object} options drawing options
- * @param {!number} options.centerX center of ellipse, x
- * @param {!number} options.centerY center of ellipse, y
- * @param {!number} options.radiusX major radius of ellipse
- * @param {!number} options.radiusY minor radius of ellipse
- * @param {!number} options.shearSlope slope of the sheared x axis
- * @param {?boolean} options.isFilled true if isFilled
- * @param {?function} options.drawFn The function called on each point in the outline, used only
- *     if isFilled is false.
- * @param {!CanvasRenderingContext2D} context for drawing
- * @return {boolean} true if anything was drawn, false if not
+ * @param options drawing options
+ * @param context for drawing
+ * @return true if anything was drawn, false if not
  */
-const drawShearedEllipse_ = function (options, context) {
+const drawShearedEllipse_ = function (
+    options: ShearedEllipseOptions,
+    context: CanvasRenderingContext2D
+): boolean {
     const centerX = ~~options.centerX;
     const centerY = ~~options.centerY;
     const radiusX = ~~Math.abs(options.radiusX) - .5;
     const radiusY = ~~Math.abs(options.radiusY) - .5;
     const shearSlope = options.shearSlope;
-    const isFilled = options.isFilled;
+    const isFilled = Boolean(options.isFilled);
     const drawFn = options.drawFn;
     if (shearSlope === Infinity || radiusX < 1 || radiusY < 1) {
         return false;
@@ -118,18 +145,21 @@ const drawShearedEllipse_ = function (options, context) {
 
     /**
      * Vertical stepping portion of ellipse drawing algorithm
-     * @param {!number} startY y to start drawing from
-     * @param {!function} conditionFn function which should become true when we should stop stepping
-     * @return {object} last point drawn to the canvas, or null if no points drawn
+     * @param startY y to start drawing from
+     * @param conditionFn function which should become true when we should stop stepping
+     * @return last point drawn to the canvas, or null if no points drawn
      */
-    const drawEllipseStepVertical_ = function (startY, conditionFn) {
+    const drawEllipseStepVertical_ = function (
+        startY: number,
+        conditionFn: (x: number, y: number) => boolean
+    ): CanvasPoint | null {
         // Points on the ellipse
         let y = startY;
         let x = solveQuadratic_(A, B * y, (C * y * y) - 1);
         // last pixel position at which a draw was performed
-        let pY;
-        let pX1;
-        let pX2;
+        let pY: number | undefined;
+        let pX1: number | undefined;
+        let pX2: number | undefined;
         while (conditionFn(x[0], y)) {
             pY = Math.floor(y);
             pX1 = Math.floor(x[0]);
@@ -137,30 +167,33 @@ const drawShearedEllipse_ = function (options, context) {
             if (isFilled) {
                 context.fillRect(centerX - pX1 - 1, centerY + pY, pX1 - pX2 + 1, 1);
                 context.fillRect(centerX + pX2, centerY - pY - 1, pX1 - pX2 + 1, 1);
-            } else {
+            } else if (drawFn) {
                 drawFn(centerX - pX1 - 1, centerY + pY);
                 drawFn(centerX + pX1, centerY - pY - 1);
             }
             y--;
             x = solveQuadratic_(A, B * y, (C * y * y) - 1);
         }
-        return pX1 || pY ? {x: pX1, y: pY} : null;
+        return pX1 !== undefined && pY !== undefined ? {x: pX1, y: pY} : null;
     };
 
     /**
      * Horizontal stepping portion of ellipse drawing algorithm
-     * @param {!number} startX x to start drawing from
-     * @param {!function} conditionFn function which should become false when we should stop stepping
-     * @return {object} last point drawn to the canvas, or null if no points drawn
+     * @param startX x to start drawing from
+     * @param conditionFn function which should become false when we should stop stepping
+     * @return last point drawn to the canvas, or null if no points drawn
      */
-    const drawEllipseStepHorizontal_ = function (startX, conditionFn) {
+    const drawEllipseStepHorizontal_ = function (
+        startX: number,
+        conditionFn: (x: number, y: number) => boolean
+    ): CanvasPoint | null {
         // Points on the ellipse
         let x = startX;
         let y = solveQuadratic_(C, B * x, (A * x * x) - 1);
         // last pixel position at which a draw was performed
-        let pX;
-        let pY1;
-        let pY2;
+        let pX: number | undefined;
+        let pY1: number | undefined;
+        let pY2: number | undefined;
         while (conditionFn(x, y[0])) {
             pX = Math.floor(x);
             pY1 = Math.floor(y[0]);
@@ -168,18 +201,18 @@ const drawShearedEllipse_ = function (options, context) {
             if (isFilled) {
                 context.fillRect(centerX - pX - 1, centerY + pY2, 1, pY1 - pY2 + 1);
                 context.fillRect(centerX + pX, centerY - pY1 - 1, 1, pY1 - pY2 + 1);
-            } else {
+            } else if (drawFn) {
                 drawFn(centerX - pX - 1, centerY + pY1);
                 drawFn(centerX + pX, centerY - pY1 - 1);
             }
             x++;
             y = solveQuadratic_(C, B * x, (A * x * x) - 1);
         }
-        return pX || pY1 ? {x: pX, y: pY1} : null;
+        return pX !== undefined && pY1 !== undefined ? {x: pX, y: pY1} : null;
     };
 
     // Last point drawn
-    let lastPoint;
+    let lastPoint: CanvasPoint | null = null;
     if (verticalStepsFirst) {
         let forwardLeaning = false;
         if (slope1 > 0) forwardLeaning = true;
@@ -194,18 +227,21 @@ const drawShearedEllipse_ = function (options, context) {
             }
         );
         // step horizontally while slope is flat
+        const verticalLastPoint = lastPoint;
         lastPoint = drawEllipseStepHorizontal_(
-            lastPoint ? -lastPoint.x + .5 : .5,
+            verticalLastPoint ? -verticalLastPoint.x + .5 : .5,
             (x, y) => y / x > slope2
-        ) || {x: -lastPoint.x - .5, y: -lastPoint.y - .5};
+        ) || (verticalLastPoint ? {x: -verticalLastPoint.x - .5, y: -verticalLastPoint.y - .5} : null);
         // step vertically until back to start
-        drawEllipseStepVertical_(
-            lastPoint.y - .5,
-            (x, y) => {
-                if (forwardLeaning) return y > -radiusY;
-                return y > radiusY;
-            }
-        );
+        if (lastPoint) {
+            drawEllipseStepVertical_(
+                lastPoint.y - .5,
+                (x, y) => {
+                    if (forwardLeaning) return y > -radiusY;
+                    return y > radiusY;
+                }
+            );
+        }
     } else {
         // step horizontally forward
         lastPoint = drawEllipseStepHorizontal_(
@@ -222,27 +258,29 @@ const drawShearedEllipse_ = function (options, context) {
             }
         ) || lastPoint;
         // step horizontally until back to start
-        drawEllipseStepHorizontal_(
-            -lastPoint.x + .5,
-            x => x < 0
-        );
+        if (lastPoint) {
+            drawEllipseStepHorizontal_(
+                -lastPoint.x + .5,
+                x => x < 0
+            );
+        }
     }
     return true;
 };
 
 /**
- * @param {!number} size The diameter of the brush
- * @param {!string} color The css color of the brush
- * @param {?boolean} isEraser True if we want the brush mark for the eraser
- * @return {HTMLCanvasElement} a canvas with the brush mark printed on it
+ * @param size The diameter of the brush
+ * @param color The css color of the brush
+ * @param isEraser True if we want the brush mark for the eraser
+ * @return a canvas with the brush mark printed on it
  */
-const getBrushMark = function (size, color, isEraser) {
+const getBrushMark = function (size: number, color: string, isEraser?: boolean): HTMLCanvasElement {
     size = ~~size;
     const canvas = document.createElement('canvas');
     const roundedUpRadius = Math.ceil(size / 2);
     canvas.width = roundedUpRadius * 2;
     canvas.height = roundedUpRadius * 2;
-    const {context, unmask} = createMaskingCanvas(canvas.getContext('2d'), isEraser ? 'white' : color);
+    const {context, unmask} = createMaskingCanvas(getContext2D(canvas), isEraser ? 'white' : color);
     context.imageSmoothingEnabled = false;
     // Small squares for pixel artists
     if (size <= 5) {
@@ -283,52 +321,57 @@ const getBrushMark = function (size, color, isEraser) {
     return canvas;
 };
 
+export interface EllipseOptions {
+    position: paper.Point;
+    radiusX: number;
+    radiusY: number;
+    matrix: paper.Matrix;
+    isFilled?: boolean | undefined;
+    thickness?: number | undefined;
+}
+
 /**
  * Draw an ellipse, given the original axis-aligned radii and
  * an affine transformation. Returns false if the ellipse could
  * not be drawn; for instance, the matrix is non-invertible.
  *
- * @param {!options} options Parameters for the ellipse
- * @param {!paper.Point} options.position Center of ellipse
- * @param {!number} options.radiusX x-aligned radius of ellipse
- * @param {!number} options.radiusY y-aligned radius of ellipse
- * @param {!paper.Matrix} options.matrix affine transformation matrix
- * @param {?boolean} options.isFilled true if isFilled
- * @param {?number} options.thickness Thickness of outline, used only if isFilled is false.
- * @param {!CanvasRenderingContext2D} context for drawing
- * @return {boolean} true if anything was drawn, false if not
+ * @param options Parameters for the ellipse
+ * @param originalContext for drawing
+ * @return true if anything was drawn, false if not
  */
-const drawEllipse = function (options, context) {
+const drawEllipse = function (
+    options: EllipseOptions,
+    originalContext: CanvasRenderingContext2D
+): boolean {
     const positionX = options.position.x;
     const positionY = options.position.y;
     const radiusX = options.radiusX;
     const radiusY = options.radiusY;
     const matrix = options.matrix;
-    const isFilled = options.isFilled;
-    const thickness = options.thickness;
-    let drawFn = null;
+    const isFilled = Boolean(options.isFilled);
+    const thickness = options.thickness || 0;
 
     if (!matrix.isInvertible()) return false;
     const inverse = matrix.clone().invert();
 
-    const needsMask = doesColorRequireMask(context.fillStyle);
+    const needsMask = doesColorRequireMask(originalContext.fillStyle);
 
     // If drawing a gradient, we need to draw the shape onto a temporary canvas, then draw the gradient atop that canvas
     // only where the shape appears. drawShearedEllipse draws some pixels twice, which would be a problem if the
     // gradient fades to transparent as those pixels would end up looking more opaque. Instead, mask in the gradient.
     // https://github.com/LLK/scratch-paint/issues/1152
     // Outlines are drawn as a series of brush mark images and as such can't be drawn as gradients in the first place.
-    let origContext;
-    let tmpCanvas;
+    let context = originalContext;
+    let tmpCanvas: HTMLCanvasElement | undefined;
     const {width: canvasWidth, height: canvasHeight} = context.canvas;
     if (needsMask) {
         tmpCanvas = createCanvas(canvasWidth, canvasHeight);
-        origContext = context;
-        context = tmpCanvas.getContext('2d');
+        context = getContext2D(tmpCanvas);
     }
 
+    let drawFn: ((x: number, y: number) => void) | null = null;
     if (!isFilled) {
-        const brushMark = getBrushMark(thickness, needsMask ? 'black' : context.fillStyle);
+        const brushMark = getBrushMark(thickness, String(needsMask ? 'black' : context.fillStyle));
         const roundedUpRadius = Math.ceil(thickness / 2);
         drawFn = (x, y) => {
             context.drawImage(brushMark, ~~x - roundedUpRadius, ~~y - roundedUpRadius);
@@ -354,29 +397,29 @@ const drawEllipse = function (options, context) {
         radiusY: radiusB,
         shearSlope: slope,
         isFilled: isFilled,
-        drawFn: drawFn
+        drawFn: drawFn || undefined
     }, context);
 
     // Mask in the gradient only where the shape was drawn, and draw it. Then draw the gradientified shape onto the
     // original canvas normally.
-    if (needsMask && wasDrawn) {
+    if (needsMask && wasDrawn && tmpCanvas) {
         context.globalCompositeOperation = 'source-in';
-        context.fillStyle = origContext.fillStyle;
+        context.fillStyle = originalContext.fillStyle;
         context.fillRect(0, 0, canvasWidth, canvasHeight);
-        origContext.drawImage(tmpCanvas, 0, 0);
+        originalContext.drawImage(tmpCanvas, 0, 0);
     }
 
     return wasDrawn;
 };
 
-const rowBlank_ = function (imageData, width, y) {
+const rowBlank_ = function (imageData: ImageData, width: number, y: number): boolean {
     for (let x = 0; x < width; ++x) {
         if (imageData.data[(y * width << 2) + (x << 2) + 3] !== 0) return false;
     }
     return true;
 };
 
-const columnBlank_ = function (imageData, width, x, top, bottom) {
+const columnBlank_ = function (imageData: ImageData, width: number, x: number, top: number, bottom: number): boolean {
     for (let y = top; y < bottom; ++y) {
         if (imageData.data[(y * width << 2) + (x << 2) + 3] !== 0) return false;
     }
@@ -386,12 +429,12 @@ const columnBlank_ = function (imageData, width, x, top, bottom) {
 /**
  * Get bounds around the contents of a raster, trimming transparent pixels from edges.
  * Adapted from Tim Down's https://gist.github.com/timdown/021d9c8f2aabc7092df564996f5afbbf
- * @param {paper.Raster} raster The raster to get the bounds around
- * @param {paper.Rectangle} [rect] Optionally, an alternative bounding rectangle to limit the check to.
- * @returns {paper.Rectangle} The bounds around the opaque area of the passed raster
+ * @param raster The raster to get the bounds around
+ * @param rect Optionally, an alternative bounding rectangle to limit the check to.
+ * @returns The bounds around the opaque area of the passed raster
  * (or opaque within the passed rectangle)
  */
-const getHitBounds = function (raster, rect) {
+const getHitBounds = function (raster: paper.Raster, rect?: paper.Rectangle | null): paper.Rectangle {
     const bounds = rect || raster.bounds;
     const width = bounds.width;
     const imageData = raster.getImageData(bounds);
@@ -416,7 +459,7 @@ const getHitBounds = function (raster, rect) {
     return new paper.Rectangle(left + bounds.left, top + bounds.top, right - left, bottom - top);
 };
 
-const trim_ = function (raster) {
+const trim_ = function (raster: paper.Raster): paper.Raster | null {
     const hitBounds = getHitBounds(raster);
     if (hitBounds.width && hitBounds.height) {
         return raster.getSubRaster(getHitBounds(raster));
@@ -425,11 +468,11 @@ const trim_ = function (raster) {
 };
 
 /**
- * @param {boolean} shouldInsert True if the trimmed raster should be added to the active layer.
- * @returns {paper.Raster} raster layer with whitespace trimmed from ends, or null if there is
+ * @param shouldInsert True if the trimmed raster should be added to the active layer.
+ * @returns raster layer with whitespace trimmed from ends, or null if there is
  * nothing on the raster layer.
  */
-const getTrimmedRaster = function (shouldInsert) {
+const getTrimmedRaster = function (shouldInsert: boolean): paper.Raster | null {
     const trimmedRaster = trim_(getRaster());
     if (!trimmedRaster) return null;
     if (shouldInsert) {
@@ -440,7 +483,13 @@ const getTrimmedRaster = function (shouldInsert) {
     return trimmedRaster;
 };
 
-const convertToBitmap = function (clearSelectedItems, onUpdateImage, optFontInlineFn) {
+type UpdateImageCallback = (skipSnapshot?: boolean, formatOverride?: Format) => void;
+
+const convertToBitmap = function (
+    clearSelectedItems: () => void,
+    onUpdateImage: UpdateImageCallback,
+    optFontInlineFn?: ((svgString: string) => string) | null
+): void {
     // @todo if the active layer contains only rasters, drawing them directly to the raster layer
     // would be more efficient.
 
@@ -449,7 +498,7 @@ const convertToBitmap = function (clearSelectedItems, onUpdateImage, optFontInli
     // Export svg
     const guideLayers = hideGuideLayers(true /* includeRaster */);
     const bounds = paper.project.activeLayer.drawnBounds;
-    const svg = paper.project.exportSVG({
+    const svg = exportProjectSVG({
         bounds: 'content',
         matrix: new paper.Matrix().translate(-bounds.x, -bounds.y)
     });
@@ -476,6 +525,7 @@ const convertToBitmap = function (clearSelectedItems, onUpdateImage, optFontInli
         }
         for (let i = paper.project.activeLayer.children.length - 1; i >= 0; i--) {
             const item = paper.project.activeLayer.children[i];
+            if (!item) continue;
             if (item.clipMask === false || !item.guide) {
                 item.remove();
             } else {
@@ -503,7 +553,7 @@ const convertToBitmap = function (clearSelectedItems, onUpdateImage, optFontInli
     img.src = `data:image/svg+xml;utf8,${encodeURIComponent(svgString)}`;
 };
 
-const convertToVector = function (clearSelectedItems, onUpdateImage) {
+const convertToVector = function (clearSelectedItems: () => void, onUpdateImage: UpdateImageCallback): void {
     clearSelection(clearSelectedItems);
     for (const item of paper.project.activeLayer.children) {
         if (item.clipMask === true && item.guide) {
@@ -519,11 +569,16 @@ const convertToVector = function (clearSelectedItems, onUpdateImage) {
     onUpdateImage(false /* skipSnapshot */, Formats.VECTOR /* formatOverride */);
 };
 
-const getColor_ = function (x, y, context) {
+const getColor_ = function (x: number, y: number, context: CanvasRenderingContext2D): Uint8ClampedArray {
     return context.getImageData(x, y, 1, 1).data;
 };
 
-const matchesColor_ = function (x, y, imageData, oldColor) {
+const matchesColor_ = function (
+    x: number,
+    y: number,
+    imageData: ImageData,
+    oldColor: Uint8ClampedArray
+): boolean {
     const index = ((y * imageData.width) + x) * 4;
     return (
         imageData.data[index + 0] === oldColor[0] &&
@@ -533,29 +588,42 @@ const matchesColor_ = function (x, y, imageData, oldColor) {
     );
 };
 
-const colorPixel_ = function (x, y, imageData, newColor) {
+const colorPixel_ = function (
+    x: number,
+    y: number,
+    imageData: ImageData,
+    newColor: Uint8ClampedArray
+): void {
     const index = ((y * imageData.width) + x) * 4;
-    imageData.data[index + 0] = newColor[0];
-    imageData.data[index + 1] = newColor[1];
-    imageData.data[index + 2] = newColor[2];
-    imageData.data[index + 3] = newColor[3];
+    imageData.data[index + 0] = newColor[0] || 0;
+    imageData.data[index + 1] = newColor[1] || 0;
+    imageData.data[index + 2] = newColor[2] || 0;
+    imageData.data[index + 3] = newColor[3] || 0;
 };
 
 /**
  * Flood fill beginning at the given point.
  * Based on http://www.williammalone.com/articles/html5-canvas-javascript-paint-bucket-tool/
  *
- * @param {!int} x The x coordinate on the context at which to begin
- * @param {!int} y The y coordinate on the context at which to begin
- * @param {!ImageData} sourceImageData The image data to sample from. This is edited by the function.
- * @param {!ImageData} destImageData The image data to edit. May match sourceImageData. Should match
+ * @param x The x coordinate on the context at which to begin
+ * @param y The y coordinate on the context at which to begin
+ * @param sourceImageData The image data to sample from. This is edited by the function.
+ * @param destImageData The image data to edit. May match sourceImageData. Should match
  *     size of sourceImageData.
- * @param {!Array<number>} newColor The color to replace with. A length 4 array [r, g, b, a].
- * @param {!Array<number>} oldColor The color to replace. A length 4 array [r, g, b, a].
+ * @param newColor The color to replace with. A length 4 array [r, g, b, a].
+ * @param oldColor The color to replace. A length 4 array [r, g, b, a].
  *     This must be different from newColor.
- * @param {!Array<Array<int>>} stack The stack of pixels we need to look at
+ * @param stack The stack of pixels we need to look at
  */
-const floodFillInternal_ = function (x, y, sourceImageData, destImageData, newColor, oldColor, stack) {
+const floodFillInternal_ = function (
+    x: number,
+    y: number,
+    sourceImageData: ImageData,
+    destImageData: ImageData,
+    newColor: Uint8ClampedArray,
+    oldColor: Uint8ClampedArray,
+    stack: [number, number][]
+): void {
     while (y > 0 && matchesColor_(x, y - 1, sourceImageData, oldColor)) {
         y--;
     }
@@ -590,14 +658,14 @@ const floodFillInternal_ = function (x, y, sourceImageData, destImageData, newCo
 
 /**
  * Given a fill style string, get the color
- * @param {string} fillStyleString the fill style
- * @return {Array<int>} Color, a length 4 array
+ * @param fillStyleString the fill style
+ * @return Color, a length 4 array
  */
-const fillStyleToColor_ = function (fillStyleString) {
+const fillStyleToColor_ = function (fillStyleString: string): Uint8ClampedArray {
     const tmpCanvas = document.createElement('canvas');
     tmpCanvas.width = 1;
     tmpCanvas.height = 1;
-    const context = tmpCanvas.getContext('2d');
+    const context = getContext2D(tmpCanvas);
     context.fillStyle = fillStyleString;
     context.fillRect(0, 0, 1, 1);
     return context.getImageData(0, 0, 1, 1).data;
@@ -605,15 +673,21 @@ const fillStyleToColor_ = function (fillStyleString) {
 
 /**
  * Flood fill beginning at the given point
- * @param {!number} x The x coordinate on the context at which to begin
- * @param {!number} y The y coordinate on the context at which to begin
- * @param {!string} color A color string, which would go into context.fillStyle
- * @param {!HTMLCanvas2DContext} sourceContext The context from which to sample to determine where to flood fill
- * @param {!HTMLCanvas2DContext} destContext The context to which to draw. May match sourceContext. Should match
+ * @param x The x coordinate on the context at which to begin
+ * @param y The y coordinate on the context at which to begin
+ * @param color A color string, which would go into context.fillStyle
+ * @param sourceContext The context from which to sample to determine where to flood fill
+ * @param destContext The context to which to draw. May match sourceContext. Should match
  *     the size of sourceContext.
- * @return {boolean} True if image changed, false otherwise
+ * @return True if image changed, false otherwise
  */
-const floodFill = function (x, y, color, sourceContext, destContext) {
+const floodFill = function (
+    x: number,
+    y: number,
+    color: string,
+    sourceContext: CanvasRenderingContext2D,
+    destContext: CanvasRenderingContext2D
+): boolean {
     x = ~~x;
     y = ~~y;
     const newColor = fillStyleToColor_(color);
@@ -629,9 +703,10 @@ const floodFill = function (x, y, color, sourceContext, destContext) {
             oldColor[3] === newColor[3]) { // no-op
         return false;
     }
-    const stack = [[x, y]];
+    const stack: [number, number][] = [[x, y]];
     while (stack.length) {
         const pop = stack.pop();
+        if (!pop) break;
         floodFillInternal_(pop[0], pop[1], sourceImageData, destImageData, newColor, oldColor, stack);
     }
     destContext.putImageData(destImageData, 0, 0);
@@ -640,14 +715,21 @@ const floodFill = function (x, y, color, sourceContext, destContext) {
 
 /**
  * Replace all instances of the color at the given point
- * @param {!number} x The x coordinate on the context of the start color
- * @param {!number} y The y coordinate on the context of the start color
- * @param {!string} color A color string, which would go into context.fillStyle
- * @param {!HTMLCanvas2DContext} sourceContext The context from which to sample to determine where to flood fill
- * @param {!HTMLCanvas2DContext} destContext The context to which to draw. May match sourceContext. Should match
- * @return {boolean} True if image changed, false otherwise
+ * @param x The x coordinate on the context of the start color
+ * @param y The y coordinate on the context of the start color
+ * @param color A color string, which would go into context.fillStyle
+ * @param sourceContext The context from which to sample to determine where to flood fill
+ * @param destContext The context to which to draw. May match sourceContext. Should match
+ *     the size of sourceContext.
+ * @return True if image changed, false otherwise
  */
-const floodFillAll = function (x, y, color, sourceContext, destContext) {
+const floodFillAll = function (
+    x: number,
+    y: number,
+    color: string,
+    sourceContext: CanvasRenderingContext2D,
+    destContext: CanvasRenderingContext2D
+): boolean {
     x = ~~x;
     y = ~~y;
     const newColor = fillStyleToColor_(color);
@@ -675,10 +757,10 @@ const floodFillAll = function (x, y, color, sourceContext, destContext) {
 };
 
 /**
- * @param {!paper.Shape.Rectangle} rect The rectangle to draw to the canvas
- * @param {!HTMLCanvas2DContext} context The context in which to draw
+ * @param rect The rectangle to draw to the canvas
+ * @param context The context in which to draw
  */
-const fillRect = function (rect, context) {
+const fillRect = function (rect: paper.Shape.Rectangle, context: CanvasRenderingContext2D): void {
     // No rotation component to matrix
     if (rect.matrix.b === 0 && rect.matrix.c === 0) {
         const width = rect.size.width * rect.matrix.a;
@@ -695,48 +777,57 @@ const fillRect = function (rect, context) {
     const widthPoint = rect.matrix.transform(new paper.Point(rect.size.width / 2, -rect.size.height / 2));
     const heightPoint = rect.matrix.transform(new paper.Point(-rect.size.width / 2, rect.size.height / 2));
     const endPoint = rect.matrix.transform(new paper.Point(rect.size.width / 2, rect.size.height / 2));
-    const center = rect.matrix.transform(new paper.Point());
+    const center = rect.matrix.transform(new paper.Point(0, 0));
     const points = [startPoint, widthPoint, heightPoint, endPoint].sort((a, b) => a.x - b.x);
 
-    const solveY = (point1, point2, x) => {
+    const solveY = (point1: paper.Point, point2: paper.Point, x: number): number => {
         if (point2.x === point1.x) return center.x > point1.x ? Number.NEGATIVE_INFINITY : Number.POSITIVE_INFINITY;
         return ((point2.y - point1.y) / (point2.x - point1.x) * (x - point1.x)) + point1.y;
     };
-    for (let x = Math.round(points[0].x); x < Math.round(points[3].x); x++) {
+    const firstPoint = points[0];
+    const lastPoint = points[3];
+    if (!firstPoint || !lastPoint) return;
+    for (let x = Math.round(firstPoint.x); x < Math.round(lastPoint.x); x++) {
         const ys = [
             solveY(startPoint, widthPoint, x + .5),
             solveY(startPoint, heightPoint, x + .5),
             solveY(endPoint, widthPoint, x + .5),
             solveY(endPoint, heightPoint, x + .5)
         ].sort((a, b) => a - b);
-        context.fillRect(x, Math.round(ys[1]), 1, Math.max(1, Math.round(ys[2]) - Math.round(ys[1])));
+        const y1 = ys[1];
+        const y2 = ys[2];
+        if (y1 === undefined || y2 === undefined) continue;
+        context.fillRect(x, Math.round(y1), 1, Math.max(1, Math.round(y2) - Math.round(y1)));
     }
 };
 
 /**
- * @param {!paper.Shape.Rectangle} rect The rectangle to draw to the canvas
- * @param {!number} thickness The thickness of the outline
- * @param {!HTMLCanvas2DContext} context The context in which to draw
+ * @param rect The rectangle to draw to the canvas
+ * @param thickness The thickness of the outline
+ * @param originalContext The context in which to draw
  */
-const outlineRect = function (rect, thickness, context) {
-    const brushMark = getBrushMark(thickness, context.fillStyle);
+const outlineRect = function (
+    rect: paper.Shape.Rectangle,
+    thickness: number,
+    originalContext: CanvasRenderingContext2D
+): void {
+    const brushMark = getBrushMark(thickness, String(originalContext.fillStyle));
     const roundedUpRadius = Math.ceil(thickness / 2);
-    const drawFn = (x, y) => {
-        context.drawImage(brushMark, ~~x - roundedUpRadius, ~~y - roundedUpRadius);
+    const drawFn = (x: number, y: number): void => {
+        originalContext.drawImage(brushMark, ~~x - roundedUpRadius, ~~y - roundedUpRadius);
     };
 
-    const needsMask = doesColorRequireMask(context.fillStyle);
+    const needsMask = doesColorRequireMask(originalContext.fillStyle);
 
     // If drawing a gradient, we need to draw the shape onto a temporary canvas, then draw the gradient atop that canvas
     // only where the shape appears. Outlines are drawn as a series of brush mark images and as such can't be drawn as
     // gradients.
-    let origContext;
-    let tmpCanvas;
+    let context = originalContext;
+    let tmpCanvas: HTMLCanvasElement | undefined;
     const {width: canvasWidth, height: canvasHeight} = context.canvas;
     if (needsMask) {
         tmpCanvas = createCanvas(canvasWidth, canvasHeight);
-        origContext = context;
-        context = tmpCanvas.getContext('2d');
+        context = getContext2D(tmpCanvas);
     }
 
     const startPoint = rect.matrix.transform(new paper.Point(-rect.size.width / 2, -rect.size.height / 2));
@@ -751,18 +842,18 @@ const outlineRect = function (rect, thickness, context) {
 
     // Mask in the gradient only where the shape was drawn, and draw it. Then draw the gradientified shape onto the
     // original canvas normally.
-    if (needsMask) {
+    if (needsMask && tmpCanvas) {
         context.globalCompositeOperation = 'source-in';
-        context.fillStyle = origContext.fillStyle;
+        context.fillStyle = originalContext.fillStyle;
         context.fillRect(0, 0, canvasWidth, canvasHeight);
-        origContext.drawImage(tmpCanvas, 0, 0);
+        originalContext.drawImage(tmpCanvas, 0, 0);
     }
 
 };
 
-const flipBitmapHorizontal = function (canvas) {
+const flipBitmapHorizontal = function (canvas: HTMLCanvasElement): HTMLCanvasElement {
     const tmpCanvas = createCanvas(canvas.width, canvas.height);
-    const context = tmpCanvas.getContext('2d');
+    const context = getContext2D(tmpCanvas);
     context.save();
     context.scale(-1, 1);
     context.drawImage(canvas, 0, 0, -tmpCanvas.width, tmpCanvas.height);
@@ -770,9 +861,9 @@ const flipBitmapHorizontal = function (canvas) {
     return tmpCanvas;
 };
 
-const flipBitmapVertical = function (canvas) {
+const flipBitmapVertical = function (canvas: HTMLCanvasElement): HTMLCanvasElement {
     const tmpCanvas = createCanvas(canvas.width, canvas.height);
-    const context = tmpCanvas.getContext('2d');
+    const context = getContext2D(tmpCanvas);
     context.save();
     context.scale(1, -1);
     context.drawImage(canvas, 0, 0, tmpCanvas.width, -tmpCanvas.height);
@@ -780,56 +871,57 @@ const flipBitmapVertical = function (canvas) {
     return tmpCanvas;
 };
 
-const scaleBitmap = function (canvas, scale) {
+const scaleBitmap = function (canvas: HTMLCanvasElement, scale: paper.Point): HTMLCanvasElement {
     let tmpCanvas = createCanvas(Math.round(canvas.width * Math.abs(scale.x)), canvas.height);
     if (scale.x < 0) {
         canvas = flipBitmapHorizontal(canvas);
     }
-    tmpCanvas.getContext('2d').drawImage(canvas, 0, 0, tmpCanvas.width, tmpCanvas.height);
+    getContext2D(tmpCanvas).drawImage(canvas, 0, 0, tmpCanvas.width, tmpCanvas.height);
     canvas = tmpCanvas;
     tmpCanvas = createCanvas(canvas.width, Math.round(canvas.height * Math.abs(scale.y)));
     if (scale.y < 0) {
         canvas = flipBitmapVertical(canvas);
     }
-    tmpCanvas.getContext('2d').drawImage(canvas, 0, 0, tmpCanvas.width, tmpCanvas.height);
+    getContext2D(tmpCanvas).drawImage(canvas, 0, 0, tmpCanvas.width, tmpCanvas.height);
     return tmpCanvas;
 };
 
 /**
  * Given a raster, take the scale on the transform and apply it to the raster's canvas, then remove
  * the scale from the item's transform matrix. Do this only if scale.x or scale.y is less than 1.
- * @param {paper.Raster} item raster to change
+ * @param item raster to change
  */
-const maybeApplyScaleToCanvas_ = function (item) {
+const maybeApplyScaleToCanvas_ = function (item: paper.Raster): void {
     // context.drawImage will anti-alias the image if both width and height are reduced.
     // However, it will preserve pixel colors if only one or the other is reduced, and
     // imageSmoothingEnabled is set to false. Therefore, we can avoid aliasing by scaling
     // down images in a 2 step process.
-    const decomposed = item.matrix.decompose(); // Decomposition order: translate, rotate, scale, skew
-    if (Math.abs(decomposed.scaling.x) < 1 && Math.abs(decomposed.scaling.y) < 1 &&
-            decomposed.scaling.x !== 0 && decomposed.scaling.y !== 0) {
-        item.canvas = scaleBitmap(item.canvas, decomposed.scaling);
+    item.matrix.decompose(); // Decomposition order: translate, rotate, scale, skew
+    const scaling = item.matrix.scaling;
+    if (Math.abs(scaling.x) < 1 && Math.abs(scaling.y) < 1 &&
+            scaling.x !== 0 && scaling.y !== 0) {
+        item.canvas = scaleBitmap(item.canvas, scaling);
         if (item.data && item.data.expanded) {
-            item.data.expanded.canvas = scaleBitmap(item.data.expanded.canvas, decomposed.scaling);
+            item.data.expanded.canvas = scaleBitmap(item.data.expanded.canvas, scaling);
         }
         // Remove the scale from the item's matrix
         item.matrix.append(
-            new paper.Matrix().scale(new paper.Point(1 / decomposed.scaling.x, 1 / decomposed.scaling.y)));
+            new paper.Matrix().scale(1 / scaling.x, 1 / scaling.y));
     }
 };
 
 /**
  * Given a raster, apply its transformation matrix to its canvas. Call maybeApplyScaleToCanvas_ first
  * to avoid introducing anti-aliasing to scaled-down rasters.
- * @param {paper.Raster} item raster to resolve transform of
- * @param {paper.Raster} destination raster to draw selection to
+ * @param item raster to resolve transform of
+ * @param destination raster to draw selection to
  */
-const commitArbitraryTransformation_ = function (item, destination) {
+const commitArbitraryTransformation_ = function (item: paper.Raster, destination: paper.Raster): void {
     // Create a canvas to perform masking
     const tmpCanvas = createCanvas();
-    const context = tmpCanvas.getContext('2d');
+    const context = getContext2D(tmpCanvas);
     // Draw mask
-    const rect = new paper.Shape.Rectangle(new paper.Point(), item.size);
+    const rect = new paper.Shape.Rectangle(new paper.Point(0, 0), item.size);
     rect.matrix = item.matrix;
     fillRect(rect, context);
     rect.remove();
@@ -846,16 +938,16 @@ const commitArbitraryTransformation_ = function (item, destination) {
     context.drawImage(canvas, 0, 0);
 
     // Draw temp canvas onto raster layer
-    destination.drawImage(tmpCanvas, new paper.Point());
+    destination.drawImage(tmpCanvas, new paper.Point(0, 0));
 };
 
 /**
  * Given a raster item, take its transform matrix and apply it to its canvas. Try to avoid
  * introducing anti-aliasing.
- * @param {paper.Raster} selection raster to resolve transform of
- * @param {paper.Raster} bitmap raster to draw selection to
+ * @param selection raster to resolve transform of
+ * @param bitmap raster to draw selection to
  */
-const commitSelectionToBitmap = function (selection, bitmap) {
+const commitSelectionToBitmap = function (selection: paper.Raster, bitmap: paper.Raster): void {
     if (!selection.matrix.isInvertible()) {
         return;
     }
@@ -869,19 +961,22 @@ const commitSelectionToBitmap = function (selection, bitmap) {
  * Note that a "color style" as applied to an item is different from a plain paper.Color or paper.Gradient.
  * For instance, a gradient "color style" has origin and destination points whereas an unattached paper.Gradient
  * does not.
- * @param {paper.Color} color The color to convert to a canvas color/gradient
- * @param {CanvasRenderingContext2D} context The rendering context on which the style will be used
- * @returns {string|CanvasGradient} The canvas fill/stroke style.
+ * @param color The color to convert to a canvas color/gradient
+ * @param context The rendering context on which the style will be used
+ * @returns The canvas fill/stroke style.
  */
-const _paperColorToCanvasStyle = function (color, context) {
+const _paperColorToCanvasStyle = function (
+    color: paper.Color | null,
+    context: CanvasRenderingContext2D
+): string | CanvasGradient | null {
     if (!color) return null;
     if (color.type === 'gradient') {
-        let canvasGradient;
+        let canvasGradient: CanvasGradient;
         const {origin, destination} = color;
         if (color.gradient.radial) {
             // Adapted from:
             // https://github.com/paperjs/paper.js/blob/b081fd72c72cd61331313c3961edb48f3dfaffbd/src/style/Color.js#L926-L935
-            let {highlight} = color;
+            let highlight = color.highlight;
             const start = highlight || origin;
             const radius = destination.getDistance(origin);
             if (highlight) {
@@ -909,31 +1004,32 @@ const _paperColorToCanvasStyle = function (color, context) {
         // https://github.com/paperjs/paper.js/blob/b081fd72c72cd61331313c3961edb48f3dfaffbd/src/style/Color.js#L940-L950
         for (let i = 0, len = stops.length; i < len; i++) {
             const stop = stops[i];
+            if (!stop) continue;
             const offset = stop.offset;
             canvasGradient.addColorStop(
                 offset || i / (len - 1),
-                stop.color.toCSS()
+                colorToCSS(stop.color)
             );
         }
         return canvasGradient;
     }
-    return color.toCSS();
+    return colorToCSS(color);
 };
 
 /**
- * @param {paper.Shape.Ellipse} oval Vector oval to convert
- * @param {paper.Raster} bitmap raster to draw selection
- * @return {bool} true if the oval was drawn
+ * @param oval Vector oval to convert
+ * @param bitmap raster to draw selection
+ * @return true if the oval was drawn
  */
-const commitOvalToBitmap = function (oval, bitmap) {
+const commitOvalToBitmap = function (oval: paper.Shape.Ellipse, bitmap: paper.Raster): boolean | undefined {
     const radiusX = Math.abs(oval.size.width / 2);
     const radiusY = Math.abs(oval.size.height / 2);
-    const context = bitmap.getContext('2d');
+    const context = bitmap.getContext();
     const filled = oval.strokeWidth === 0;
 
     const canvasColor = _paperColorToCanvasStyle(filled ? oval.fillColor : oval.strokeColor, context);
     // If the color is null (e.g. fully transparent/"no fill"), don't bother drawing anything
-    if (!canvasColor) return;
+    if (!canvasColor) return undefined;
 
     context.fillStyle = canvasColor;
 
@@ -950,12 +1046,12 @@ const commitOvalToBitmap = function (oval, bitmap) {
 };
 
 /**
- * @param {paper.Rectangle} rect Vector rectangle to convert
- * @param {paper.Raster} bitmap raster to draw selection to
+ * @param rect Vector rectangle to convert
+ * @param bitmap raster to draw selection to
  */
-const commitRectToBitmap = function (rect, bitmap) {
+const commitRectToBitmap = function (rect: paper.Shape.Rectangle, bitmap: paper.Raster): void {
     const tmpCanvas = createCanvas();
-    const context = tmpCanvas.getContext('2d');
+    const context = getContext2D(tmpCanvas);
     const filled = rect.strokeWidth === 0;
 
     const canvasColor = _paperColorToCanvasStyle(filled ? rect.fillColor : rect.strokeColor, context);
@@ -969,10 +1065,10 @@ const commitRectToBitmap = function (rect, bitmap) {
     } else {
         outlineRect(rect, rect.strokeWidth / paper.view.zoom, context);
     }
-    bitmap.drawImage(tmpCanvas, new paper.Point());
+    bitmap.drawImage(tmpCanvas, new paper.Point(0, 0));
 };
 
-const selectAllBitmap = function (clearSelectedItems) {
+const selectAllBitmap = function (clearSelectedItems: () => void): void {
     clearSelection(clearSelectedItems);
 
     // Copy trimmed raster to active layer. If the raster layer was empty, nothing is selected.
@@ -984,6 +1080,8 @@ const selectAllBitmap = function (clearSelectedItems) {
     // Clear raster layer
     clearRaster();
 };
+
+export type {HiddenGuideLayers};
 
 export {
     doesColorRequireMask,
