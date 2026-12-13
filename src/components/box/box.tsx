@@ -2,13 +2,13 @@
 @todo This file is copied from GUI and should be pulled out into a shared library.
 See https://github.com/LLK/scratch-paint/issues/13 */
 
-import React from 'react';
+import React, {type CSSProperties, type ElementType, type ReactNode, type Ref} from 'react';
 
 const getRandomColor = (function () {
     // In "DEBUG" mode this is used to output a random background color for each
     // box. The function gives the same "random" set for each seed, allowing re-
     // renders of the same content to give the same random display.
-    const random = (function (seed) {
+    const random = (function (seed: number) {
         let mW = seed;
         let mZ = 987654321;
         const mask = 0xffffffff;
@@ -21,14 +21,34 @@ const getRandomColor = (function () {
         };
     }(601));
     return function () {
-        const r = Math.max(parseInt(random() * 100, 10) % 256, 1);
-        const g = Math.max(parseInt(random() * 100, 10) % 256, 1);
-        const b = Math.max(parseInt(random() * 100, 10) % 256, 1);
+        const r = Math.max(parseInt(String(random() * 100), 10) % 256, 1);
+        const g = Math.max(parseInt(String(random() * 100), 10) % 256, 1);
+        const b = Math.max(parseInt(String(random() * 100), 10) % 256, 1);
         return `rgb(${r},${g},${b})`;
     };
 }());
 
-const Box = props => {
+export interface BoxProps {
+    alignContent?: string | undefined;
+    alignItems?: string | undefined;
+    alignSelf?: string | undefined;
+    basis?: string | number | undefined;
+    children?: ReactNode;
+    className?: string | undefined;
+    componentRef?: Ref<HTMLElement> | undefined;
+    direction?: string | undefined;
+    element?: ElementType | undefined;
+    grow?: number | undefined;
+    height?: string | number | undefined;
+    justifyContent?: string | undefined;
+    width?: string | number | undefined;
+    wrap?: string | undefined;
+    shrink?: number | undefined;
+    style?: CSSProperties | undefined;
+    [prop: string]: unknown;
+}
+
+const Box = (props: BoxProps) => {
     const {
         alignContent,
         alignItems,
@@ -38,7 +58,7 @@ const Box = props => {
         className,
         componentRef,
         direction,
-        element,
+        element = 'div',
         grow,
         height,
         justifyContent,
@@ -65,7 +85,7 @@ const Box = props => {
                 width: width,
                 height: height
             },
-            process.env.DEBUG ? { // eslint-disable-line no-undef
+            process.env.DEBUG ? {
                 backgroundColor: getRandomColor(),
                 outline: `1px solid black`
             } : {},
@@ -74,8 +94,5 @@ const Box = props => {
         ...componentProps
     }, children);
 };
-Box.defaultProps = {
-    element: 'div',
-    style: {}
-};
+
 export default Box;

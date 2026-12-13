@@ -1,15 +1,27 @@
 import bindAll from '../../lib/bind-all.ts';
 import classNames from 'classnames';
-import Popover from '../popover/popover.jsx';
-import React from 'react';
+import Popover from '../popover/popover.tsx';
+import React, {type ReactNode} from 'react';
 
 import styles from './dropdown.module.css';
 
 import dropdownIcon from './dropdown-caret.svg?recolor';
 import TWRenderRecoloredImage from '../../tw-recolor/render.tsx';
 
-class Dropdown extends React.Component {
-    constructor (props) {
+export interface DropdownProps {
+    children?: ReactNode;
+    className?: string | undefined;
+    onOpen?: (() => void) | undefined;
+    onOuterAction?: (() => void) | undefined;
+    popoverContent?: ReactNode;
+}
+
+interface DropdownState {
+    isOpen: boolean;
+}
+
+class Dropdown extends React.Component<DropdownProps, DropdownState> {
+    constructor (props: DropdownProps) {
         super(props);
         bindAll(this, [
             'handleClosePopover',
@@ -37,7 +49,7 @@ class Dropdown extends React.Component {
     isOpen () {
         return this.state.isOpen;
     }
-    render () {
+    override render () {
         return (
             <Popover
                 body={this.props.popoverContent}
@@ -48,17 +60,17 @@ class Dropdown extends React.Component {
                 {...this.props}
             >
                 <div
-                    className={classNames(styles.dropdown, this.props.className, {
-                        [styles.modOpen]: this.state.isOpen,
-                        [styles.modClosed]: !this.state.isOpen
-                    })}
+                    className={classNames(
+                        styles.dropdown,
+                        this.props.className,
+                        this.state.isOpen && styles.modOpen,
+                        !this.state.isOpen && styles.modClosed
+                    )}
                     onClick={this.handleToggleOpenState}
                 >
                     {this.props.children}
                     <TWRenderRecoloredImage
-                        className={classNames(styles.dropdownIcon, {
-                            [styles.modCaretUp]: this.state.isOpen
-                        })}
+                        className={classNames(styles.dropdownIcon, this.state.isOpen && styles.modCaretUp)}
                         draggable={false}
                         src={dropdownIcon}
                     />

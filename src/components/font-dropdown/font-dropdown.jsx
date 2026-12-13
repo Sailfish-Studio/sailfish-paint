@@ -2,11 +2,11 @@ import classNames from 'classnames';
 import React from 'react';
 import {FormattedMessage} from 'react-intl';
 
-import Button from '../button/button.jsx';
-import Dropdown from '../dropdown/dropdown.jsx';
-import InputGroup from '../input-group/input-group.jsx';
+import Button from '../button/button.tsx';
+import Dropdown from '../dropdown/dropdown.tsx';
+import InputGroup from '../input-group/input-group.tsx';
 import Fonts from '../../lib/fonts.ts';
-import CustomFontButton from './custom-font-button.jsx';
+import CustomFontButton from './custom-font-button.tsx';
 import styles from './font-dropdown.module.css';
 
 const DisplayFont = ({font, getFontName}) => (

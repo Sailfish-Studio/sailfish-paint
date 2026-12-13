@@ -7,7 +7,7 @@ import classNames from 'classnames';
 import {defineMessages, FormattedMessage} from 'react-intl';
 import injectIntl from '../../lib/inject-intl.tsx';
 import React from 'react';
-import Tooltip from '../tooltip/tooltip.jsx';
+import Tooltip from '../tooltip/tooltip.tsx';
 
 import styles from './coming-soon.module.css';
 

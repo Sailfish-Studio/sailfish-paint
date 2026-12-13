@@ -9,13 +9,13 @@ import {changeBitEraserSize} from '../../reducers/bit-eraser-size.ts';
 import {setShapesFilled} from '../../reducers/fill-bitmap-shapes.ts';
 
 import FontDropdown from '../../containers/font-dropdown.jsx';
-import LiveInputHOC from '../forms/live-input-hoc.jsx';
-import Label from '../forms/label.jsx';
+import LiveInputHOC from '../forms/live-input-hoc.tsx';
+import Label from '../forms/label.tsx';
 import {defineMessages} from 'react-intl';
 import injectIntl from '../../lib/inject-intl.tsx';
-import Input from '../forms/input.jsx';
-import InputGroup from '../input-group/input-group.jsx';
-import LabeledIconButton from '../labeled-icon-button/labeled-icon-button.jsx';
+import Input from '../forms/input.tsx';
+import InputGroup from '../input-group/input-group.tsx';
+import LabeledIconButton from '../labeled-icon-button/labeled-icon-button.tsx';
 import Modes from '../../lib/modes.ts';
 import Formats, {isBitmap, isVector} from '../../lib/format.ts';
 import {hideLabel} from '../../lib/hide-label.ts';

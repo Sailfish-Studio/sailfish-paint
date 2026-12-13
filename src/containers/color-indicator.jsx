@@ -7,7 +7,7 @@ import {getSelectedLeafItems} from '../helper/selection.ts';
 import Formats, {isBitmap} from '../lib/format.ts';
 import GradientTypes from '../lib/gradient-types.ts';
 
-import ColorIndicatorComponent from '../components/color-indicator.jsx';
+import ColorIndicatorComponent from '../components/color-indicator.tsx';
 import {applyColorToSelection,
     applyGradientTypeToSelection,
     applyStrokeWidthToSelection,

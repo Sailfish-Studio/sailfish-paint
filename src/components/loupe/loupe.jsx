@@ -1,7 +1,7 @@
 import React from 'react';
 import bindAll from '../../lib/bind-all.ts';
 
-import Box from '../box/box.jsx';
+import Box from '../box/box.tsx';
 
 import {LOUPE_RADIUS, ZOOM_SCALE} from '../../helper/tools/eye-dropper.js';
 

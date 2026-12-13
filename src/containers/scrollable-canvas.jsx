@@ -2,7 +2,7 @@ import paper from '@sailfish/paper';
 
 import React from 'react';
 import {connect} from 'react-redux';
-import ScrollableCanvasComponent from '../components/scrollable-canvas/scrollable-canvas.jsx';
+import ScrollableCanvasComponent from '../components/scrollable-canvas/scrollable-canvas.tsx';
 
 import {clampViewBounds, pan, zoomOnFixedPoint, getWorkspaceBounds} from '../helper/view.ts';
 import {updateViewBounds} from '../reducers/view-bounds.ts';

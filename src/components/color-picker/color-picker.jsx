@@ -5,8 +5,8 @@ import injectIntl from '../../lib/inject-intl.tsx';
 import classNames from 'classnames';
 import parseColor from 'parse-color';
 
-import Slider, {CONTAINER_WIDTH, HANDLE_WIDTH} from '../forms/slider.jsx';
-import LabeledIconButton from '../labeled-icon-button/labeled-icon-button.jsx';
+import Slider, {CONTAINER_WIDTH, HANDLE_WIDTH} from '../forms/slider.tsx';
+import LabeledIconButton from '../labeled-icon-button/labeled-icon-button.tsx';
 import styles from './color-picker.module.css';
 import GradientTypes from '../../lib/gradient-types.ts';
 import {MIXED} from '../../helper/style-path.ts';
@@ -21,10 +21,10 @@ import fillVertGradientIcon from './icons/fill-vert-gradient-enabled.svg?recolor
 import swapIcon from './icons/swap.svg?recolor';
 import Modes from '../../lib/modes.ts';
 import alphaBackground from './alpha.png';
-import BufferedInputHOC from '../forms/buffered-input-hoc.jsx';
-import Input from '../forms/input.jsx';
+import BufferedInputHOC from '../forms/buffered-input-hoc.tsx';
+import Input from '../forms/input.tsx';
 import {makeAlphaComponent} from '../../lib/tw-color-utils.ts';
-import TWColorReadout from '../tw-color-readout/tw-color-readout.jsx';
+import TWColorReadout from '../tw-color-readout/tw-color-readout.tsx';
 import TWRenderRecoloredImage from '../../tw-recolor/render.tsx';
 
 const BufferedInput = BufferedInputHOC(Input);

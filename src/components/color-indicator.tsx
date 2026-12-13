@@ -1,14 +1,31 @@
 import React from 'react';
-import Popover from './popover/popover.jsx';
+import Popover from './popover/popover.tsx';
 
-import ColorButton from './color-button/color-button.jsx';
+import ColorButton from './color-button/color-button.tsx';
 import ColorPicker from '../containers/color-picker.jsx';
-import InputGroup from './input-group/input-group.jsx';
-import Label from './forms/label.jsx';
+import InputGroup from './input-group/input-group.tsx';
+import Label from './forms/label.tsx';
 
-import GradientTypes from '../lib/gradient-types.ts';
+import type {GradientType} from '../lib/gradient-types.ts';
 
-const ColorIndicatorComponent = props => (
+export interface ColorIndicatorComponentProps {
+    className?: string | undefined;
+    disabled?: boolean | undefined;
+    color: string | null;
+    color2: string | null;
+    gradientType: GradientType;
+    shouldShowGradientTools?: boolean | undefined;
+    onChangeColor: (color: string | null, colorIndex?: number) => void;
+    onChangeGradientType: (gradientType: GradientType) => void;
+    onSwap: () => void;
+    colorModalVisible: boolean;
+    onCloseColor: () => void;
+    onOpenColor: () => void;
+    label: string;
+    outline?: boolean | undefined;
+}
+
+const ColorIndicatorComponent = (props: ColorIndicatorComponentProps) => (
     <InputGroup
         className={props.className}
         disabled={props.disabled}

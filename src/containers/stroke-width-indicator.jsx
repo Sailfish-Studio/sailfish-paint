@@ -4,7 +4,7 @@ import bindAll from '../lib/bind-all.ts';
 import parseColor from 'parse-color';
 import {changeStrokeColor, changeStrokeColor2, changeStrokeGradientType} from '../reducers/stroke-style.ts';
 import {changeStrokeWidth} from '../reducers/stroke-width.ts';
-import StrokeWidthIndicatorComponent from '../components/stroke-width-indicator.jsx';
+import StrokeWidthIndicatorComponent from '../components/stroke-width-indicator.tsx';
 import {getSelectedLeafItems} from '../helper/selection.ts';
 import {
     applyColorToSelection, applyStrokeWidthToSelection, getColorsFromSelection, MIXED
