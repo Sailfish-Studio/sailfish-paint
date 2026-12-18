@@ -171,7 +171,8 @@ class MoveTool {
 
         if (this.firstDrag) {
             // Show the center crosshair above the selected item while dragging.
-            getDragCrosshairLayer().visible = true;
+            const dragCrosshairLayer = getDragCrosshairLayer();
+            if (dragCrosshairLayer) dragCrosshairLayer.visible = true;
             this.firstDrag = false;
         }
 
@@ -199,7 +200,8 @@ class MoveTool {
             opacityMultiplier = Math.max(0,
                 (1 - ((Math.abs(CENTER.x - newCenter.x) - (bounds.width / 2)) / (FADE_DISTANCE / paper.view.zoom))));
         } // else the rotation center is within selection bounds, always show drag crosshair at full opacity
-        getDragCrosshairLayer().opacity = CROSSHAIR_FULL_OPACITY * opacityMultiplier;
+        const dragCrosshairLayer = getDragCrosshairLayer();
+        if (dragCrosshairLayer) dragCrosshairLayer.opacity = CROSSHAIR_FULL_OPACITY * opacityMultiplier;
     }
     onMouseUp () {
         this.firstDrag = false;
@@ -219,7 +221,8 @@ class MoveTool {
         }
 
         // Hide the crosshair we showed earlier.
-        getDragCrosshairLayer().visible = false;
+        const dragCrosshairLayer = getDragCrosshairLayer();
+        if (dragCrosshairLayer) dragCrosshairLayer.visible = false;
     }
 }
 

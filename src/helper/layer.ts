@@ -92,12 +92,15 @@ const getRaster = function (): paper.Raster {
     return raster as paper.Raster;
 };
 
-const getDragCrosshairLayer = function (): DragCrosshairLayer {
-    return _requireLayer('isDragCrosshairLayer') as DragCrosshairLayer;
+// These two are called from `resizeCrosshair`, which runs from `resetZoom` while
+// the layers are still being set up (before `setupLayers`). They must stay soft:
+// returning undefined allows that early call to be a no-op, like before.
+const getDragCrosshairLayer = function (): DragCrosshairLayer | undefined {
+    return _getLayer('isDragCrosshairLayer') as DragCrosshairLayer | undefined;
 };
 
-const getBackgroundGuideLayer = function (): BackgroundGuideLayer {
-    return _requireLayer('isBackgroundGuideLayer') as BackgroundGuideLayer;
+const getBackgroundGuideLayer = function (): BackgroundGuideLayer | undefined {
+    return _getLayer('isBackgroundGuideLayer') as BackgroundGuideLayer | undefined;
 };
 
 const getOutlineLayer = function (): paper.Layer {
@@ -110,7 +113,7 @@ const _convertLayer = function (layer: BackgroundGuideLayer, format: Format): vo
 };
 
 const convertBackgroundGuideLayer = function (format: Format): void {
-    _convertLayer(getBackgroundGuideLayer(), format);
+    _convertLayer(_requireLayer('isBackgroundGuideLayer') as BackgroundGuideLayer, format);
 };
 
 const _makeGuideLayer = function (): paper.Layer {
@@ -144,8 +147,10 @@ const setGuideItem = function (item: paper.Item): void {
  * @return an object of the removed layers, which should be passed to showGuideLayers to re-add them.
  */
 const hideGuideLayers = function (includeRaster?: boolean): HiddenGuideLayers {
-    const backgroundGuideLayer = getBackgroundGuideLayer();
-    const dragCrosshairLayer = getDragCrosshairLayer();
+    // The layers are guaranteed to exist here; the soft getters are only needed by
+    // resizeCrosshair, which can run before setupLayers.
+    const backgroundGuideLayer = _requireLayer('isBackgroundGuideLayer');
+    const dragCrosshairLayer = _requireLayer('isDragCrosshairLayer') as DragCrosshairLayer;
     const outlineLayer = getOutlineLayer();
     const guideLayer = getGuideLayer();
     dragCrosshairLayer.remove();
@@ -384,7 +389,7 @@ const _makeBackgroundGuideLayer = function (format: Format): BackgroundGuideLaye
 const updateTheme = function (theme: string): void {
     const isDark = theme === 'dark';
 
-    const backgroundGuideLayer = getBackgroundGuideLayer();
+    const backgroundGuideLayer = _requireLayer('isBackgroundGuideLayer') as BackgroundGuideLayer;
     const bitmapChildren = backgroundGuideLayer.bitmapBackground.children;
     const bitmapBackground = bitmapChildren[0];
     const bitmapTile = bitmapChildren[1];

@@ -11,7 +11,8 @@ class EyeDropperTool extends paper.Tool {
         const layer = isBitmap ? getRaster().layer : paper.project.activeLayer;
         const contentRaster3x = layer.rasterize(
             72 * ZOOM_SCALE * paper.view.zoom, false /* insert */, paper.view.bounds);
-        const backgroundRaster3x = getBackgroundGuideLayer().rasterize(
+        const backgroundGuideLayer = getBackgroundGuideLayer();
+        const backgroundRaster3x = backgroundGuideLayer?.rasterize(
             72 * ZOOM_SCALE * paper.view.zoom, false /* insert */, paper.view.bounds);
 
         const bufferWidth = Math.ceil(paper.view.viewSize.width * ZOOM_SCALE);

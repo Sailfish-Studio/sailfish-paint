@@ -106,13 +106,14 @@ const clampViewBounds = (): void => {
 };
 
 const resizeCrosshair = (): void => {
+    // Layers may not exist yet when this runs (resetZoom runs before setupLayers).
     const dragCrosshairLayer = getDragCrosshairLayer();
-    if (dragCrosshairLayer.dragCrosshair) {
+    if (dragCrosshairLayer?.dragCrosshair) {
         dragCrosshairLayer.dragCrosshair.scale(
             CROSSHAIR_SIZE / dragCrosshairLayer.dragCrosshair.bounds.width / paper.view.zoom);
     }
     const backgroundGuideLayer = getBackgroundGuideLayer();
-    if (backgroundGuideLayer.dragCrosshair) {
+    if (backgroundGuideLayer?.dragCrosshair) {
         backgroundGuideLayer.dragCrosshair.scale(
             CROSSHAIR_SIZE / backgroundGuideLayer.dragCrosshair.bounds.width / paper.view.zoom);
     }
